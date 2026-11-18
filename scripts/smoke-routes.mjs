@@ -38,7 +38,20 @@ try {
   const protectedResponse = await checkRoute("/admin/projects", 307);
   assert.equal(protectedResponse.headers.get("location"), "/admin/login");
 
-  const projectHtml = await (await fetch(`${baseUrl}/projects/luncur`)).text();
+  const publicHtml = new Map();
+  for (const path of ["/", "/projects", "/projects/luncur"]) {
+    const html = await (await checkRoute(path)).text();
+    assert.match(html, /<a\b[^>]*href="#main-content"[^>]*>Lewati ke konten utama<\/a>/);
+    assert.match(html, /<main\b[^>]*id="main-content"[^>]*tabindex="-1"/i);
+    publicHtml.set(path, html);
+  }
+
+  const pdfPath = "/certificates/datacamp-introduction-git.pdf";
+  assert.ok(publicHtml.get("/").includes(`href="${pdfPath}"`));
+  const pdfResponse = await checkRoute(pdfPath);
+  assert.match(pdfResponse.headers.get("content-type") ?? "", /^application\/pdf\b/);
+
+  const projectHtml = publicHtml.get("/projects/luncur");
   assert.match(projectHtml, /<title>Luncur \| Shuriza<\/title>/);
   assert.doesNotMatch(projectHtml, /Luncur \| Shuriza \| Shuriza/);
 

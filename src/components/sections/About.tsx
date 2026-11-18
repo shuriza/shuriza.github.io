@@ -13,11 +13,13 @@ function ProfileTerminal({ profile }: { profile: Profile }) {
 
   return (
     <div className="overflow-hidden rounded-lg border border-[#334155] bg-[#0d1117] shadow-2xl">
-      <div className="flex items-center gap-2 border-b border-[#334155] bg-[#161b22] px-4 py-3">
-        <div aria-hidden="true" className="size-3 rounded-full bg-red-500/80" />
-        <div aria-hidden="true" className="size-3 rounded-full bg-yellow-500/80" />
-        <div aria-hidden="true" className="size-3 rounded-full bg-green-500/80" />
-        <span className="ml-3 font-mono text-xs text-slate-400">shuriza.ts</span>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[#334155] bg-[#161b22] px-4 py-3">
+        <div aria-hidden="true" className="flex shrink-0 gap-2">
+          <span className="size-3 rounded-full bg-red-500/80" />
+          <span className="size-3 rounded-full bg-yellow-500/80" />
+          <span className="size-3 rounded-full bg-green-500/80" />
+        </div>
+        <span className="min-w-0 wrap-anywhere font-mono text-xs text-slate-400">shuriza.ts</span>
       </div>
       <ol aria-label="Ringkasan profil dalam format kode" className="space-y-1 p-5 font-mono text-sm leading-relaxed">
         {lines.map((line, index) => (
@@ -25,7 +27,7 @@ function ProfileTerminal({ profile }: { profile: Profile }) {
             <span aria-hidden="true" className="w-4 shrink-0 select-none text-right text-slate-500">
               {index + 1}
             </span>
-            <code className="break-words text-slate-300">{line}</code>
+            <code className="min-w-0 wrap-anywhere text-slate-300">{line}</code>
           </li>
         ))}
       </ol>
@@ -58,7 +60,7 @@ export default function About({ profile }: { profile: Profile }) {
           <h2 className="text-3xl font-bold text-white md:text-4xl">About Me</h2>
         </div>
 
-        <div className="grid min-w-0 items-center gap-12 md:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 items-center gap-12 md:grid-cols-2">
           <ProfileTerminal profile={profile} />
           <div className="min-w-0 space-y-6">
             <p className="text-lg leading-relaxed text-slate-300">{profile.bio_primary}</p>

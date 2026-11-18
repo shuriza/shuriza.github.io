@@ -39,6 +39,7 @@ function ProjectCard({ project, compact = false }: { project: Project; compact?:
   const category = project.category ?? "case-study";
   const slug = project.slug ?? project.id;
   const features = project.features?.slice(0, compact ? 2 : 3) ?? [];
+  const CardHeading = compact ? "h3" : "h2";
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#334155] bg-[#111827]/80 transition-colors hover:border-cyan-400/50">
@@ -54,9 +55,9 @@ function ProjectCard({ project, compact = false }: { project: Project; compact?:
           {project.featured && <span className="text-amber-300">Pilihan</span>}
         </div>
 
-        <h3 className="text-2xl font-semibold tracking-tight text-white transition-colors group-hover:text-cyan-300">
+        <CardHeading className="text-2xl font-semibold tracking-tight text-white transition-colors group-hover:text-cyan-300">
           {project.title}
-        </h3>
+        </CardHeading>
         <p className="mt-3 leading-7 text-slate-300">{project.description}</p>
 
         {project.problem && (
@@ -71,7 +72,7 @@ function ProjectCard({ project, compact = false }: { project: Project; compact?:
             {features.map((feature) => (
               <li key={feature} className="flex gap-2">
                 <span className="mt-2 size-1.5 shrink-0 rounded-full bg-cyan-400" aria-hidden="true" />
-                <span>{feature}</span>
+                <span className="min-w-0">{feature}</span>
               </li>
             ))}
           </ul>
@@ -91,6 +92,7 @@ function ProjectCard({ project, compact = false }: { project: Project; compact?:
             className="rounded-lg bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-[#071016] transition-colors hover:bg-cyan-300"
           >
             Lihat case study
+            <span className="sr-only"> {project.title}</span>
           </Link>
           {project.demo && (
             <a
@@ -135,6 +137,7 @@ function ProjectCard({ project, compact = false }: { project: Project; compact?:
 
 export default function Projects({ projects, compact = false }: { projects: Project[]; compact?: boolean }) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
+  const SectionHeading = compact ? "h2" : "h1";
   const filteredProjects = useMemo(
     () =>
       projects.filter(
@@ -158,10 +161,10 @@ export default function Projects({ projects, compact = false }: { projects: Proj
       <div className="relative mx-auto max-w-6xl">
         <header className="mb-10 flex flex-col gap-6 border-b border-[#334155] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="mb-3 text-sm font-semibold tracking-[0.18em] text-cyan-400">PROJECT LAB</p>
-            <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl">
+            <SectionHeading className="text-4xl font-bold tracking-tight text-white md:text-5xl">
+              <span className="mb-3 block text-sm font-semibold tracking-[0.18em] text-cyan-400">PROJECT LAB</span>
               Bukan cuma daftar link.
-            </h2>
+            </SectionHeading>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-400">
               Setiap project punya bentuk bukti yang berbeda: live demo, source code,
               screenshot, atau case study yang menjelaskan batas aksesnya.
@@ -212,7 +215,7 @@ export default function Projects({ projects, compact = false }: { projects: Proj
           </div>
         )}
 
-        <ul className="grid gap-6 lg:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {visibleProjects.length > 0 ? (
             visibleProjects.map((project) => (
               <li key={project.id} className={project.featured && !compact ? "lg:col-span-2" : undefined}>
@@ -235,7 +238,7 @@ export default function Projects({ projects, compact = false }: { projects: Proj
               Project kecil dan repository lama tetap dicantumkan agar jejak belajar
               dapat ditinjau tanpa mengganggu case study utama.
             </p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {ARCHIVED_REPOSITORIES.map((repository) => (
                 <li key={repository.url} className="rounded-xl border border-[#334155] p-4">
                   <a

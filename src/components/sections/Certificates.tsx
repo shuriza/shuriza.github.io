@@ -55,11 +55,11 @@ function CertificationCard({ credential }: { credential: Credential }) {
       }`}
     >
       <div className="h-1 bg-gradient-to-r from-cyan-500 to-blue-500" aria-hidden="true" />
-      <div className={credential.featured ? "p-6 md:p-8" : "p-6"}>
+      <div className={`p-[min(1.5rem,7.5vw)] ${credential.featured ? "md:p-8" : ""}`}>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-3 py-1 text-xs font-medium text-cyan-300">
-            <FaAward aria-hidden="true" />
-            {credential.featured ? "Sertifikasi Kompetensi" : "Sertifikasi"}
+          <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-3 py-1 text-xs font-medium text-cyan-300">
+            <FaAward aria-hidden="true" className="shrink-0" />
+            <span className="min-w-0">{credential.featured ? "Sertifikasi Kompetensi" : "Sertifikasi"}</span>
           </span>
           {credential.featured && (
             <span className="text-xs font-medium uppercase tracking-[0.18em] text-cyan-400">
@@ -82,7 +82,7 @@ function CertificationCard({ credential }: { credential: Credential }) {
 
 function TrainingCard({ credential }: { credential: Credential }) {
   return (
-    <article className="h-full rounded-xl border border-[#334155] bg-[#0f172a]/70 p-5 transition-colors hover:border-cyan-500/40">
+    <article className="h-full rounded-xl border border-[#334155] bg-[#0f172a]/70 p-[min(1.25rem,6vw)] transition-colors hover:border-cyan-500/40">
       <span className="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-slate-500">
         <FaBookOpen aria-hidden="true" />
         Pelatihan
@@ -118,7 +118,7 @@ export default function Certificates() {
           </p>
         </header>
 
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {certifications.map((credential) => (
             <li key={credential.id} className={credential.featured ? "md:col-span-2 lg:col-span-3" : ""}>
               <CertificationCard credential={credential} />
@@ -127,8 +127,8 @@ export default function Certificates() {
         </ul>
 
         <details className="group mt-10 rounded-2xl border border-[#334155] bg-[#1e293b]/30 open:bg-[#1e293b]/45">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left marker:content-none">
-            <span>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-[min(1.5rem,7.5vw)] py-5 text-left marker:content-none">
+            <span className="min-w-0">
               <span className="block text-lg font-semibold text-white">Pelatihan Terpilih</span>
               <span className="mt-1 block text-sm text-slate-400">
                 {trainings.length} course completion dari DataCamp dan Cisco Networking Academy
@@ -136,13 +136,13 @@ export default function Certificates() {
             </span>
             <span
               aria-hidden="true"
-              className="text-2xl text-cyan-400 transition-transform group-open:rotate-45"
+              className="text-2xl text-cyan-400 motion-safe:transition-transform group-open:rotate-45"
             >
               +
             </span>
           </summary>
-          <div className="border-t border-[#334155] p-6">
-            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="border-t border-[#334155] p-[min(1.5rem,7.5vw)]">
+            <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {trainings.map((credential) => (
                 <li key={credential.id}>
                   <TrainingCard credential={credential} />

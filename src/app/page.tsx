@@ -48,13 +48,7 @@ export default async function Home() {
 
   return (
     <>
-      <a
-        href="#main-content"
-        className="skip-link fixed left-4 top-4 z-[100] rounded-md bg-cyan-400 px-4 py-2 font-semibold text-[#0a0a0f]"
-      >
-        Lewati ke konten utama
-      </a>
-      <Navbar settings={settings} />
+      <Navbar settings={settings} currentPage="/#hero" />
       <main id="main-content" tabIndex={-1} className="portfolio-main">
         <Hero
           profile={profile}

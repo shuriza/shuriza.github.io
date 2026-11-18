@@ -28,8 +28,10 @@
   scrollbar-color: var(--accent-dim) var(--surface);
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 section[id] {
@@ -47,13 +49,109 @@ body {
   outline-offset: 3px;
 }
 
-.skip-link {
-  transform: translateY(-200%);
-  transition: transform 150ms ease-out;
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
 }
 
-.skip-link:focus {
-  transform: translateY(0);
+.portfolio-main,
+.cv-root {
+  overflow-wrap: break-word;
+}
+
+.site-header nav {
+  min-inline-size: max-content;
+}
+
+.site-header:is([data-wide], [data-measuring]) nav {
+  min-inline-size: 0;
+}
+
+.site-menu {
+  /* Fall back both without Anchor Positioning and when a tap has no implicit anchor. */
+  position: fixed;
+  inset: auto;
+  inset-block-start: var(--site-menu-top, 4rem);
+  inset-block-start: calc(anchor(bottom, calc(var(--site-menu-top, 4rem) - 0.5rem)) + 0.5rem);
+  inset-inline: 0;
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: none;
+  block-size: fit-content;
+  max-block-size: calc(100dvh - var(--site-menu-top, 4rem));
+  margin: 0;
+  padding: 1rem 1.5rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-block-end: 1px solid var(--border);
+  background: rgb(15 23 42 / 95%);
+  backdrop-filter: blur(12px);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.site-menu:is(:popover-open, [data-fallback-open]) {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.site-header[data-popover-fallback]:not([data-wide], [data-measuring]) .site-menu:not([data-fallback-open]) {
+  display: none;
+}
+
+/* Before hydration on older browsers, keep the links reachable in normal flow. */
+@supports not selector(:popover-open) {
+  .site-header:not([data-popover-fallback]),
+  .site-header:not([data-popover-fallback]) .site-menu {
+    position: static;
+  }
+
+  .site-header:not([data-popover-fallback]) .site-menu-button {
+    display: none;
+  }
+
+  .site-header:not([data-popover-fallback]) nav {
+    min-inline-size: 0;
+  }
+}
+
+.site-menu-link {
+  display: flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+}
+
+.site-menu-link[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (forced-colors: active) {
+  .site-menu-link[aria-current="page"] {
+    color: LinkText;
+  }
+}
+
+.site-header[data-wide] .site-menu-button {
+  display: none;
+}
+
+.site-header:is([data-wide], [data-measuring]) .site-menu {
+  position: static;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2rem;
+  inline-size: max-content;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  font-size: 0.875rem;
+  white-space: nowrap;
 }
 
 .print-url {
@@ -74,24 +172,6 @@ body {
 
 .admin-input:focus {
   border-color: var(--accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .skip-link {
-    transition: none;
-  }
 }
 
 /* Custom scrollbar for webkit */

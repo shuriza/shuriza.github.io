@@ -16,21 +16,21 @@ export default function Skills({ skills }: { skills: Skill[] }) {
         </div>
 
         {skillCategories.length > 0 ? (
-          <ul className="grid gap-8 md:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {skillCategories.map((category) => (
               <li
                 key={category.title}
-                className="rounded-xl border border-[#334155] bg-[#1e293b]/50 p-6 motion-safe:transition-colors motion-safe:hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.1)]"
+                className="rounded-xl border border-[#334155] bg-[#1e293b]/50 p-6 transition-colors motion-safe:hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.1)]"
               >
                 <h3 className="mb-6 text-lg font-semibold text-cyan-400">{category.title}</h3>
-                <ul className="grid grid-cols-2 gap-4">
+                <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-4">
                   {category.skills.map((skill) => {
                     const Icon = SKILL_ICON_OPTIONS[skill.icon] ?? SKILL_ICON_OPTIONS.TbApi;
 
                     return (
                       <li key={skill.name} className="flex min-w-0 items-center gap-3">
                         <Icon aria-hidden="true" size={20} style={{ color: skill.color }} className="shrink-0" />
-                        <span className="break-words text-sm text-slate-300">{skill.name}</span>
+                        <span className="min-w-0 text-sm text-slate-300">{skill.name}</span>
                       </li>
                     );
                   })}

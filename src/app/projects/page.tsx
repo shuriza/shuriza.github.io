@@ -13,5 +13,13 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const [projects, profile, settings] = await Promise.all([getPublishedProjects(), getProfile(), getSiteSettings()]);
-  return <><Navbar settings={settings} /><main className="portfolio-main pt-16"><Projects projects={projects} /></main><Footer profile={profile} /></>;
+  return (
+    <>
+      <Navbar settings={settings} currentPage="/projects" />
+      <main id="main-content" tabIndex={-1} className="portfolio-main pt-16">
+        <Projects projects={projects} />
+      </main>
+      <Footer profile={profile} />
+    </>
+  );
 }

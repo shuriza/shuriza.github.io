@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { useEffect, useId, useRef, useState } from "react";
+import { HiMenuAlt3 } from "react-icons/hi";
 import Link from "next/link";
 import { fallbackSettings, type SiteSettings } from "@/lib/settings";
 
@@ -16,11 +16,62 @@ const NAV_ITEMS = [
   { href: "/cv", label: "CV", flag: "cv_enabled" },
 ] as const;
 
-export default function Navbar({ settings = fallbackSettings }: { settings?: SiteSettings }) {
+function setFallbackOpen(menu: HTMLUListElement, button: HTMLButtonElement, open: boolean) {
+  menu.toggleAttribute("data-fallback-open", open);
+  button.setAttribute("aria-expanded", String(open));
+}
+
+function dismissMenu(menu: HTMLUListElement, button: HTMLButtonElement) {
+  if (typeof menu.hidePopover === "function" && menu.matches(":popover-open")) {
+    menu.hidePopover();
+  } else if (menu.hasAttribute("data-fallback-open")) {
+    setFallbackOpen(menu, button, false);
+  }
+}
+
+function installPopoverFallback(nav: HTMLElement, menu: HTMLUListElement, button: HTMLButtonElement) {
+  const isOpen = () => menu.hasAttribute("data-fallback-open");
+  const toggle = (event: MouseEvent) => {
+    event.preventDefault();
+    setFallbackOpen(menu, button, !isOpen());
+  };
+  const handlePointerDown = (event: PointerEvent) => {
+    if (isOpen() && event.target instanceof Node && !nav.contains(event.target)) {
+      setFallbackOpen(menu, button, false);
+    }
+  };
+  const handleEscape = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || !isOpen()) return;
+    event.preventDefault();
+    setFallbackOpen(menu, button, false);
+    button.focus();
+  };
+
+  setFallbackOpen(menu, button, false);
+  button.addEventListener("click", toggle);
+  document.addEventListener("pointerdown", handlePointerDown);
+  document.addEventListener("keydown", handleEscape);
+  return () => {
+    button.removeEventListener("click", toggle);
+    document.removeEventListener("pointerdown", handlePointerDown);
+    document.removeEventListener("keydown", handleEscape);
+  };
+}
+
+export default function Navbar({
+  settings = fallbackSettings,
+  currentPage,
+}: {
+  settings?: SiteSettings;
+  currentPage?: "/#hero" | "/projects";
+}) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const menuId = useId();
+  const headerRef = useRef<HTMLElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const mobileNavRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLUListElement>(null);
   const navLinks = NAV_ITEMS.filter((item) => item.flag === null || settings[item.flag]);
   const showAdminLink = settings.admin_link_enabled;
 
@@ -32,112 +83,131 @@ export default function Navbar({ settings = fallbackSettings }: { settings?: Sit
   }, []);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    const header = headerRef.current;
+    const row = rowRef.current;
+    const nav = navRef.current;
+    const button = menuButtonRef.current;
+    const menu = menuRef.current;
+    if (!header || !row || !nav || !button || !menu) return;
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMobileOpen(false);
-        menuButtonRef.current?.focus();
-        return;
+    const hasPopover = Object.hasOwn(HTMLElement.prototype, "popover");
+    header.toggleAttribute("data-popover-fallback", !hasPopover);
+    const removeFallback = hasPopover ? undefined : installPopoverFallback(nav, menu, button);
+    let previousWidth = -1;
+
+    function updateLayout() {
+      if (!header || !row || !nav || !button || !menu) return;
+      row.style.setProperty("--site-menu-top", `${row.offsetHeight}px`);
+      const width = nav.getBoundingClientRect().width;
+      const isWide = header.hasAttribute("data-wide");
+      const shouldMeasure = isWide || width > previousWidth;
+      previousWidth = width;
+      if (!shouldMeasure) return;
+
+      // Measure the same list at its inline width without closing an open popover.
+      header.setAttribute("data-measuring", "");
+      const fits = menu.getBoundingClientRect().width <= width;
+      header.removeAttribute("data-measuring");
+      if (fits === isWide) return;
+
+      const active = document.activeElement;
+      const focusedLink = active instanceof HTMLElement && menu.contains(active) ? active : null;
+      header.toggleAttribute("data-wide", fits);
+      if (fits) {
+        menu.removeAttribute("popover");
+        if (!hasPopover) setFallbackOpen(menu, button, false);
+        if (focusedLink || active === button) {
+          (focusedLink ?? menu.querySelector("a"))?.focus({ preventScroll: true });
+        }
+      } else {
+        menu.setAttribute("popover", "auto");
+        if (focusedLink) button.focus({ preventScroll: true });
       }
+    }
 
-      if (event.key !== "Tab") return;
-      const focusable = Array.from(
-        mobileNavRef.current?.querySelectorAll<HTMLElement>("a, button") ?? [],
-      ).filter((element) => !element.hasAttribute("disabled"));
-      if (!focusable.length) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+    updateLayout();
+    const observer = new ResizeObserver(updateLayout);
+    observer.observe(row);
+    observer.observe(nav);
+    observer.observe(menu);
+    return () => {
+      observer.disconnect();
+      removeFallback?.();
     };
+  }, [settings]);
 
-    document.addEventListener("keydown", handleKeyDown);
-    mobileNavRef.current?.querySelector<HTMLElement>("a, button")?.focus();
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [mobileOpen]);
+  function closeMenu() {
+    if (menuRef.current && menuButtonRef.current) {
+      dismissMenu(menuRef.current, menuButtonRef.current);
+    }
+  }
 
   return (
-    <nav
-      aria-label="Navigasi utama"
-      className={`fixed inset-x-0 top-0 z-50 transition-colors ${
-        scrolled ? "border-b border-[#334155]/50 bg-[#0f172a]/90 backdrop-blur-md" : "bg-transparent"
+    <header
+      ref={headerRef}
+      className={`site-header no-print fixed inset-x-0 top-0 z-50 border-b transition-colors ${
+        scrolled ? "border-[#334155]/50 bg-[#0f172a]/90" : "border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/#hero" className="text-xl font-bold text-cyan-400 transition-colors hover:text-cyan-300">
+      <a
+        href="#main-content"
+        className="skip-link fixed left-4 top-4 z-10 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-[#0a0a0f]"
+      >
+        Lewati ke konten utama
+      </a>
+      {scrolled && <div className="pointer-events-none absolute inset-0 -z-10 backdrop-blur-md" aria-hidden="true" />}
+
+      <div ref={rowRef} className="mx-auto flex min-h-16 max-w-6xl gap-[min(1.5rem,5vw)] px-[min(1.5rem,7.5vw)]">
+        <Link href="/#hero" className="min-w-0 self-center wrap-anywhere text-xl font-bold text-cyan-400 transition-colors hover:text-cyan-300">
           {"<Shuriza />"}
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-slate-300 transition-colors hover:text-cyan-400"
-            >
-              {link.label}
-            </a>
-          ))}
-          {showAdminLink && (
-            <a
-              href="/admin/login"
-              className="rounded-full bg-cyan-500 px-5 py-2 text-sm font-semibold text-[#0a0a0f] transition-colors hover:bg-cyan-400"
-            >
-              Login
-            </a>
-          )}
-        </div>
-
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setMobileOpen((open) => !open)}
-          className="rounded text-slate-300 transition-colors hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 md:hidden"
-          aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
+        <nav
+          ref={navRef}
+          aria-label="Utama"
+          className="flex flex-1 justify-end"
+          onBlur={(event) => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
+          }}
         >
-          {mobileOpen ? <HiX size={24} /> : <HiMenuAlt3 size={24} />}
-        </button>
-      </div>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            popoverTarget={menuId}
+            aria-controls={menuId}
+            className="site-menu-button my-2 inline-flex min-h-11 shrink-0 items-center gap-2 rounded px-2 text-sm text-slate-300 transition-colors hover:text-cyan-400"
+          >
+            <HiMenuAlt3 size={24} aria-hidden="true" />
+            Menu
+          </button>
 
-      {mobileOpen && (
-        <div
-          ref={mobileNavRef}
-          id="mobile-navigation"
-          aria-label="Menu navigasi mobile"
-          className="border-b border-[#334155]/50 bg-[#0f172a]/95 backdrop-blur-md md:hidden"
-        >
-          <div className="flex flex-col gap-4 px-6 py-4">
+          <ul ref={menuRef} id={menuId} className="site-menu" popover="auto">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="text-slate-300 transition-colors hover:text-cyan-400"
-              >
-                {link.label}
-              </a>
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={closeMenu}
+                  aria-current={currentPage === link.href ? "page" : undefined}
+                  className="site-menu-link text-slate-300 transition-colors hover:text-cyan-400"
+                >
+                  {link.label}
+                </a>
+              </li>
             ))}
             {showAdminLink && (
-              <a
-                href="/admin/login"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-5 py-2.5 font-semibold text-[#0a0a0f] transition-colors hover:bg-cyan-400"
-              >
-                Login
-              </a>
+              <li>
+                <a
+                  href="/admin/login"
+                  onClick={closeMenu}
+                  className="site-menu-link justify-center rounded-full bg-cyan-500 px-5 py-2 font-semibold text-[#0a0a0f] transition-colors hover:bg-cyan-400"
+                >
+                  Login
+                </a>
+              </li>
             )}
-          </div>
-        </div>
-      )}
-    </nav>
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }

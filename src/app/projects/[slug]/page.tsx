@@ -73,7 +73,7 @@ export default async function ProjectDetailPage({
   return (
     <>
       <Navbar settings={settings} />
-      <main className="portfolio-main px-6 pb-24 pt-32">
+      <main id="main-content" tabIndex={-1} className="portfolio-main px-6 pb-24 pt-32">
         <article className="mx-auto max-w-5xl">
           <Link href="/projects" className="text-sm text-cyan-400 transition-colors hover:text-cyan-300">
             &larr; Kembali ke project lab
@@ -128,7 +128,7 @@ export default async function ProjectDetailPage({
             </div>
           </header>
 
-          <div className="grid gap-12 py-10 md:grid-cols-[minmax(0,1fr)_280px]">
+          <div className="grid grid-cols-1 gap-12 py-10 md:grid-cols-[minmax(0,1fr)_280px]">
             <div className="space-y-12">
               <section aria-labelledby="project-problem">
                 <p className="mb-3 text-sm font-semibold tracking-[0.16em] text-cyan-400">KONTEKS</p>
@@ -143,7 +143,7 @@ export default async function ProjectDetailPage({
                 <h2 id="project-features" className="text-2xl font-semibold text-white">
                   Fitur yang dapat ditinjau
                 </h2>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {features.map((feature) => (
                     <li key={feature} className="rounded-xl border border-[#334155] bg-[#111827]/70 p-4 leading-6 text-slate-300">
                       {feature}

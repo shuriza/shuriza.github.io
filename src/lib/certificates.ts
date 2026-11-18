@@ -111,7 +111,7 @@ export const trainings: Credential[] = [
     date: "9 Agustus 2026",
     credential: "49,191,909",
     duration: "2 jam",
-    evidenceUrl: "/certificates/datacamp-introduction-to-git.pdf",
+    evidenceUrl: "/certificates/datacamp-introduction-git.pdf",
     description: "Statement of accomplishment untuk dasar version control dengan Git.",
   },
   {

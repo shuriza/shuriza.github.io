@@ -106,7 +106,7 @@ export default async function CVPage() {
       </div>
 
       {/* CV Document */}
-      <article className="cv-document max-w-4xl mx-auto bg-[#0f172a] border border-[#334155] rounded-2xl p-8 sm:p-12 shadow-2xl">
+      <article className="cv-document max-w-4xl mx-auto bg-[#0f172a] border border-[#334155] rounded-2xl px-[min(2rem,8vw)] py-8 sm:p-12 shadow-2xl">
         <CvHeader profile={profile} />
 
         <Section title="Profil Profesional">
@@ -121,7 +121,7 @@ export default async function CVPage() {
               {profile.cv_experiences.map((experience) => (
                 <div key={`${experience.title}-${experience.company}-${experience.period}`} className="cv-item">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <h3 className="text-base font-semibold text-white">{experience.title}</h3>
+                    <h3 className="min-w-0 text-base font-semibold text-white">{experience.title}</h3>
                     <span className="text-xs text-slate-400">{experience.period}</span>
                   </div>
                   <p className="mt-1 text-sm font-medium text-cyan-400">
@@ -142,7 +142,7 @@ export default async function CVPage() {
               {profile.cv_education.map((education) => (
                 <div key={`${education.title}-${education.institution}-${education.period}`} className="cv-item">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <h3 className="text-base font-semibold text-white">{education.title}</h3>
+                    <h3 className="min-w-0 text-base font-semibold text-white">{education.title}</h3>
                     <span className="text-xs text-slate-400">{education.period}</span>
                   </div>
                   <p className="mt-1 text-sm text-cyan-400">{education.institution}</p>
@@ -181,7 +181,7 @@ export default async function CVPage() {
               {cvProjects.map((project) => (
                 <div key={project.id} className="cv-item">
                   <div className="flex flex-wrap items-baseline gap-x-3">
-                    <h3 className="text-base font-semibold text-white">{project.title}</h3>
+                    <h3 className="min-w-0 text-base font-semibold text-white">{project.title}</h3>
                     <div className="cv-links flex flex-wrap gap-x-3 text-xs text-cyan-400">
                       {project.github && (
                         <a
@@ -245,7 +245,7 @@ export default async function CVPage() {
             {certifications.filter((certification) => certification.showOnCv).map((certification) => (
               <div key={certification.name} className="cv-item">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <h3 className="text-sm font-semibold text-white">{certification.name}</h3>
+                  <h3 className="min-w-0 text-sm font-semibold text-white">{certification.name}</h3>
                   <span className="text-xs text-slate-400">{certification.date}</span>
                 </div>
                 <p className="mt-1 text-xs text-cyan-400">
@@ -306,7 +306,7 @@ function CvHeader({ profile }: { profile: Profile }) {
       <div className="cv-avatar shrink-0 w-20 h-20 rounded-full bg-cyan-500 flex items-center justify-center text-2xl font-bold text-[#0a0a0f]">
         {initialsOf(profile.display_name)}
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 max-w-full flex-1">
         <h1 className="text-3xl sm:text-4xl font-bold text-white mb-1">
           {profile.display_name}
         </h1>
@@ -319,9 +319,9 @@ function CvHeader({ profile }: { profile: Profile }) {
             <HiOutlineMail size={15} />
             <span className="break-all">{profile.email}</span>
           </a>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex min-w-0 items-center gap-1.5">
             <HiOutlineLocationMarker size={15} />
-            <span>{profile.location}</span>
+            <span className="min-w-0">{profile.location}</span>
           </span>
           {phoneUrl && (
             <a
