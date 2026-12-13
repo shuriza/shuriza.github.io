@@ -1,0 +1,211 @@
+{
+  "profile": {
+    "location": "Kediri, East Java"
+  },
+  "experience": {
+    "dpmptsp": {
+      "title": "Web development intern",
+      "period": "June – August 2025",
+      "bullets": [
+        "Built an employee attendance recap system with three other interns, using Laravel 12 and MySQL.",
+        "Most of my part was Excel import and validation, leave records, per-department dashboards, and monthly and yearly reports (Excel and PDF).",
+        "At the end of the internship the system was demoed to staff and the people who would use it."
+      ],
+      "cvBullets": [
+        "Built an employee attendance recap system in a team of four, using Laravel 12 and MySQL.",
+        "Handled most of the Excel import and validation, leave records, department dashboards, and monthly and yearly reports (Excel and PDF).",
+        "Demoed the system to staff and prospective users at the end of the internship."
+      ]
+    }
+  },
+  "education": {
+    "polinema": { "program": "Diploma (D3) in Informatics Management", "period": "2023 – 2026", "note": "GPA 3.63" },
+    "smkn1-kertosono": { "program": "Software Engineering (vocational high school)" }
+  },
+  "projects": {
+    "rekap-absensi-dpmptsp": {
+      "title": "DPMPTSP Attendance Recap",
+      "summary": "Attendance data goes in as Excel files, and the monthly and yearly recaps build themselves.",
+      "problem": "Checking attendance, logging leave, and writing reports one by one eats up time, especially when the source is a pile of Excel files.",
+      "role": "We were a team of four. My share was mostly Excel import and validation, the department dashboards, and the monthly and yearly reports.",
+      "features": [
+        "Excel import with preview and validation",
+        "Leave records with attachments",
+        "Attendance dashboard per department",
+        "Monthly and yearly recaps, exportable to Excel or PDF"
+      ],
+      "note": "Internship project for a government office in Kediri. Screenshots come from a local copy filled with dummy data, not real staff records."
+    },
+    "shuriza-store": {
+      "summary": "A digital goods store. No account needed to buy, several payment gateways, and bots handle the orders.",
+      "problem": "Stock comes from several suppliers. Checking it and sending every order by hand just doesn't work.",
+      "role": "I designed and built it.",
+      "features": ["Guest checkout", "Several payment gateways", "Stock synced with suppliers", "Orders and delivery through WhatsApp and Telegram bots"],
+      "note": "The demo is the real, running store, so please use an ordinary buyer account if you try it. The source code is private."
+    },
+    "luncur": {
+      "summary": "Upload an HTML file or a ZIP and it becomes a website. No VPS to look after.",
+      "problem": "For a simple static site, setting up a VPS, Nginx, and manual deploys is extra work nobody needs.",
+      "role": "Lead developer of the web app.",
+      "features": [
+        "Upload HTML or ZIP and preview before publishing",
+        "Drafts kept apart from the live version",
+        "Every revision is saved, so you can compare and roll back",
+        "API for CI pipelines and an operator panel"
+      ],
+      "note": "The code is private and there's no public demo yet. Screenshots come from my local setup."
+    },
+    "gudang-scan": {
+      "summary": "Warehouse stock recorded from an Android phone by scanning barcodes, and it keeps working offline.",
+      "problem": "Recording incoming stock, outgoing stock, and counts has to be quick, with or without signal.",
+      "role": "I built the app.",
+      "features": [
+        "Scan with the camera or a Bluetooth scanner, or type it in",
+        "Receiving and dispatch documents with many items at once",
+        "Stock counts you can resume later, plus low-stock alerts",
+        "A history of every change, with database backup and restore"
+      ],
+      "note": "Not released yet. The release build, signing, and testing on real phones still need doing."
+    },
+    "focus-tracker": {
+      "summary": "A Chrome extension that tracks how long you hang around each site and blocks it once the daily limit runs out.",
+      "problem": "I wanted to see where the time goes without sending page content to a server.",
+      "role": "I designed and built it.",
+      "features": [
+        "Time per domain, per day",
+        "Daily limit per site, blocked when it runs out",
+        "Seven-day trend chart",
+        "Only summary data is sent, and only after the user agrees",
+        "Optional focus review with Claude"
+      ],
+      "note": "The dashboard is open to try. Tracking starts once the extension is installed."
+    },
+    "todo-ai": {
+      "summary": "Google Classroom assignments arrive on their own, get sorted with the Eisenhower Matrix, and ping you on Telegram.",
+      "problem": "Coursework gets lost when some of it lives in Classroom, some in notes, and the rest only in your head.",
+      "role": "I designed and built it.",
+      "features": [
+        "Syncs assignments and courses from Google Classroom",
+        "A Gemini assistant to help plan the day",
+        "Two-way Telegram bot with deadline reminders",
+        "Calendar, reports, and PDF export"
+      ],
+      "note": "The public demo is down at the moment. Code and screenshots are on GitHub."
+    },
+    "cosplaynesia": {
+      "summary": "A multi-seller marketplace for renting and buying cosplay costumes, with a focus on transactions that don't get messy.",
+      "problem": "Buying, renting, paying, and shipping each flow differently, yet they all live in one shop.",
+      "role": "App developer.",
+      "features": [
+        "Checkout stays safe even if the button is pressed twice",
+        "Rental reservations and per-seller order handling",
+        "Buyer reviews and moderation",
+        "Automated tests and Docker staging"
+      ],
+      "note": "Still a demo: real payments, shipping, returns, and refunds aren't there."
+    },
+    "akui-hris": {
+      "summary": "An internal company HR system, from recruitment to payroll.",
+      "problem": "Scattered HR processes brought into one flow, with access roles and an audit trail.",
+      "role": "One of the contributors.",
+      "features": ["Applicant tracking and interview scheduling", "Employee records, attendance, leave, and contracts", "Training, payroll, KPIs, and onboarding", "Role-based access, notifications, CSV and PDF export"],
+      "note": "It belongs to a company, so the code and data can't be shared."
+    },
+    "website-desa-muneng": {
+      "title": "Muneng Village Community Website",
+      "summary": "A village community portal: news, events, local businesses, galleries, and resident posts that get moderated first.",
+      "problem": "Residents need somewhere to find information and contribute, without it turning into a spam magnet.",
+      "role": "Web app developer.",
+      "features": ["News, events, memories, destinations, local businesses, and galleries", "Resident submissions go into a moderation queue", "Comments, reactions, and polls", "Admin panel and automatic sitemap"],
+      "note": "Not an official village government site. The repository isn't public yet."
+    },
+    "front-end-lab": {
+      "summary": "A pile of canvas experiments: particles, galaxies, auroras, even a zen sand garden. All vanilla JavaScript.",
+      "problem": "A place to try motion and interaction ideas that don't fit into serious projects.",
+      "role": "I made all of them.",
+      "features": ["25 interactive experiments", "A dashboard with search, filters, and live demos", "Canvas 2D and vanilla JavaScript, no framework", "A ZIP download for every project"],
+      "note": "The petals falling on this page come from one of these experiments."
+    },
+    "antrian-loket": {
+      "title": "Service Counter Queue",
+      "summary": "A desktop queueing app for service counters that keeps running when the office internet goes down.",
+      "problem": "The queue shouldn't stop just because the internet did, and ticket history has to stay intact.",
+      "role": "Desktop app developer.",
+      "features": ["Take, call, skip, recall, and finish tickets", "58 mm receipt preview and local printing", "SQLite backup and restore, plus an audit log", "A sync queue that can also be run by hand"],
+      "note": "Not an official government app. No central server, code signing, or physical printer testing yet."
+    },
+    "kandangan-fresh": {
+      "summary": "An online shop for shallots, straight from growers in Kandangan village.",
+      "problem": "Give growers an online sales channel, with separate views for buyers and admins.",
+      "role": "Web app developer.",
+      "features": ["Product catalog with admin and customer roles", "Google sign-in", "Midtrans payments", "PDF invoices and sales reports"],
+      "note": "Not deployed publicly."
+    },
+    "carte": {
+      "summary": "An n8n workflow that turns a product brief into a script, voice-over, video, and cover, with approval over Telegram.",
+      "problem": "Promo content has to stick to product facts, and anything that costs money shouldn't run before someone approves it.",
+      "role": "Designed and tested the workflow.",
+      "features": ["53-node n8n workflow", "Approval in a private Telegram chat", "Read-only recovery using GET requests", "SSRF checks and an audit manifest"],
+      "note": "The workflow, credentials, and assets are private."
+    },
+    "shopee-seller-notifikasi": {
+      "summary": "A Chrome extension for sellers juggling several accounts: new orders and chats make a sound even when the tab is in the background.",
+      "problem": "Late notifications make it easy to miss orders and buyer messages.",
+      "role": "Extension developer.",
+      "features": ["Different sounds for chats and orders", "Keeps watching background tabs", "Notification history stored locally", "Store labels so accounts are easy to tell apart"],
+      "note": "Installed with Load unpacked from the repository."
+    },
+    "lms-cerdas": {
+      "summary": "A Laravel LMS that pulls materials and assignments from the campus LMS and starts reminding you a week ahead.",
+      "problem": "Materials, assignments, and deadlines end up everywhere. Here they're collected, searchable, and reminded.",
+      "role": "Designed and built the app.",
+      "features": ["Automatic sync from the campus LMS", "File versions and checksums", "Reminders from seven days before the due date", "AI assistant for assignment metadata"],
+      "note": "Needs a campus account, so there's no public demo."
+    },
+    "sosmed-storefront": {
+      "summary": "A service shop with a catalog, wallet balance, orders, and payments.",
+      "problem": "Pick a service, top up, order, and pay in one place.",
+      "role": "App developer.",
+      "features": ["Service catalog", "Order flow", "Wallet balance", "Payment integration"],
+      "note": "Private repository, no public demo."
+    },
+    "dashboard-jkn": {
+      "title": "JKN Data Dashboard",
+      "summary": "Coursework: clean a public health insurance dataset, work out the statistics, and chart it interactively.",
+      "problem": "Raw data is hard to read until it's cleaned and summarised.",
+      "role": "Developer and the one crunching the data.",
+      "features": ["Handles missing values and duplicates", "Outlier detection with the IQR method", "Descriptive statistics", "Interactive Plotly charts"],
+      "note": "The dataset isn't published."
+    },
+    "arsip-surat": {
+      "title": "Village Letter Archive",
+      "summary": "A village letter archive you can search and preview, no digging through cabinets.",
+      "problem": "Finding an old letter in a paper archive takes ages.",
+      "role": "Web app developer.",
+      "features": ["PDF upload and validation", "Letter search", "Preview and download", "Letter category management"],
+      "note": "Private repository, and no real letters are shown."
+    },
+    "tokoku": {
+      "summary": "An early digital goods marketplace: Midtrans checkout, Google sign-in, invoices by email.",
+      "problem": "Wiring up digital sales from catalog to download.",
+      "role": "Web app developer.",
+      "features": ["Admin and customer roles", "Midtrans checkout", "Google sign-in", "Emailed invoices and product downloads"],
+      "note": "An older prototype; its configuration isn't published."
+    },
+    "web-anime": {
+      "summary": "A Next.js practice project: an anime catalog with search, release schedule, bookmarks, and watch history.",
+      "problem": "Learning to build a media catalog that's comfortable to browse on small and large screens.",
+      "role": "Front-end developer.",
+      "features": ["Catalog and detail pages", "Search and genre filters", "Daily release schedule", "Bookmarks and history in local storage"],
+      "note": "Practice project. I don't own the anime content."
+    },
+    "polinema-mobile": {
+      "title": "Polinema Mobile App",
+      "summary": "Practising native Android development with Kotlin.",
+      "problem": "Getting the Android basics down before moving on to harder things.",
+      "role": "Mobile app developer.",
+      "features": ["Native Kotlin app", "View binding", "Material components"],
+      "note": "Private repository, no public APK."
+    }
+  }
+}

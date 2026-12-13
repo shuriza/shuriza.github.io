@@ -1,0 +1,576 @@
+{
+  "profile": {
+    "name": "M. Firdaus Suryaningrat",
+    "nickname": "Shuriza",
+    "jobTitle": "Junior Web Developer",
+    "email": "firdausmfirdaus657@gmail.com",
+    "phone": "0817-7509-3906",
+    "whatsapp": "6281775093906",
+    "github": "https://github.com/shuriza",
+    "linkedin": "https://www.linkedin.com/in/m-firdaus-suryaningrat-73a471338/",
+    "location": "Kediri, Jawa Timur"
+  },
+  "experience": [
+    {
+      "id": "dpmptsp",
+      "title": "Magang pengembangan web",
+      "company": "DPMPTSP Kota Kediri",
+      "year": "2025",
+      "period": "Juni – Agustus 2025",
+      "bullets": [
+        "Bertim empat orang bikin sistem rekap absensi pegawai pakai Laravel 12 dan MySQL.",
+        "Bagian saya paling banyak di impor dan validasi Excel, pencatatan izin, dasbor per departemen, serta laporan bulanan dan tahunan (Excel dan PDF).",
+        "Di akhir magang, sistemnya didemokan ke pegawai dan calon penggunanya."
+      ],
+      "cvBullets": [
+        "Membangun sistem rekap absensi pegawai bersama tim empat orang menggunakan Laravel 12 dan MySQL.",
+        "Mengerjakan sebagian besar impor dan validasi Excel, pencatatan izin, dasbor per departemen, serta laporan bulanan dan tahunan (Excel dan PDF).",
+        "Mendemokan sistem kepada pegawai dan calon pengguna di akhir magang."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "polinema",
+      "school": "Politeknik Negeri Malang",
+      "program": "D3 Manajemen Informatika",
+      "year": "2023",
+      "period": "2023 – 2026",
+      "note": "IPK 3,63"
+    },
+    {
+      "id": "smkn1-kertosono",
+      "school": "SMKN 1 Kertosono",
+      "program": "Rekayasa Perangkat Lunak",
+      "year": "2020",
+      "period": "2020 – 2023",
+      "note": ""
+    }
+  ],
+  "cvProjects": ["rekap-absensi-dpmptsp", "todo-ai", "shuriza-store"],
+  "projects": [
+    {
+      "id": "rekap-absensi-dpmptsp",
+      "title": "Rekap Absensi DPMPTSP",
+      "summary": "Data absen pegawai diimpor dari Excel, lalu rekap bulanan dan tahunannya jadi sendiri.",
+      "problem": "Ngecek kehadiran, nyatat izin, dan bikin laporan satu-satu itu makan waktu, apalagi kalau sumber datanya file Excel.",
+      "role": "Tim kami empat orang. Bagian saya paling banyak di impor dan validasi Excel, dasbor per departemen, serta laporan bulanan dan tahunan.",
+      "features": [
+        "Impor Excel dengan pratinjau dan validasi",
+        "Pencatatan izin beserta lampiran",
+        "Dasbor kehadiran per departemen",
+        "Rekap bulanan dan tahunan, bisa diekspor ke Excel atau PDF"
+      ],
+      "note": "Proyek magang di DPMPTSP Kota Kediri. Screenshot diambil dari aplikasi yang dijalankan lokal dengan data dummy, bukan data pegawai asli.",
+      "tech": ["Laravel 12", "PHP", "MySQL", "Alpine.js", "Laravel Excel", "DomPDF"],
+      "category": "laravel",
+      "status": "source",
+      "featured": true,
+      "github": "https://github.com/shuriza/rekap_absensi",
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/sistem-rekap-absensi-dpmptsp",
+      "screenshots": [
+        { "file": "rekap-dashboard.webp", "alt": "Dasbor: kehadiran per departemen dan tren setahun", "altEn": "Dashboard: attendance by department and yearly trend" },
+        { "file": "rekap-bulanan.webp", "alt": "Rekap bulanan, telat, izin, dan alpa ditandai warna", "altEn": "Monthly recap with late, leave, and absent days colour-coded" },
+        { "file": "rekap-tahunan.webp", "alt": "Rekap tahunan menit penalti per pegawai", "altEn": "Yearly recap of penalty time per employee" },
+        { "file": "rekap-absensi.webp", "alt": "Filter jam masuk/pulang dan unggah Excel", "altEn": "Clock-in/out rules and Excel upload" }
+      ]
+    },
+    {
+      "id": "shuriza-store",
+      "title": "Shuriza Store",
+      "summary": "Toko produk digital. Beli tanpa bikin akun, bayar lewat beberapa pilihan gateway, pesanannya diurus bot.",
+      "problem": "Stok datang dari beberapa supplier. Ngecek stok dan ngirim pesanan satu-satu jelas nggak masuk akal.",
+      "role": "Saya yang merancang dan membangunnya.",
+      "features": [
+        "Checkout tanpa login",
+        "Beberapa pilihan payment gateway",
+        "Stok tersinkron dengan supplier",
+        "Order dan pengiriman lewat bot WhatsApp dan Telegram"
+      ],
+      "note": "Demonya toko yang benar-benar jalan, jadi kalau mau coba pakai akun pembeli biasa ya. Kode sumbernya privat.",
+      "tech": ["Laravel 12", "MySQL", "Blade", "Tailwind CSS", "Payment gateway", "Bot WhatsApp & Telegram"],
+      "category": "laravel",
+      "status": "live",
+      "featured": true,
+      "github": null,
+      "demo": "https://shurizastore.biz.id/",
+      "caseStudy": "https://shuriza.tech/projects/shuriza-store",
+      "screenshots": [
+        { "file": "store-home.webp", "alt": "Halaman depan Shuriza Store", "altEn": "Shuriza Store home page" }
+      ]
+    },
+    {
+      "id": "luncur",
+      "title": "Luncur",
+      "summary": "Unggah file HTML atau ZIP, langsung jadi website. Nggak perlu ngurus VPS.",
+      "problem": "Buat situs statis sederhana, setup VPS, Nginx, dan deploy manual itu kerjaan tambahan yang sebenarnya nggak perlu.",
+      "role": "Saya developer utama aplikasinya.",
+      "features": [
+        "Unggah HTML atau ZIP, lihat pratinjaunya sebelum dipublikasikan",
+        "Draf dipisah dari versi yang sudah terbit",
+        "Setiap revisi disimpan, bisa dibandingkan dan dikembalikan",
+        "API untuk pipeline CI dan panel operator"
+      ],
+      "note": "Kodenya privat dan belum ada demo publik. Screenshot diambil dari lingkungan lokal.",
+      "tech": ["Laravel 13", "PHP 8.3", "React 19", "Inertia", "TypeScript", "Vite"],
+      "category": "laravel",
+      "status": "private",
+      "featured": true,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/luncur",
+      "screenshots": [
+        { "file": "luncur-dashboard.webp", "alt": "Dasbor proyek Luncur", "altEn": "Luncur project dashboard" },
+        { "file": "luncur-preview.webp", "alt": "Pratinjau situs sebelum terbit", "altEn": "Site preview before publishing" },
+        { "file": "luncur-analytics.webp", "alt": "Analitik kunjungan situs", "altEn": "Site visit analytics" }
+      ]
+    },
+    {
+      "id": "gudang-scan",
+      "title": "Gudang Scan",
+      "summary": "Stok gudang dicatat dari HP Android lewat scan barcode, dan tetap jalan tanpa internet.",
+      "problem": "Catat barang masuk, keluar, dan stock opname itu harus cepat, ada sinyal atau nggak.",
+      "role": "Saya yang mengerjakan aplikasinya.",
+      "features": [
+        "Scan pakai kamera, scanner Bluetooth, atau ketik manual",
+        "Dokumen barang masuk dan keluar untuk banyak item sekaligus",
+        "Stock opname bisa dilanjut nanti, ada peringatan stok menipis",
+        "Riwayat setiap perubahan, plus backup dan restore database"
+      ],
+      "note": "Belum dirilis ke publik. Build release, signing, dan tes di HP fisik masih perlu dibereskan.",
+      "tech": ["Laravel 13", "Livewire 4", "NativePHP Mobile", "SQLite", "Barcode scanner"],
+      "category": "mobile-desktop",
+      "status": "source",
+      "featured": true,
+      "github": "https://github.com/shuriza/gudang-scan",
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/gudang-scan",
+      "media": "phones",
+      "screenshots": [
+        { "file": "gudang-dashboard.webp", "alt": "Ringkasan stok gudang", "altEn": "Warehouse stock overview" },
+        { "file": "gudang-produk.webp", "alt": "Daftar produk", "altEn": "Product list" },
+        { "file": "gudang-alert.webp", "alt": "Rekomendasi restock", "altEn": "Restock suggestions" }
+      ]
+    },
+    {
+      "id": "focus-tracker",
+      "title": "Focus Tracker",
+      "summary": "Ekstensi Chrome yang nyatat berapa lama kamu nongkrong di tiap situs, lalu memblokirnya kalau jatah harian habis.",
+      "problem": "Pengin tahu waktu habis ke mana, tanpa harus mengirim isi halaman yang dibuka ke server.",
+      "role": "Saya yang merancang dan membangunnya.",
+      "features": [
+        "Durasi per domain per hari",
+        "Kuota harian per situs, diblokir kalau habis",
+        "Grafik tren tujuh hari",
+        "Hanya data ringkasan yang dikirim, setelah pengguna setuju",
+        "Review fokus opsional pakai Claude"
+      ],
+      "note": "Dashboard-nya bisa langsung dibuka. Pencatatan baru jalan setelah ekstensinya dipasang.",
+      "tech": ["Next.js", "TypeScript", "Supabase", "Chrome Extension MV3", "Recharts"],
+      "category": "web",
+      "status": "live",
+      "featured": true,
+      "github": "https://github.com/shuriza/focus-tracker",
+      "demo": "https://focus-tracker-one-wheat.vercel.app",
+      "caseStudy": "https://shuriza.tech/projects/focus-tracker",
+      "screenshots": [
+        { "file": "focus-home.webp", "alt": "Halaman depan Fokus Kerja", "altEn": "Fokus Kerja landing page" }
+      ]
+    },
+    {
+      "id": "todo-ai",
+      "title": "Todo AI",
+      "summary": "Tugas dari Google Classroom masuk otomatis, dipilah pakai Matriks Eisenhower, dan diingatkan lewat Telegram.",
+      "problem": "Tugas kuliah gampang tercecer kalau sebagian di Classroom, sebagian di catatan, sisanya cuma di kepala.",
+      "role": "Saya yang merancang dan membangunnya.",
+      "features": [
+        "Sinkron tugas dan mata kuliah dari Google Classroom",
+        "Asisten Gemini untuk bantu merencanakan hari",
+        "Bot Telegram dua arah dengan pengingat tenggat",
+        "Kalender, laporan, dan ekspor PDF"
+      ],
+      "note": "Demo publiknya lagi nggak aktif. Kode dan screenshot bisa dilihat di GitHub.",
+      "tech": ["Laravel 12", "PHP", "MySQL", "Google Classroom API", "Gemini API", "Telegram Bot"],
+      "category": "ai-automation",
+      "status": "source",
+      "featured": true,
+      "github": "https://github.com/shuriza/todos",
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/todo-ai",
+      "screenshots": [
+        { "file": "todo-dashboard.webp", "alt": "Dasbor Todo AI dengan Matriks Eisenhower", "altEn": "Todo AI dashboard with the Eisenhower Matrix" }
+      ]
+    },
+    {
+      "id": "cosplaynesia",
+      "title": "CosplayNesia",
+      "summary": "Marketplace sewa dan beli kostum cosplay dengan banyak penjual. Fokusnya di transaksi yang nggak berantakan.",
+      "problem": "Beli, sewa, bayar, dan kirim itu alurnya beda-beda, padahal semuanya ada di satu toko.",
+      "role": "Developer aplikasinya.",
+      "features": [
+        "Checkout tetap aman kalau tombol kepencet dua kali",
+        "Reservasi sewa dan pemrosesan pesanan per penjual",
+        "Ulasan pembeli dan moderasi",
+        "Automated test dan staging pakai Docker"
+      ],
+      "note": "Masih versi demo: pembayaran asli, pengiriman, retur, dan refund belum ada.",
+      "tech": ["Laravel 13", "Blade", "JavaScript", "PostgreSQL", "Docker"],
+      "category": "laravel",
+      "status": "source",
+      "featured": false,
+      "github": "https://github.com/shuriza/CosplayNesia",
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/cosplaynesia",
+      "screenshots": []
+    },
+    {
+      "id": "akui-hris",
+      "title": "Akui HRIS",
+      "summary": "Sistem HR internal perusahaan, dari rekrutmen sampai payroll.",
+      "problem": "Proses HR yang tadinya tersebar disatukan ke satu alur, lengkap dengan hak akses dan jejak audit.",
+      "role": "Salah satu kontributor pengembangan.",
+      "features": [
+        "Pelacakan pelamar dan jadwal wawancara",
+        "Data karyawan, absensi, cuti, dan kontrak",
+        "Training, payroll, KPI, dan onboarding",
+        "Hak akses per peran, notifikasi, serta ekspor CSV dan PDF"
+      ],
+      "note": "Proyek milik perusahaan, jadi kode dan datanya nggak bisa dibagikan.",
+      "tech": ["Laravel 13", "Blade", "Tailwind CSS", "Alpine.js", "Chart.js"],
+      "category": "laravel",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/akui-hris",
+      "screenshots": []
+    },
+    {
+      "id": "website-desa-muneng",
+      "title": "Website Komunitas Desa Muneng",
+      "summary": "Portal warga desa: berita, agenda, UMKM, galeri, sampai kiriman warga yang dimoderasi dulu.",
+      "problem": "Warga butuh tempat cari info dan ikut mengisi konten, tanpa jadi ajang spam.",
+      "role": "Developer aplikasi webnya.",
+      "features": [
+        "Berita, acara, kenangan, destinasi, UMKM, dan galeri",
+        "Kiriman warga masuk antrean moderasi",
+        "Komentar, reaksi, dan polling",
+        "Panel admin dan sitemap otomatis"
+      ],
+      "note": "Bukan situs resmi pemerintah desa. Repository-nya belum publik.",
+      "tech": ["Laravel 13", "Inertia.js", "React", "TypeScript", "SQLite", "Tailwind CSS"],
+      "category": "web",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/website-komunitas-desa-muneng",
+      "screenshots": []
+    },
+    {
+      "id": "front-end-lab",
+      "title": "Front-end Lab",
+      "summary": "Kumpulan eksperimen canvas: partikel, galaksi, aurora, sampai taman pasir. Semuanya vanilla JavaScript.",
+      "problem": "Tempat nyobain ide gerak dan interaksi yang nggak muat di proyek serius.",
+      "role": "Saya yang bikin semuanya.",
+      "features": [
+        "25 eksperimen interaktif",
+        "Dashboard dengan pencarian, filter, dan live demo",
+        "Canvas 2D dan vanilla JavaScript, tanpa framework",
+        "File ZIP untuk tiap proyek"
+      ],
+      "note": "Kelopak yang jatuh di halaman ini juga berasal dari salah satu eksperimen di sini.",
+      "tech": ["HTML", "CSS", "JavaScript", "Canvas"],
+      "category": "web",
+      "status": "live",
+      "featured": false,
+      "github": "https://github.com/shuriza/front-end-lab",
+      "demo": "https://front-end-lab-sigma.vercel.app",
+      "caseStudy": "https://shuriza.tech/projects/front-end-lab",
+      "screenshots": [
+        { "file": "front-end-lab.webp", "alt": "Dashboard front-end lab", "altEn": "Front-end lab dashboard" }
+      ]
+    },
+    {
+      "id": "antrian-loket",
+      "title": "Antrian Loket",
+      "summary": "Aplikasi desktop antrean loket yang tetap jalan walau internet kantor mati.",
+      "problem": "Antrean nggak boleh ikut berhenti cuma gara-gara internet putus, dan riwayat tiketnya harus tetap utuh.",
+      "role": "Developer aplikasi desktop.",
+      "features": [
+        "Ambil, panggil, lewati, panggil ulang, dan selesaikan tiket",
+        "Pratinjau struk 58 mm dan cetak ke printer lokal",
+        "Backup dan restore SQLite, plus log audit",
+        "Antrean sinkronisasi yang juga bisa dijalankan manual"
+      ],
+      "note": "Bukan aplikasi resmi pemerintah. Server pusat, code signing, dan uji printer fisik belum ada.",
+      "tech": ["Laravel 13", "NativePHP Desktop", "SQLite", "Tailwind CSS"],
+      "category": "mobile-desktop",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/antrian-loket",
+      "screenshots": []
+    },
+    {
+      "id": "kandangan-fresh",
+      "title": "Kandangan Fresh",
+      "summary": "Toko online bawang merah langsung dari petani Desa Kandangan.",
+      "problem": "Biar petani punya jalur jual online, dengan tampilan pembeli dan admin yang terpisah.",
+      "role": "Developer aplikasi web.",
+      "features": [
+        "Katalog produk dengan peran admin dan pelanggan",
+        "Login pakai Google",
+        "Pembayaran lewat Midtrans",
+        "Invoice PDF dan laporan penjualan"
+      ],
+      "note": "Belum di-deploy untuk publik.",
+      "tech": ["Laravel 11", "MySQL", "Midtrans", "Socialite", "DomPDF"],
+      "category": "laravel",
+      "status": "source",
+      "featured": false,
+      "github": "https://github.com/shuriza/bawang",
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/kandangan-fresh",
+      "screenshots": []
+    },
+    {
+      "id": "carte",
+      "title": "Carte — Affiliate Content Studio",
+      "summary": "Workflow n8n yang mengubah brief produk jadi naskah, suara, video, dan cover, dengan persetujuan lewat Telegram.",
+      "problem": "Konten promosi harus sesuai fakta produk, dan langkah yang keluar biaya nggak boleh jalan sebelum disetujui.",
+      "role": "Merancang dan menguji workflow-nya.",
+      "features": [
+        "Workflow n8n berisi 53 node",
+        "Persetujuan lewat Telegram privat",
+        "Pemulihan proses hanya dengan membaca data (GET)",
+        "Validasi SSRF dan manifest audit"
+      ],
+      "note": "Workflow, kredensial, dan asetnya privat.",
+      "tech": ["n8n", "Node.js", "OpenAI", "Creatomate", "Telegram", "Google Drive"],
+      "category": "ai-automation",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/carte-affiliate-content-studio",
+      "screenshots": []
+    },
+    {
+      "id": "shopee-seller-notifikasi",
+      "title": "Shopee Seller Notifier",
+      "summary": "Ekstensi Chrome buat penjual yang pegang banyak akun: pesanan dan chat baru langsung bunyi walau tabnya nggak dibuka.",
+      "problem": "Notifikasi yang telat bikin pesanan dan chat pembeli gampang kelewat.",
+      "role": "Developer ekstensinya.",
+      "features": [
+        "Suara berbeda untuk chat dan notifikasi pesanan",
+        "Tetap memantau tab yang ada di latar belakang",
+        "Riwayat notifikasi tersimpan lokal",
+        "Label toko supaya gampang dibedakan"
+      ],
+      "note": "Dipasang lewat Load unpacked dari repository.",
+      "tech": ["JavaScript", "Chrome Extension"],
+      "category": "ai-automation",
+      "status": "source",
+      "featured": false,
+      "github": "https://github.com/shuriza/shopee-seller-notifikasi",
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/shopee-seller-notifikasi",
+      "screenshots": []
+    },
+    {
+      "id": "lms-cerdas",
+      "title": "LMS Cerdas",
+      "summary": "LMS Laravel yang menarik materi dan tugas dari LMS kampus, plus pengingat mulai H-7.",
+      "problem": "Materi, tugas, dan tenggat kecer di mana-mana. Di sini dikumpulkan, bisa dicari, dan diingatkan.",
+      "role": "Merancang dan membangun aplikasinya.",
+      "features": [
+        "Sinkron otomatis dari LMS kampus",
+        "Versi file dan checksum",
+        "Pengingat mulai H-7 sampai hari H",
+        "Asisten AI untuk metadata tugas"
+      ],
+      "note": "Butuh akun kampus, jadi belum ada demo publik.",
+      "tech": ["Laravel 12", "MySQL", "Redis", "Meilisearch", "OpenRouter", "Telegram"],
+      "category": "laravel",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/lms-cerdas",
+      "screenshots": []
+    },
+    {
+      "id": "sosmed-storefront",
+      "title": "Sosmed Storefront",
+      "summary": "Toko layanan dengan katalog, saldo, order, dan pembayaran.",
+      "problem": "Pilih layanan, isi saldo, order, dan bayar di satu tempat.",
+      "role": "Developer aplikasi.",
+      "features": ["Katalog layanan", "Alur order", "Saldo (wallet)", "Integrasi pembayaran"],
+      "note": "Repository privat, belum ada demo publik.",
+      "tech": ["Laravel", "PHP"],
+      "category": "laravel",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/sosmed-storefront",
+      "screenshots": []
+    },
+    {
+      "id": "dashboard-jkn",
+      "title": "Dashboard Data JKN",
+      "summary": "Tugas kuliah: bersihkan dataset JKN, hitung statistiknya, lalu tampilkan grafik interaktif.",
+      "problem": "Dataset mentah susah dibaca sebelum dibersihkan dan diringkas.",
+      "role": "Developer sekaligus yang mengolah datanya.",
+      "features": [
+        "Menangani data kosong dan duplikat",
+        "Deteksi outlier pakai IQR",
+        "Statistik deskriptif",
+        "Grafik interaktif Plotly"
+      ],
+      "note": "Dataset-nya tidak dipublikasikan.",
+      "tech": ["Python", "Flask", "Pandas", "NumPy", "Plotly"],
+      "category": "web",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/dashboard-visualisasi-data-jkn",
+      "screenshots": []
+    },
+    {
+      "id": "arsip-surat",
+      "title": "Arsip Surat",
+      "summary": "Arsip surat desa yang bisa dicari dan di-preview, tanpa bongkar lemari.",
+      "problem": "Cari surat lama di tumpukan arsip itu lama.",
+      "role": "Developer aplikasi web.",
+      "features": ["Unggah dan validasi PDF", "Pencarian surat", "Pratinjau dan unduh", "Kelola kategori surat"],
+      "note": "Repository privat, dan tidak ada data surat asli yang ditampilkan.",
+      "tech": ["Laravel 12", "PHP 8.3", "MySQL", "Tailwind CSS"],
+      "category": "laravel",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/arsip-surat",
+      "screenshots": []
+    },
+    {
+      "id": "tokoku",
+      "title": "Tokoku",
+      "summary": "Marketplace produk digital versi awal: bayar pakai Midtrans, login Google, invoice lewat email.",
+      "problem": "Menyusun alur jual produk digital dari katalog sampai unduhan.",
+      "role": "Developer aplikasi web.",
+      "features": ["Peran admin dan pelanggan", "Checkout Midtrans", "Login Google", "Invoice email dan unduh produk"],
+      "note": "Prototipe lama, konfigurasinya tidak dipublikasikan.",
+      "tech": ["Laravel 10", "MySQL", "Bootstrap", "Midtrans"],
+      "category": "laravel",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/tokoku",
+      "screenshots": []
+    },
+    {
+      "id": "web-anime",
+      "title": "Web Anime",
+      "summary": "Latihan Next.js: katalog anime dengan pencarian, jadwal rilis, bookmark, dan riwayat tonton.",
+      "problem": "Belajar bikin katalog media yang navigasinya enak di layar kecil maupun besar.",
+      "role": "Developer frontend.",
+      "features": ["Katalog dan halaman detail", "Pencarian dan filter genre", "Jadwal rilis per hari", "Bookmark dan riwayat di local storage"],
+      "note": "Proyek latihan. Konten animenya bukan milik saya.",
+      "tech": ["Next.js", "React", "Tailwind CSS", "Cheerio"],
+      "category": "web",
+      "status": "source",
+      "featured": false,
+      "github": "https://github.com/shuriza/web-anime",
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/web-anime",
+      "screenshots": []
+    },
+    {
+      "id": "polinema-mobile",
+      "title": "Aplikasi Mobile Polinema",
+      "summary": "Latihan bikin aplikasi Android native pakai Kotlin.",
+      "problem": "Belajar dasar Android sebelum lanjut ke yang lebih rumit.",
+      "role": "Developer aplikasi mobile.",
+      "features": ["Aplikasi native Kotlin", "View Binding", "Komponen Material"],
+      "note": "Repository privat, belum ada APK publik.",
+      "tech": ["Kotlin", "Android", "Material Components"],
+      "category": "mobile-desktop",
+      "status": "private",
+      "featured": false,
+      "github": null,
+      "demo": null,
+      "caseStudy": "https://shuriza.tech/projects/aplikasi-mobile-polinema",
+      "screenshots": []
+    }
+  ],
+  "skills": {
+    "backend": ["Laravel", "PHP", "MySQL", "PostgreSQL", "SQLite", "Node.js", "REST API"],
+    "frontend": ["Blade", "Livewire", "React", "Next.js", "TypeScript", "Tailwind CSS", "Inertia.js", "Framer Motion"],
+    "integrations": ["Google Classroom API", "Gemini API", "Telegram Bot", "Bot WhatsApp", "Midtrans", "Google OAuth", "Prompt engineering"],
+    "tools": ["Git & GitHub", "Docker", "Vite", "Vercel", "Supabase", "VS Code", "AI-assisted coding"]
+  },
+  "certifications": [
+    {
+      "name": "Pemrograman Software Komputer",
+      "issuer": "BNSP",
+      "date": "2025-10",
+      "validUntil": "2028-10",
+      "credential": "TIK.383.13851.2025",
+      "file": "bnsp-pemrograman-software-komputer.jpeg",
+      "inCv": true
+    },
+    {
+      "name": "AI Engineer for Developers Associate",
+      "issuer": "DataCamp",
+      "date": "2026-08-14",
+      "credential": "AIEDA0017981166978",
+      "file": "datacamp-ai-engineer-developers.pdf",
+      "inCv": true
+    },
+    {
+      "name": "AI Engineer for Data Scientists Associate",
+      "issuer": "DataCamp",
+      "date": "2026-08-14",
+      "credential": "AEDS0014904938096",
+      "file": "datacamp-ai-engineer-data-scientists.pdf",
+      "inCv": true
+    },
+    {
+      "name": "Data Governance Fundamentals",
+      "issuer": "DataCamp",
+      "date": "2026-08-10",
+      "credential": "DG0029290758063",
+      "file": "datacamp-data-governance-fundamentals.pdf"
+    },
+    {
+      "name": "AI Fundamentals",
+      "issuer": "DataCamp",
+      "date": "2026-08-09",
+      "credential": "AIF0024253008942",
+      "file": "datacamp-ai-fundamentals.pdf"
+    },
+    {
+      "name": "Data Literacy",
+      "issuer": "DataCamp",
+      "date": "2026-08-09",
+      "credential": "DL0036029469439",
+      "file": "datacamp-data-literacy.pdf"
+    }
+  ],
+  "trainings": [
+    { "name": "Database Design", "issuer": "DataCamp", "date": "2026-08-14", "hours": 4, "file": "datacamp-database-design.pdf", "inCv": true },
+    { "name": "GitHub Foundations", "issuer": "DataCamp", "date": "2026-08-10", "hours": 9, "file": "datacamp-github-foundations.pdf", "inCv": true },
+    { "name": "Intermediate Git", "issuer": "DataCamp", "date": "2026-08-10", "hours": 2, "file": "datacamp-intermediate-git.pdf" },
+    { "name": "Introduction to Git", "issuer": "DataCamp", "date": "2026-08-09", "hours": 2, "file": "datacamp-introduction-git.pdf" },
+    { "name": "Python Essentials 1", "issuer": "Cisco Networking Academy", "date": "2024-08-29", "file": "cisco-python-essentials-1.pdf" },
+    { "name": "Operating Systems Basics", "issuer": "Cisco Networking Academy", "date": "2024-06-05", "file": "cisco-operating-systems-basics.pdf" },
+    { "name": "Computer Hardware Basics", "issuer": "Cisco Networking Academy", "date": "2024-06-05", "file": "cisco-computer-hardware-basics.pdf" }
+  ]
+}

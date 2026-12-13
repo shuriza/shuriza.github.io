@@ -1,0 +1,45 @@
+@import './fonts.css';
+
+:root { --accent: #a93822; --text: #1d2030; --soft: #5c6070; --rule: #e3ddd1; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #e9e5dc; color: var(--text); font: 400 14px/1.55 "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif; }
+h1, h2, p, ul { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.cv-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; width: min(820px, 100% - 32px); margin: 20px auto 12px; font-size: 13px; }
+.cv-toolbar > div { display: flex; align-items: center; gap: 10px; }
+.cv-toolbar a[aria-current] { font-weight: 700; color: var(--accent); }
+.cv-toolbar button { border: 0; border-radius: 999px; padding: 9px 18px; background: var(--accent); color: #fff; font: 700 13px/1 inherit; cursor: pointer; }
+
+.cv-sheet { width: min(820px, 100% - 32px); margin: 0 auto 40px; padding: 48px 56px; background: #fff; box-shadow: 0 12px 40px rgba(20, 24, 50, 0.14); }
+.cv-sheet h1 { font: 800 28px/1.25 "Shippori Mincho B1", Georgia, serif; }
+.cv-role { margin-top: 4px; font-weight: 700; color: var(--accent); }
+.cv-contact { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; padding: 0; list-style: none; font-size: 13px; color: var(--soft); }
+.cv-sheet h2 { margin: 22px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.cv-item { margin-bottom: 12px; break-inside: avoid; }
+.cv-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.cv-item-head span { font-size: 12.5px; color: var(--soft); text-align: right; }
+.cv-tech { font-size: 12.5px; color: var(--soft); }
+.cv-sheet ul:not(.cv-contact) { padding-left: 18px; }
+.cv-sheet section > p + p { margin-top: 3px; }
+
+@media (max-width: 640px) {
+  .cv-sheet { padding: 28px 20px; }
+  .cv-item-head { flex-direction: column; gap: 0; }
+  .cv-item-head span { text-align: left; }
+}
+
+/* dirapatkan supaya muat satu halaman A4 */
+@media print {
+  @page { size: A4; margin: 12mm 14mm; }
+  body { background: #fff; font-size: 11px; line-height: 1.45; }
+  .cv-toolbar { display: none; }
+  .cv-sheet { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .cv-sheet h1 { font-size: 24px; }
+  .cv-contact { margin-top: 6px; font-size: 11px; }
+  .cv-sheet h2 { margin: 12px 0 6px; font-size: 10px; break-after: avoid; }
+  .cv-item { margin-bottom: 7px; }
+  .cv-item-head span, .cv-tech { font-size: 10px; }
+  a { text-decoration: none; }
+}
