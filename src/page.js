@@ -60,7 +60,7 @@ function setYear() {
   if (year) year.textContent = String(new Date().getFullYear());
 }
 
-/* ---------- daftar proyek: saring per teknologi (?tech=laravel) ---------- */
+/* daftar proyek: saring per teknologi (?tech=laravel) */
 
 function applyTechFilter() {
   const list = document.querySelector('.rows-page');
@@ -91,7 +91,7 @@ function chooseTech(chip) {
   applyTechFilter();
 }
 
-/* ---------- studi kasus: lightbox screenshot ---------- */
+/* studi kasus: lightbox screenshot */
 
 let lightbox = null;
 let current = 0;
@@ -137,7 +137,7 @@ function showShot(index) {
   if (!lightbox.open) lightbox.showModal();
 }
 
-/* ---------- jeda animasi (WCAG 2.2.2), pilihan disimpan untuk semua halaman ---------- */
+/* jeda animasi (WCAG 2.2.2), pilihan disimpan untuk semua halaman */
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let userPaused = false;
@@ -164,7 +164,7 @@ function toggleMotion() {
 
 reducedMotion.addEventListener('change', applyMotion);
 
-/* ---------- studi kasus: bagikan link ---------- */
+/* studi kasus: bagikan link */
 
 let toastTimer = 0;
 function showToast(message) {
@@ -191,7 +191,7 @@ async function share(button) {
   }
 }
 
-/* ---------- klik & keyboard ---------- */
+/* klik & keyboard */
 
 document.addEventListener('click', (event) => {
   const plainClick = event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);

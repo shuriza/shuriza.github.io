@@ -153,7 +153,7 @@ export const sections = {
         <a class="btn primary" href="#proyek">${esc(t.hero.primary)}</a>
         <a class="btn" href="#kontak">${esc(t.hero.secondary)}</a>
       </div>
-      <p class="availability"><span class="pulse" aria-hidden="true"></span>${esc(t.hero.status)}</p>
+      <p class="availability"><span class="status-dot" aria-hidden="true"></span>${esc(t.hero.status)}</p>
       ${motionToggle(t, ' in-hero')}`;
   },
 
@@ -312,12 +312,13 @@ export function projectDetail(id, lang, base) {
   const project = projects.find((item) => item.id === id);
   if (!project) return '';
 
+  const [width, height] = project.media === 'phones' ? [390, 800] : [1280, 800];
   const shots = project.screenshots.length
     ? `<div class="shots${project.media === 'phones' ? ' phones' : ''}" role="group" aria-label="${esc(t.projects.shots)}">
         ${project.screenshots.map((shot) => {
           const url = shotUrl(base, shot);
           const alt = esc(shotAlt(shot, lang));
-          return `<figure><a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${alt}" loading="lazy" decoding="async"></a><figcaption>${alt}</figcaption></figure>`;
+          return `<figure><a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"></a><figcaption>${alt}</figcaption></figure>`;
         }).join('')}
       </div>`
     : '';
@@ -346,7 +347,7 @@ export function projectDetail(id, lang, base) {
     </div>`;
 }
 
-/* ---------- halaman lain: studi kasus, daftar proyek, 404 ---------- */
+/* halaman lain: studi kasus, daftar proyek, 404 */
 
 export const projectBySlug = (slug, lang = 'id') => content(lang).projects.find((project) => project.slug === slug);
 
@@ -465,7 +466,7 @@ export function projectsPage(lang, base) {
 export function notFoundPage(lang, base) {
   const { t } = content(lang);
   return `<div class="wrap lost">
-    <img class="lost-fox" src="${base}img/fox.svg" data-still="${base}img/fox-still.svg" data-moving="${base}img/fox.svg" width="164" height="232" alt="">
+    <img class="lost-fox" src="${base}img/fox.svg" data-still="${base}img/fox-still.svg" data-moving="${base}img/fox.svg" width="164" height="232" alt="" fetchpriority="high">
     <div>
       <p class="kicker">404</p>
       <h1>${esc(t.notFound.title)}</h1>
@@ -506,18 +507,18 @@ export function cvPage(lang, base) {
   const selected = data.cvProjects.map((id) => projects.find((project) => project.id === id));
   const records = (list) => list
     .filter((record) => record.inCv)
-    .map((record) => `<li><strong>${esc(record.name)}</strong> — ${esc(record.issuer)}, ${esc(formatDate(record.date, lang))}${record.credential ? ` (${esc(t.certificates.credential)} ${esc(record.credential)})` : ''}</li>`)
+    .map((record) => `<li><strong>${esc(record.name)}</strong>, ${esc(record.issuer)}, ${esc(formatDate(record.date, lang))}${record.credential ? ` (${esc(t.certificates.credential)} ${esc(record.credential)})` : ''}</li>`)
     .join('');
   const link = (url) => `<a href="${esc(url)}">${esc(url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`;
 
-  return `<div class="cv-toolbar">
+  return `<nav class="cv-toolbar" aria-label="${esc(t.cv.toolbar)}">
       <a href="${base}${lang === 'en' ? '?lang=en' : ''}"><span aria-hidden="true">←</span> ${esc(t.cv.back)}</a>
       <div>
         ${LANGS.map((code) => `<a href="?lang=${code}"${code === lang ? ' aria-current="true"' : ''}>${code.toUpperCase()}</a>`).join('')}
         <a class="cv-download" href="${base}cv/${CV_FILES[lang]}" download>${esc(t.cv.download)}</a>
         <button type="button" data-print>${esc(t.cv.print)}</button>
       </div>
-    </div>
+    </nav>
     <article class="cv-sheet">
       <header>
         <h1>${esc(profile.name)}</h1>

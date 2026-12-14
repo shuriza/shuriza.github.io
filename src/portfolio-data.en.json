@@ -157,7 +157,7 @@
     },
     "lms-cerdas": {
       "summary": "A Laravel LMS that pulls materials and assignments from the campus LMS and starts reminding you a week ahead.",
-      "problem": "Materials, assignments, and deadlines end up everywhere. Here they're collected, searchable, and reminded.",
+      "problem": "Materials, assignments, and deadlines end up scattered. This app pulls them into one searchable place and sends reminders before they're due.",
       "role": "Designed and built the app.",
       "features": ["Automatic sync from the campus LMS", "File versions and checksums", "Reminders from seven days before the due date", "AI assistant for assignment metadata"],
       "note": "Needs a campus account, so there's no public demo."

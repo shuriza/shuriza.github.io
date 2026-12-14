@@ -26,7 +26,7 @@ function initialLanguage() {
   return [fromUrl, saved].find((value) => LANGS.includes(value)) ?? 'id';
 }
 
-/* ---------- render & bahasa ---------- */
+/* render & bahasa */
 
 function render() {
   for (const element of document.querySelectorAll('[data-render]')) {
@@ -37,6 +37,7 @@ function render() {
   document.title = meta.title;
   document.querySelector('meta[name="description"]').content = meta.description;
   document.querySelector('.skip').textContent = meta.skip;
+  labelTorii();
   setMenu(false);
   applyFilter(activeFilter);
   watchReveals();
@@ -62,7 +63,7 @@ function setLanguage(next) {
   else update();
 }
 
-/* ---------- filter proyek ---------- */
+/* filter proyek */
 
 function applyFilter(filter) {
   activeFilter = filter;
@@ -83,7 +84,7 @@ function applyFilter(filter) {
   more.setAttribute('aria-expanded', String(showAllRows));
 }
 
-/* ---------- dialog detail proyek ---------- */
+/* dialog detail proyek */
 
 function openProject(id) {
   const html = projectDetail(id, lang, BASE);
@@ -114,7 +115,7 @@ function syncWithUrl() {
   else if (dialog.open) dialog.close();
 }
 
-/* ---------- menu, salin email, klik ---------- */
+/* menu, salin email, klik */
 
 function setMenu(open) {
   document.querySelector('.site-header').classList.toggle('menu-open', open);
@@ -169,7 +170,7 @@ document.addEventListener('keydown', (event) => {
   document.querySelector('[data-menu]').focus();
 });
 
-/* ---------- animasi muncul & navigasi aktif ---------- */
+/* animasi muncul & navigasi aktif */
 
 const revealObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
@@ -213,15 +214,19 @@ addEventListener('scroll', () => {
   if (!navFrame) navFrame = requestAnimationFrame(updateNavigation);
 }, { passive: true });
 
-// Animasi CSS (denyut status, lampion) dijeda saat bagiannya tidak terlihat, supaya tidak membebani CPU.
+// Animasi CSS (lampion) dijeda saat bagiannya tidak terlihat, supaya tidak membebani CPU.
 const offscreen = new IntersectionObserver((entries) => {
   for (const entry of entries) entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
 });
 for (const section of document.querySelectorAll('#beranda, #kontak')) offscreen.observe(section);
 
-/* ---------- latar hero: kelopak + torii 3D ---------- */
+/* latar hero: kelopak + torii 3D */
 
 let petals = null;
+
+function labelTorii() {
+  document.querySelector('.torii')?.setAttribute('aria-label', ui[lang].hero.torii);
+}
 
 function setMotion(paused) {
   userPaused = paused;
@@ -278,10 +283,13 @@ function scheduleTorii() {
   timer = setTimeout(start, 6000);
 }
 
-/* ---------- mulai ---------- */
+/* mulai */
 
 if (lang !== 'id') render();
-else applyMotion();
+else {
+  applyMotion();
+  labelTorii();
+}
 root.classList.remove('translating');
 document.querySelector('[data-year]').textContent = String(new Date().getFullYear());
 addEventListener('popstate', syncWithUrl);

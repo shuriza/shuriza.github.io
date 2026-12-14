@@ -43,9 +43,8 @@ const random = (low, high) => {
 };
 const n = (value) => Number(value.toFixed(1));
 
-// Semua gerakan maju per 1/8 detik dan semua tundaan kelipatan 1/8 detik, jadi seluruh gambar berganti
-// bersamaan 8 kali per detik. Chrome hanya menggambar ulang kalau ada nilai yang berubah, jadi bebannya
-// jauh lebih ringan daripada gerakan halus 60 kali per detik. Kesannya jadi seperti sprite game.
+// Semua gerakan dan tundaan kelipatan 1/8 detik, jadi gambar berganti serempak 8 kali per detik.
+// Chrome hanya menggambar ulang saat ada nilai yang berubah, jadi jauh lebih ringan dari gerakan 60 fps.
 const TICK = 0.125;
 const pct = (i, frames) => `${Number(((i / frames) * 100).toFixed(4))}%`;
 const wave = (name, frames, center, amplitude) => `@keyframes ${name} { ${Array.from({ length: frames + 1 }, (_, i) =>

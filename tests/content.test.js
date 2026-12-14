@@ -35,6 +35,11 @@ test('teks Inggris tidak kehilangan poin fitur', () => {
   }
 });
 
+test('teks situs tanpa tanda pisah panjang (—)', () => {
+  const text = [...LANGS.map(allPages), JSON.stringify(ui), JSON.stringify(data), JSON.stringify(english)].join('\n');
+  assert.deepEqual(text.match(/.{0,30}—.{0,30}/g) ?? [], []);
+});
+
 test('screenshot dan bukti sertifikat ada di public/', () => {
   for (const project of data.projects) {
     for (const shot of project.screenshots) {

@@ -2,6 +2,8 @@
 
 Portofolio M. Firdaus Suryaningrat (Shuriza). Vite + JavaScript biasa, torii 3D pakai Three.js.
 
+Arah desain (warna, huruf, gerak, dan alasannya) ada di [DESIGN.md](DESIGN.md).
+
 ## Jalanin
 
 ```bash
@@ -68,14 +70,16 @@ jalankan `npm run cv-pdf` (butuh Google Chrome). `npm test` gagal kalau PDF-nya 
 ## Animasi
 
 - Hero: kelopak, gunung, bintang berkelip, sesekali bintang jatuh, dan kitsunebi (api rubah) di sekitar
-  bukit torii, semuanya satu kanvas di `src/petals.js`; torii 3D di `src/torii.js`.
+  bukit torii, semuanya satu kanvas di `src/petals.js`; torii 3D di `src/torii.js` (bisa diputar dengan
+  diseret atau tombol panah).
 - Judul bagian muncul dengan sapuan kuas, angka kanji 一二三 ditulis goresan demi goresan (path dari
-  `src/kanji.js`, dibuat `npm run art`), garis linimasa tergambar dari atas.
+  `src/kanji.js`, dibuat `npm run art`), garis linimasa tergambar dari atas. Blok lain cukup memudar.
 - Dua lampion berayun di kartu kontak.
 
-Supaya ringan: animasi yang berjalan terus dibuat bertahap 8 kali per detik (rak ema, lampion, denyut
-status), dan animasi CSS di hero serta kartu kontak dijeda saat bagiannya tidak terlihat (`is-offscreen`).
-Animasi halus memaksa browser menyusun 60 frame per detik walaupun dikerjakan GPU.
+Supaya ringan, animasi yang berjalan terus (rak ema, lampion) dibuat bertahap 8 kali per detik, karena
+animasi halus memaksa browser menyusun 60 frame per detik walaupun dikerjakan GPU. Animasi CSS di hero
+serta kartu kontak dijeda saat bagiannya tidak terlihat (`is-offscreen`). Titik status di hero sengaja
+diam karena ia menandai keadaan nyata.
 
 Ada tombol "Jeda animasi" di hero dan footer (WCAG 2.2.2). Pilihannya disimpan di `localStorage`
 (`motion`) dan berlaku di semua halaman; kalau sistem meminta gerak dikurangi, tombolnya disembunyikan

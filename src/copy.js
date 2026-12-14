@@ -3,7 +3,7 @@ export const ui = {
   id: {
     meta: {
       title: 'M. Firdaus Suryaningrat (Shuriza) · Web Developer',
-      description: 'Portofolio Firdaus (Shuriza), web developer di Kediri. Bikin aplikasi web Laravel, integrasi API, dan bot, dari rekap absensi sampai toko online.',
+      description: 'Portofolio Firdaus (Shuriza), web developer Laravel di Kediri. Contohnya rekap absensi pegawai dan toko digital yang pesanannya diurus bot.',
     },
     skip: 'Langsung ke konten',
     motion: { pause: 'Jeda animasi', play: 'Putar animasi' },
@@ -11,10 +11,11 @@ export const ui = {
     hero: {
       kicker: 'Halo, saya Firdaus, biasa pakai nama Shuriza.',
       title: 'Saya bikin aplikasi\u00a0web biar kerjaan manual makin sedikit.',
-      lead: 'Kebanyakan pakai Laravel. Mulai dari rekap absensi pegawai waktu magang, toko produk digital yang pesanannya diurus bot, sampai aplikasi stok gudang yang tetap jalan tanpa internet.',
+      lead: 'Kebanyakan pakai Laravel. Sejauh ini ada rekap absensi pegawai waktu magang, toko produk digital yang pesanannya diurus bot, dan aplikasi stok gudang yang tetap jalan tanpa internet.',
       primary: 'Lihat proyeknya',
       secondary: 'Hubungi saya',
       status: 'Lagi terbuka buat kerja penuh waktu, kontrak, atau proyek lepas',
+      torii: 'Putar torii 3D',
     },
     projects: {
       title: 'Proyek',
@@ -118,6 +119,7 @@ export const ui = {
     footer: { credits: 'Model torii dari 3D Assets dan tekstur kayu dari Poly Haven (CC0).', top: 'Kembali ke atas' },
     cv: {
       title: 'CV',
+      toolbar: 'Menu CV',
       back: 'Kembali ke portofolio',
       print: 'Cetak',
       download: 'Unduh PDF',
@@ -136,7 +138,7 @@ export const ui = {
   en: {
     meta: {
       title: 'M. Firdaus Suryaningrat (Shuriza) · Web Developer',
-      description: 'Portfolio of Firdaus (Shuriza), a web developer in Kediri. Laravel web apps, API and bot integrations, from attendance recaps to online stores.',
+      description: 'Portfolio of Firdaus (Shuriza), a Laravel web developer in Kediri. Work includes an attendance recap system and a digital store where bots handle the orders.',
     },
     skip: 'Skip to content',
     motion: { pause: 'Pause animations', play: 'Play animations' },
@@ -148,6 +150,7 @@ export const ui = {
       primary: 'See the projects',
       secondary: 'Get in touch',
       status: 'Open to full-time, contract, and freelance work',
+      torii: 'Turn the 3D torii',
     },
     projects: {
       title: 'Projects',
@@ -251,6 +254,7 @@ export const ui = {
     footer: { credits: 'Torii model by 3D Assets and wood texture by Poly Haven (CC0).', top: 'Back to top' },
     cv: {
       title: 'CV',
+      toolbar: 'CV menu',
       back: 'Back to portfolio',
       print: 'Print',
       download: 'Download PDF',

@@ -340,7 +340,7 @@
     },
     {
       "id": "carte",
-      "title": "Carte — Affiliate Content Studio",
+      "title": "Carte: Affiliate Content Studio",
       "summary": "Workflow n8n yang mengubah brief produk jadi naskah, suara, video, dan cover, dengan persetujuan lewat Telegram.",
       "problem": "Konten promosi harus sesuai fakta produk, dan langkah yang keluar biaya nggak boleh jalan sebelum disetujui.",
       "role": "Merancang dan menguji workflow-nya.",
@@ -386,7 +386,7 @@
       "id": "lms-cerdas",
       "title": "LMS Cerdas",
       "summary": "LMS Laravel yang menarik materi dan tugas dari LMS kampus, plus pengingat mulai H-7.",
-      "problem": "Materi, tugas, dan tenggat kecer di mana-mana. Di sini dikumpulkan, bisa dicari, dan diingatkan.",
+      "problem": "Materi, tugas, dan tenggat kecer di mana-mana. Aplikasi ini mengumpulkannya di satu tempat yang bisa dicari, lalu mengingatkan sebelum tenggatnya lewat.",
       "role": "Merancang dan membangun aplikasinya.",
       "features": [
         "Sinkron otomatis dari LMS kampus",

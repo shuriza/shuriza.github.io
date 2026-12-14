@@ -1,5 +1,5 @@
 // Gerbang torii 3D di hero. Model CC0 dari 3D Assets, tekstur kayu dari Poly Haven
-// (lihat public/assets/credits.txt). Bisa digeser untuk diputar.
+// (lihat public/assets/credits.txt). Bisa diputar dengan digeser atau tombol panah.
 import {
   Box3,
   BoxGeometry,
@@ -96,6 +96,7 @@ export async function mountTorii(stage, { base, reducedMotion }) {
   const target = { x: 0, y: 0 };
   let drag = null;
   let dragYaw = 0;
+  let keyYaw = 0;
   let yaw = 0;
   let pitch = 0;
   let frame = 0;
@@ -130,14 +131,49 @@ export async function mountTorii(stage, { base, reducedMotion }) {
     previous = time;
     if (!drag) dragYaw *= 0.985;
     const restingYaw = -0.28 + Math.sin(time * 0.00055) * 0.14;
-    yaw += (restingYaw + target.x + dragYaw - yaw) * 0.07;
+    yaw += (restingYaw + target.x + dragYaw + keyYaw - yaw) * 0.07;
     pitch += (target.y - pitch) * 0.07;
     gate.rotation.set(pitch, yaw, 0);
     renderer.render(scene, camera);
   }
 
+  // Kanvas jadi slider: tombol panah memutar dan putarannya bertahan, sedangkan seretan kembali sendiri.
+  const DEG = 180 / Math.PI;
+  canvas.setAttribute('aria-valuemin', String(Math.round(-1.1 * DEG)));
+  canvas.setAttribute('aria-valuemax', String(Math.round(1.1 * DEG)));
+  function setKeyYaw(value) {
+    keyYaw = Math.max(-1.1, Math.min(1.1, value));
+    const degrees = Math.round(keyYaw * DEG);
+    canvas.setAttribute('aria-valuenow', String(degrees));
+    canvas.setAttribute('aria-valuetext', `${degrees}°`);
+  }
+  setKeyYaw(0);
+  canvas.addEventListener('keydown', (event) => {
+    const step = { ArrowRight: 0.15, ArrowUp: 0.15, ArrowLeft: -0.15, ArrowDown: -0.15 }[event.key];
+    if (event.key === 'Home') setKeyYaw(-1.1);
+    else if (event.key === 'End') setKeyYaw(1.1);
+    else if (step) setKeyYaw(keyYaw + step);
+    else return;
+    event.preventDefault();
+  });
+
+  // hanya bisa difokus dan diputar selama animasi boleh jalan, sama seperti seretan
+  function setInteractive(on) {
+    if (on) {
+      canvas.tabIndex = 0;
+      canvas.setAttribute('role', 'slider');
+      canvas.removeAttribute('aria-hidden');
+    } else {
+      if (document.activeElement === canvas) canvas.blur();
+      canvas.removeAttribute('tabindex');
+      canvas.removeAttribute('role');
+      canvas.setAttribute('aria-hidden', 'true');
+    }
+  }
+
   function sync() {
     cancelAnimationFrame(frame);
+    setInteractive(!reducedMotion.matches);
     if (reducedMotion.matches) {
       gate.rotation.set(0, -0.28, 0);
       renderer.render(scene, camera);
@@ -177,6 +213,7 @@ export async function mountTorii(stage, { base, reducedMotion }) {
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
     cancelAnimationFrame(frame);
+    setInteractive(false);
     stage.classList.remove('has-3d');
   });
   canvas.addEventListener('webglcontextrestored', () => {
