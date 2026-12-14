@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import data from '../src/portfolio-data.json' with { type: 'json' };
 import english from '../src/portfolio-data.en.json' with { type: 'json' };
 import { ui } from '../src/copy.js';
-import { LANGS, sections, projectDetail, cvPage, casePage, projectsPage, notFoundPage, pageMeta, projectBySlug } from '../src/render.js';
+import { LANGS, PROJECTS, sections, projectDetail, cvPage, casePage, projectsPage, notFoundPage, pageMeta, projectBySlug } from '../src/render.js';
 
 const publicFile = (path) => new URL(`../public/${path}`, import.meta.url);
 const TEMPLATES = ['index.html', 'cv.html', 'project.html', 'projects.html', '404.html'];
@@ -17,7 +17,7 @@ const allPages = (lang) => [
   projectsPage(lang, '/'),
   notFoundPage(lang, '/'),
   ...data.projects.map((project) => projectDetail(project.id, lang, '/')),
-  ...data.projects.map((project) => casePage(project.slug, lang, '/')),
+  ...PROJECTS.map((project) => casePage(project.slug, lang, '/')),
 ].join('\n');
 
 test('id proyek unik dan semuanya punya teks Inggris', () => {
@@ -92,7 +92,7 @@ test('kategori dan status dikenali di kedua bahasa', () => {
 test('semua bagian bisa dirender tanpa nilai kosong', () => {
   for (const lang of LANGS) {
     assert.doesNotMatch(allPages(lang), /undefined|\[object Object\]|NaN|Invalid Date/);
-    for (const project of data.projects) {
+    for (const project of PROJECTS) {
       const meta = pageMeta('case', lang, project.slug);
       assert.ok(meta.title.includes(projectBySlug(project.slug, lang).title) && meta.description, `${lang} ${project.slug}`);
     }
@@ -113,7 +113,7 @@ test('slug studi kasus unik dan aman dipakai di URL', () => {
 });
 
 test('tautan internal hanya menuju halaman dan bagian yang ada', () => {
-  const routes = new Set(['/', '/cv', '/projects', ...data.projects.map((project) => `/projects/${project.slug}`)]);
+  const routes = new Set(['/', '/cv', '/projects', ...PROJECTS.map((project) => `/projects/${project.slug}`)]);
   const anchors = new Set([...readFileSync(new URL('../index.html', import.meta.url), 'utf8').matchAll(/id="([^"]+)"/g)].map((match) => match[1]));
   for (const lang of LANGS) {
     for (const [, href] of allPages(lang).matchAll(/href="(\/[^"]*|#[^"]*)"/g)) {
@@ -133,4 +133,15 @@ test('bagian khusus halaman lain tidak bentrok dengan bagian beranda', () => {
       assert.ok(!(part in sections), `${name}: <!--r:${part}--> bentrok dengan bagian beranda`);
     }
   }
+});
+
+test('proyek tersembunyi tidak muncul di halaman mana pun', () => {
+  const hidden = data.projects.filter((project) => project.hidden);
+  for (const lang of LANGS) {
+    const html = allPages(lang);
+    for (const project of hidden) {
+      assert.doesNotMatch(html, new RegExp(`/projects/${project.slug}\\b|data-project="${project.id}"`), `${project.id} masih tampil`);
+    }
+  }
+  for (const id of data.cvProjects) assert.ok(!hidden.some((project) => project.id === id), `proyek CV disembunyikan: ${id}`);
 });

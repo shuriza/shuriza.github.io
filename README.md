@@ -22,7 +22,8 @@ npm run preview
 | Screenshot | taruh di `public/project-evidence/`, lalu daftarkan di `screenshots` |
 
 Setiap proyek punya `featured` (tampil sebagai kartu besar atau di daftar) dan `status`
-(`live`, `source`, `private`). Habis ngedit, jalankan `npm test`.
+(`live`, `source`, `private`). Tambahkan `"hidden": true` untuk menyembunyikan proyek dari
+semua halaman dan sitemap tanpa menghapus datanya. Habis ngedit, jalankan `npm test`.
 
 Screenshot pertama proyek unggulan jadi sampul kartu dan butuh versi kecilnya juga,
 namanya sama ditambah `-sm`: `nama.webp` (1280×800) dan `nama-sm.webp` (lebar 720).

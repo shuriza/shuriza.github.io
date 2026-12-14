@@ -1,8 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import data from './src/portfolio-data.json' with { type: 'json' };
-import { sections, cvPage, casePage, projectsPage, notFoundPage, pageMeta, jsonLd } from './src/render.js';
+import { PROJECTS, sections, cvPage, casePage, projectsPage, notFoundPage, pageMeta, jsonLd } from './src/render.js';
 
 // Header keamanan produksi ada di vercel.json; preview lokal memakai yang sama supaya CSP ikut teruji.
 // (tanpa upgrade-insecure-requests dan HSTS, karena preview berjalan di http://localhost)
@@ -16,7 +15,7 @@ const SITE_URL = (process.env.SITE_URL || 'https://shuriza.tech').replace(/\/$/,
 
 // berkas HTML → jenis halaman
 const PAGES = { 'index.html': 'home', 'cv.html': 'cv', 'project.html': 'case', 'projects.html': 'projects', '404.html': 'notfound' };
-const slugs = new Set(data.projects.map((project) => project.slug));
+const slugs = new Set(PROJECTS.map((project) => project.slug));
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (value) => String(value).replace(/[&<>"]/g, (char) => ENTITIES[char]);
 
@@ -82,7 +81,7 @@ function prerender() {
       },
     },
     generateBundle() {
-      const paths = ['/', '/cv', '/projects', ...data.projects.map((project) => `/projects/${project.slug}`)];
+      const paths = ['/', '/cv', '/projects', ...PROJECTS.map((project) => `/projects/${project.slug}`)];
       const urls = paths.map((path) => `  <url><loc>${SITE_URL}${path === '/' ? '/' : path}</loc></url>`).join('\n');
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n` });
       this.emitFile({
@@ -98,7 +97,7 @@ function prerender() {
       if (!existsSync(template)) return;
       const html = readFileSync(template, 'utf8');
       mkdirSync(join(outDir, 'projects'), { recursive: true });
-      for (const project of data.projects) {
+      for (const project of PROJECTS) {
         writeFileSync(join(outDir, 'projects', `${project.slug}.html`), fill(html, 'case', base, project.slug));
       }
       rmSync(template);

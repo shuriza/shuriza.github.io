@@ -5,6 +5,8 @@ import english from './portfolio-data.en.json' with { type: 'json' };
 import { ui } from './copy.js';
 
 export const LANGS = ['id', 'en'];
+// Proyek bertanda "hidden": true tidak tampil di mana pun (halaman, sitemap), tapi datanya tetap ada.
+export const PROJECTS = data.projects.filter((project) => !project.hidden);
 // baris proyek lain yang tampil sebelum tombol "tampilkan lainnya"
 export const ROWS_SHOWN = 6;
 
@@ -19,7 +21,7 @@ export function content(lang = 'id') {
     profile: { ...data.profile, ...over.profile },
     experience: data.experience.map((item) => ({ ...item, ...over.experience[item.id] })),
     education: data.education.map((item) => ({ ...item, ...over.education[item.id] })),
-    projects: data.projects.map((item) => ({ ...item, ...over.projects[item.id] })),
+    projects: PROJECTS.map((item) => ({ ...item, ...over.projects[item.id] })),
   };
 }
 
