@@ -187,14 +187,14 @@ where id = 1 and btrim(display_name) in ('', '-');
 
 update public.profile
 set
-  role = 'Junior Laravel Developer',
+  role = 'Laravel Developer',
   status = 'Terbuka untuk Magang',
   location = 'Kediri, Jawa Timur',
   focus = 'Laravel & API Integration',
   education = 'D3 Manajemen Informatika · IPK 3,63',
   bio_primary = 'Lulusan D3 Manajemen Informatika dengan fokus pada pengembangan aplikasi web berbasis Laravel, PHP, MySQL, dan integrasi API.',
   bio_secondary = 'Saya mengembangkan sistem rekap absensi untuk DPMPTSP Kota Kediri serta aplikasi manajemen tugas yang terintegrasi Google Classroom, Gemini AI, dan Telegram Bot. Saya juga tertarik dan sedang mendalami penerapan AI dalam pengembangan aplikasi web.',
-  hero_description = 'Junior Laravel Developer dengan pengalaman membangun aplikasi operasional, integrasi API, autentikasi, dan laporan berbasis data.',
+  hero_description = 'Laravel Developer dengan pengalaman membangun aplikasi operasional, integrasi API, autentikasi, dan laporan berbasis data.',
   hero_roles = array['REST API · OAuth · AI Integration', 'Blade · Alpine.js · Tailwind CSS']
 where id = 1;
 
@@ -269,7 +269,7 @@ alter table public.profile add column if not exists languages jsonb not null def
 
 update public.profile
 set
-  cv_headline = 'Junior Laravel Developer',
+  cv_headline = 'Laravel Developer',
   cv_summary = 'Lulusan D3 Manajemen Informatika Politeknik Negeri Malang dengan IPK 3,63 dan dasar Rekayasa Perangkat Lunak. Berpengalaman membangun aplikasi Laravel 11/12 berbasis MySQL untuk kebutuhan instansi dan akademik, termasuk REST API, Google OAuth, integrasi Gemini dan Telegram, serta laporan Excel/PDF. Tertarik dan sedang mendalami penerapan Artificial Intelligence (AI) dalam pengembangan aplikasi web.',
   soft_skills = array['Problem Solving', 'Kolaborasi Tim', 'Komunikasi', 'Manajemen Waktu'],
   languages = '[{"name":"Bahasa Indonesia","level":"Native"},{"name":"English","level":"Basic"}]'::jsonb
@@ -279,7 +279,7 @@ where id = 1;
 alter table public.profile drop column if exists cv_education;
 
 update public.profile
-set cv_headline = 'Junior Fullstack Web Developer'
+set cv_headline = 'Full-Stack Web Developer'
 where id = 1 and (cv_headline = '' or cv_headline = 'Fullstack Web Developer');
 
 -- Timpa ringkasan lama bergaya mahasiswa hanya jika masih boilerplate default,

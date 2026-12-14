@@ -25,7 +25,7 @@ const validProject = {
 const validProfile = {
   display_name: "M. Firdaus Suryaningrat",
   short_name: "Shuriza",
-  role: "Junior Fullstack Web Developer",
+  role: "Full-Stack Web Developer",
   bio_primary: "Membangun aplikasi web.",
   bio_secondary: "Terbuka untuk belajar.",
   location: "Kediri, Jawa Timur",
@@ -38,7 +38,7 @@ const validProfile = {
   linkedin: "https://www.linkedin.com/in/m-firdaus-suryaningrat-73a471338/",
   website: "https://shuriza.tech",
   hero_description: "Portfolio web developer.",
-  cv_headline: "Junior Fullstack Web Developer",
+  cv_headline: "Full-Stack Web Developer",
   cv_summary: "Ringkasan profesional.",
   hero_roles: "Membangun aplikasi web",
   soft_skills: "Komunikasi\nKolaborasi",

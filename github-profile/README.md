@@ -1,6 +1,6 @@
 # M. Firdaus Suryaningrat
 
-**Junior Fullstack Web Developer | Laravel, Next.js, and MySQL**
+**Fullstack Web Developer | Laravel, Next.js, and MySQL**
 
 I am a web developer from Kediri, East Java. I build applications that simplify
 operational workflows, from attendance reporting to task automation and content
@@ -47,7 +47,7 @@ Security for server-side access control.
 
 ## Currently
 
-- Open to **Junior Backend Developer**, **Junior Fullstack Developer**, and
+- Open to **Backend Developer**, **Fullstack Developer**, and
   **Web Developer** opportunities.
 - Strengthening automated testing, API design, and production deployment.
 - Available for on-site, hybrid, or remote opportunities.

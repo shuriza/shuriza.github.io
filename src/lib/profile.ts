@@ -58,7 +58,7 @@ export const fallbackProfile: Profile = {
   id: 1,
   display_name: "M. Firdaus Suryaningrat",
   short_name: "Shuriza",
-  role: "Junior Web Developer | AI Automation",
+  role: "Web Developer | AI Automation",
   bio_primary:
     "Lulusan D3 Manajemen Informatika dengan fokus pada pengembangan aplikasi web berbasis Laravel, PHP, MySQL, integrasi AI/API, dan automasi alur kerja.",
   bio_secondary:
@@ -76,8 +76,8 @@ export const fallbackProfile: Profile = {
     "Token/API Awareness · Workflow Automation",
   ],
   hero_description:
-    "Junior web developer dengan pengalaman membangun aplikasi operasional, integrasi AI/API, workflow automation, dan laporan berbasis data.",
-  cv_headline: "Junior Web Developer | AI Automation, Laravel",
+    "Web developer dengan pengalaman membangun aplikasi operasional, integrasi AI/API, workflow automation, dan laporan berbasis data.",
+  cv_headline: "Web Developer | AI Automation, Laravel",
   cv_summary:
     "Lulusan D3 Manajemen Informatika Politeknik Negeri Malang (IPK 3,63) dengan pengalaman membangun aplikasi web dan automasi berbasis Laravel, PHP, MySQL, serta integrasi AI/API. Dalam tim empat mahasiswa, mengembangkan sebagian besar alur sistem rekap absensi DPMPTSP, termasuk impor dan validasi Excel, dashboard analitik, laporan Excel/PDF, dan demo kepada pengguna. Membangun Todo AI dengan Gemini, Google Classroom, dan Telegram Bot; membangun Shuriza Store sebagai e-commerce produk digital dengan checkout guest, multi-gateway payment, sinkronisasi stok, serta otomasi bot WhatsApp dan Telegram. Sedang memperdalam AI agent, prompt design, pengujian respons, dan dokumentasi SOP.",
   cv_experiences: [

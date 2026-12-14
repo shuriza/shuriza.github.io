@@ -230,7 +230,7 @@ alter table public.profile add column if not exists languages jsonb not null def
 alter table public.profile drop column if exists cv_education;
 
 update public.profile
-set cv_headline = 'Junior Fullstack Web Developer'
+set cv_headline = 'Full-Stack Web Developer'
 where id = 1 and (cv_headline = '' or cv_headline = 'Fullstack Web Developer');
 
 update public.profile
