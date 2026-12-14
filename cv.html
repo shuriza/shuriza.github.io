@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CV · {{title}}</title>
     <meta name="description" content="{{description}}" />
-    <link rel="canonical" href="{{siteUrl}}/cv.html" />
+    <link rel="canonical" href="{{siteUrl}}/cv" />
     <meta property="og:type" content="profile" />
-    <meta property="og:url" content="{{siteUrl}}/cv.html" />
+    <meta property="og:url" content="{{siteUrl}}/cv" />
     <meta property="og:title" content="CV · {{title}}" />
     <meta property="og:description" content="{{description}}" />
     <meta property="og:image" content="{{siteUrl}}/og.jpg" />
@@ -15,6 +15,13 @@
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
     <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/shippori-800.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // versi Inggris dirender setelah datanya dimuat, jadi tampilan ditahan sebentar supaya tidak berkedip
+      if (new URLSearchParams(location.search).get('lang') === 'en') {
+        document.documentElement.classList.add('translating');
+        setTimeout(function () { document.documentElement.classList.remove('translating'); }, 2500);
+      }
+    </script>
     <link rel="stylesheet" href="/src/cv.css" />
     <script type="module" src="/src/cv.js"></script>
   </head>

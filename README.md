@@ -33,15 +33,38 @@ Kalau menambah huruf Jepang lain, buat ulang `shippori-jp.woff2` lewat
 `https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&text=HURUFNYA`
 dan tambahkan kodenya di `src/fonts.css` (test akan mengingatkan).
 
+## Halaman
+
+| Alamat | Isi |
+| --- | --- |
+| `/` | Beranda (`index.html`) |
+| `/cv` | CV yang bisa dicetak (`cv.html`) |
+| `/projects` | Daftar semua proyek (`projects.html`) |
+| `/projects/<slug>` | Studi kasus tiap proyek, dibuat otomatis dari `project.html` |
+| halaman lain | `404.html`, dengan rubah yang kebingungan |
+
+`slug` di `src/portfolio-data.json` sengaja sama dengan alamat di portofolio lama, jadi tautan
+lama (README GitHub, LinkedIn, hasil pencarian) tetap jalan. Jangan diubah kecuali memang perlu.
+
+Bahasa Indonesia ditulis langsung ke HTML saat build; bahasa Inggris (`?lang=en`) dirender di browser.
+
+## Gambar rak ema dan rubah
+
+`public/img/stack.svg`, `stack-still.svg`, dan `fox.svg` dibuat oleh `npm run art`
+(`tools/art/stack-svg.mjs`). Animasinya sengaja bertahap 8 kali per detik seperti sprite game:
+Chrome hanya menggambar ulang saat ada yang berubah, jadi bebannya jauh lebih ringan
+daripada animasi halus. Kalau menambah papan, ikutkan ikonnya di `tools/art/icons`.
+
 ## Deploy
 
-Situs statis: build command `npm run build`, folder `dist`. Kalau domainnya bukan
-`shuriza.tech`, set env `SITE_URL` supaya gambar preview, `canonical`, dan sitemap benar.
+Hosting Vercel, pengaturannya di `vercel.json`: build `npm run build`, folder `dist`,
+alamat tanpa `.html` (`cleanUrls`), dan header keamanan (CSP dan kawan-kawan).
+`npm run preview` memakai header yang sama, jadi CSP ikut teruji di lokal.
 
-Tombol "Studi kasus lengkap" masih mengarah ke `shuriza.tech/projects/...` (portofolio v1).
-Kalau v2 menggantikan v1 di domain yang sama, halaman itu ikut hilang, jadi pindahkan dulu
-atau pakai subdomain.
+Kalau domainnya bukan `shuriza.tech`, set env `SITE_URL` supaya gambar preview, `canonical`,
+dan sitemap benar.
 
 ## Aset
 
-Model torii dan tekstur kayu berlisensi CC0, sumbernya di `public/assets/credits.txt`.
+Model torii dan tekstur kayu berlisensi CC0, logo teknologi dari Devicon (MIT).
+Sumbernya di `public/assets/credits.txt`.

@@ -2,12 +2,13 @@
   "profile": {
     "name": "M. Firdaus Suryaningrat",
     "nickname": "Shuriza",
-    "jobTitle": "Junior Web Developer",
+    "jobTitle": "Web Developer",
     "email": "firdausmfirdaus657@gmail.com",
     "phone": "0817-7509-3906",
     "whatsapp": "6281775093906",
     "github": "https://github.com/shuriza",
     "linkedin": "https://www.linkedin.com/in/m-firdaus-suryaningrat-73a471338/",
+    "website": "https://shuriza.tech",
     "location": "Kediri, Jawa Timur"
   },
   "experience": [
@@ -36,7 +37,7 @@
       "program": "D3 Manajemen Informatika",
       "year": "2023",
       "period": "2023 – 2026",
-      "note": "IPK 3,63"
+      "note": ""
     },
     {
       "id": "smkn1-kertosono",
@@ -68,7 +69,7 @@
       "featured": true,
       "github": "https://github.com/shuriza/rekap_absensi",
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/sistem-rekap-absensi-dpmptsp",
+      "slug": "sistem-rekap-absensi-dpmptsp",
       "screenshots": [
         { "file": "rekap-dashboard.webp", "alt": "Dasbor: kehadiran per departemen dan tren setahun", "altEn": "Dashboard: attendance by department and yearly trend" },
         { "file": "rekap-bulanan.webp", "alt": "Rekap bulanan, telat, izin, dan alpa ditandai warna", "altEn": "Monthly recap with late, leave, and absent days colour-coded" },
@@ -95,7 +96,7 @@
       "featured": true,
       "github": null,
       "demo": "https://shurizastore.biz.id/",
-      "caseStudy": "https://shuriza.tech/projects/shuriza-store",
+      "slug": "shuriza-store",
       "screenshots": [
         { "file": "store-home.webp", "alt": "Halaman depan Shuriza Store", "altEn": "Shuriza Store home page" }
       ]
@@ -119,7 +120,7 @@
       "featured": true,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/luncur",
+      "slug": "luncur",
       "screenshots": [
         { "file": "luncur-dashboard.webp", "alt": "Dasbor proyek Luncur", "altEn": "Luncur project dashboard" },
         { "file": "luncur-preview.webp", "alt": "Pratinjau situs sebelum terbit", "altEn": "Site preview before publishing" },
@@ -145,7 +146,7 @@
       "featured": true,
       "github": "https://github.com/shuriza/gudang-scan",
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/gudang-scan",
+      "slug": "gudang-scan",
       "media": "phones",
       "screenshots": [
         { "file": "gudang-dashboard.webp", "alt": "Ringkasan stok gudang", "altEn": "Warehouse stock overview" },
@@ -173,7 +174,7 @@
       "featured": true,
       "github": "https://github.com/shuriza/focus-tracker",
       "demo": "https://focus-tracker-one-wheat.vercel.app",
-      "caseStudy": "https://shuriza.tech/projects/focus-tracker",
+      "slug": "focus-tracker",
       "screenshots": [
         { "file": "focus-home.webp", "alt": "Halaman depan Fokus Kerja", "altEn": "Fokus Kerja landing page" }
       ]
@@ -197,7 +198,7 @@
       "featured": true,
       "github": "https://github.com/shuriza/todos",
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/todo-ai",
+      "slug": "todo-ai",
       "screenshots": [
         { "file": "todo-dashboard.webp", "alt": "Dasbor Todo AI dengan Matriks Eisenhower", "altEn": "Todo AI dashboard with the Eisenhower Matrix" }
       ]
@@ -221,7 +222,7 @@
       "featured": false,
       "github": "https://github.com/shuriza/CosplayNesia",
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/cosplaynesia",
+      "slug": "cosplaynesia",
       "screenshots": []
     },
     {
@@ -243,7 +244,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/akui-hris",
+      "slug": "akui-hris",
       "screenshots": []
     },
     {
@@ -265,7 +266,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/website-komunitas-desa-muneng",
+      "slug": "website-komunitas-desa-muneng",
       "screenshots": []
     },
     {
@@ -287,7 +288,7 @@
       "featured": false,
       "github": "https://github.com/shuriza/front-end-lab",
       "demo": "https://front-end-lab-sigma.vercel.app",
-      "caseStudy": "https://shuriza.tech/projects/front-end-lab",
+      "slug": "front-end-lab",
       "screenshots": [
         { "file": "front-end-lab.webp", "alt": "Dashboard front-end lab", "altEn": "Front-end lab dashboard" }
       ]
@@ -311,7 +312,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/antrian-loket",
+      "slug": "antrian-loket",
       "screenshots": []
     },
     {
@@ -333,7 +334,7 @@
       "featured": false,
       "github": "https://github.com/shuriza/bawang",
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/kandangan-fresh",
+      "slug": "kandangan-fresh",
       "screenshots": []
     },
     {
@@ -355,7 +356,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/carte-affiliate-content-studio",
+      "slug": "carte-affiliate-content-studio",
       "screenshots": []
     },
     {
@@ -377,7 +378,7 @@
       "featured": false,
       "github": "https://github.com/shuriza/shopee-seller-notifikasi",
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/shopee-seller-notifikasi",
+      "slug": "shopee-seller-notifikasi",
       "screenshots": []
     },
     {
@@ -399,7 +400,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/lms-cerdas",
+      "slug": "lms-cerdas",
       "screenshots": []
     },
     {
@@ -416,7 +417,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/sosmed-storefront",
+      "slug": "sosmed-storefront",
       "screenshots": []
     },
     {
@@ -438,7 +439,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/dashboard-visualisasi-data-jkn",
+      "slug": "dashboard-visualisasi-data-jkn",
       "screenshots": []
     },
     {
@@ -455,7 +456,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/arsip-surat",
+      "slug": "arsip-surat",
       "screenshots": []
     },
     {
@@ -472,7 +473,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/tokoku",
+      "slug": "tokoku",
       "screenshots": []
     },
     {
@@ -489,7 +490,7 @@
       "featured": false,
       "github": "https://github.com/shuriza/web-anime",
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/web-anime",
+      "slug": "web-anime",
       "screenshots": []
     },
     {
@@ -506,7 +507,7 @@
       "featured": false,
       "github": null,
       "demo": null,
-      "caseStudy": "https://shuriza.tech/projects/aplikasi-mobile-polinema",
+      "slug": "aplikasi-mobile-polinema",
       "screenshots": []
     }
   ],

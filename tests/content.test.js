@@ -4,9 +4,21 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import data from '../src/portfolio-data.json' with { type: 'json' };
 import english from '../src/portfolio-data.en.json' with { type: 'json' };
 import { ui } from '../src/copy.js';
-import { LANGS, sections, projectDetail, cvPage } from '../src/render.js';
+import { LANGS, sections, projectDetail, cvPage, casePage, projectsPage, notFoundPage, pageMeta, projectBySlug } from '../src/render.js';
 
 const publicFile = (path) => new URL(`../public/${path}`, import.meta.url);
+const TEMPLATES = ['index.html', 'cv.html', 'project.html', 'projects.html', '404.html'];
+// semua HTML yang bisa muncul di situs, untuk satu bahasa
+const allPages = (lang) => [
+  ...Object.values(sections).map((render) => render(lang, '/')),
+  sections.header(lang, '/', false),
+  sections.footer(lang, '/', false),
+  cvPage(lang, '/'),
+  projectsPage(lang, '/'),
+  notFoundPage(lang, '/'),
+  ...data.projects.map((project) => projectDetail(project.id, lang, '/')),
+  ...data.projects.map((project) => casePage(project.slug, lang, '/')),
+].join('\n');
 
 test('id proyek unik dan semuanya punya teks Inggris', () => {
   const ids = data.projects.map((project) => project.id);
@@ -35,10 +47,8 @@ test('screenshot dan bukti sertifikat ada di public/', () => {
 
 test('semua gambar, font, dan file yang dirujuk halaman ada di public/', () => {
   const html = [
-    ...LANGS.flatMap((lang) => Object.values(sections).map((render) => render(lang, '/'))),
-    ...data.projects.map((project) => projectDetail(project.id, 'id', '/')),
-    readFileSync(new URL('../index.html', import.meta.url), 'utf8'),
-    readFileSync(new URL('../cv.html', import.meta.url), 'utf8'),
+    ...LANGS.map(allPages),
+    ...TEMPLATES.map((name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8')),
     readFileSync(new URL('../src/fonts.css', import.meta.url), 'utf8'),
   ].join('\n');
   // src="", srcset="", href="" dan url("") yang menunjuk ke file lokal
@@ -81,18 +91,46 @@ test('kategori dan status dikenali di kedua bahasa', () => {
 
 test('semua bagian bisa dirender tanpa nilai kosong', () => {
   for (const lang of LANGS) {
-    const html = [
-      ...Object.values(sections).map((render) => render(lang, '/')),
-      cvPage(lang, '/'),
-      ...data.projects.map((project) => projectDetail(project.id, lang, '/')),
-    ].join('');
-    assert.doesNotMatch(html, /undefined|\[object Object\]|NaN|Invalid Date/);
+    assert.doesNotMatch(allPages(lang), /undefined|\[object Object\]|NaN|Invalid Date/);
+    for (const project of data.projects) {
+      const meta = pageMeta('case', lang, project.slug);
+      assert.ok(meta.title.includes(projectBySlug(project.slug, lang).title) && meta.description, `${lang} ${project.slug}`);
+    }
   }
 });
 
 test('tidak ada sisa kode dari situs lain', () => {
-  const sources = ['../index.html', '../cv.html', ...readdirSync(new URL('../src/', import.meta.url)).map((name) => `../src/${name}`)];
+  const sources = [...TEMPLATES.map((name) => `../${name}`), ...readdirSync(new URL('../src/', import.meta.url)).map((name) => `../src/${name}`)];
   for (const path of sources) {
     assert.doesNotMatch(readFileSync(new URL(path, import.meta.url), 'utf8'), /athhj|thhj-|__CF\$cv|9router/i, path);
+  }
+});
+
+test('slug studi kasus unik dan aman dipakai di URL', () => {
+  const slugs = data.projects.map((project) => project.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const slug of slugs) assert.match(slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, slug);
+});
+
+test('tautan internal hanya menuju halaman dan bagian yang ada', () => {
+  const routes = new Set(['/', '/cv', '/projects', ...data.projects.map((project) => `/projects/${project.slug}`)]);
+  const anchors = new Set([...readFileSync(new URL('../index.html', import.meta.url), 'utf8').matchAll(/id="([^"]+)"/g)].map((match) => match[1]));
+  for (const lang of LANGS) {
+    for (const [, href] of allPages(lang).matchAll(/href="(\/[^"]*|#[^"]*)"/g)) {
+      if (/^\/(project-evidence|certificates|img|fonts)\//.test(href)) continue;
+      const [path, hash] = href.split('#');
+      if (path) assert.ok(routes.has(path.split('?')[0]), `rute tidak ada: ${href}`);
+      if (hash && hash.startsWith('p-') === false && hash !== 'isi') assert.ok(anchors.has(hash), `bagian tidak ada: ${href}`);
+    }
+  }
+});
+
+test('bagian khusus halaman lain tidak bentrok dengan bagian beranda', () => {
+  for (const name of TEMPLATES.filter((file) => file !== 'index.html')) {
+    const html = readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+    for (const [, part] of html.matchAll(/<!--r:(\w+)-->/g)) {
+      if (part === 'header' || part === 'footer') continue;
+      assert.ok(!(part in sections), `${name}: <!--r:${part}--> bentrok dengan bagian beranda`);
+    }
   }
 });

@@ -2,8 +2,8 @@
 export const ui = {
   id: {
     meta: {
-      title: 'M. Firdaus Suryaningrat (Shuriza) · Junior Web Developer',
-      description: 'Portofolio Firdaus (Shuriza), junior web developer di Kediri. Bikin aplikasi web Laravel, integrasi API, dan bot, dari rekap absensi sampai toko online.',
+      title: 'M. Firdaus Suryaningrat (Shuriza) · Web Developer',
+      description: 'Portofolio Firdaus (Shuriza), web developer di Kediri. Bikin aplikasi web Laravel, integrasi API, dan bot, dari rekap absensi sampai toko online.',
     },
     skip: 'Langsung ke konten',
     nav: { label: 'Navigasi utama', projects: 'Proyek', about: 'Tentang', skills: 'Keahlian', contact: 'Kontak', menu: 'Menu', language: 'Bahasa' },
@@ -45,7 +45,7 @@ export const ui = {
       ],
       facts: [
         ['Domisili', 'Kediri, Jawa Timur'],
-        ['Pendidikan', 'D3 Manajemen Informatika, IPK 3,63'],
+        ['Pendidikan', 'D3 Manajemen Informatika'],
         ['Bahasa', 'Indonesia, Inggris (dasar)'],
         ['Stack utama', 'Laravel, PHP, MySQL'],
       ],
@@ -63,6 +63,7 @@ export const ui = {
     skills: {
       title: 'Yang biasa saya pakai',
       groups: { backend: 'Backend & database', frontend: 'Frontend', integrations: 'Integrasi & otomasi', tools: 'Alat kerja' },
+      rackAlt: 'Stack utama di papan ema kuil: PHP, Laravel, Livewire, JavaScript, TypeScript, React, Next.js, Tailwind CSS, MySQL, PostgreSQL, SQLite, Supabase, Node.js, Docker, Git, dan Vite, dijaga rubah kecil.',
     },
     certificates: {
       title: 'Sertifikat',
@@ -82,13 +83,35 @@ export const ui = {
       copyFailed: 'Gagal menyalin, salin manual ya',
       cv: 'Lihat CV',
     },
+    case: {
+      back: 'Semua proyek',
+      suffix: 'Studi kasus · Shuriza',
+      more: 'Proyek lain',
+      previous: '← Sebelumnya',
+      next: 'Berikutnya →',
+      ctaTitle: 'Punya masalah yang mirip?',
+      ctaText: 'Ceritain aja kebutuhannya. Kalau cocok, kita bahas bareng cara ngerjainnya.',
+      ctaButton: 'Hubungi saya',
+    },
+    projectsPage: {
+      title: 'Semua proyek',
+      back: 'Kembali ke beranda',
+      intro: '{n} proyek, dari tugas kuliah sampai aplikasi yang dipakai beneran. Klik salah satu buat lihat ceritanya.',
+      description: 'Daftar lengkap proyek Firdaus (Shuriza): aplikasi Laravel, integrasi API, bot, dan eksperimen web.',
+    },
+    notFound: {
+      title: 'Halamannya nggak ketemu',
+      text: 'Mungkin alamatnya berubah waktu situs ini dirombak. Rubahnya juga bingung. Coba mulai dari beranda atau daftar proyek.',
+      home: 'Ke beranda',
+      projects: 'Lihat semua proyek',
+    },
     footer: { credits: 'Model torii dari 3D Assets dan tekstur kayu dari Poly Haven (CC0).', top: 'Kembali ke atas' },
     cv: {
       title: 'CV',
       back: 'Kembali ke portofolio',
       print: 'Cetak / simpan PDF',
       summaryTitle: 'Ringkasan',
-      summary: 'Lulusan D3 Manajemen Informatika Politeknik Negeri Malang (IPK 3,63) yang fokus di Laravel, PHP, dan MySQL, termasuk integrasi API dan bot. Waktu magang di DPMPTSP Kota Kediri mengerjakan sebagian besar alur rekap absensi: impor dan validasi Excel, dasbor, serta laporan. Di luar itu membangun Todo AI dan Shuriza Store.',
+      summary: 'Lulusan D3 Manajemen Informatika Politeknik Negeri Malang yang fokus di Laravel, PHP, dan MySQL, termasuk integrasi API dan bot. Waktu magang di DPMPTSP Kota Kediri mengerjakan sebagian besar alur rekap absensi: impor dan validasi Excel, dasbor, serta laporan. Di luar itu membangun Todo AI dan Shuriza Store.',
       experience: 'Pengalaman',
       projects: 'Proyek pilihan',
       education: 'Pendidikan',
@@ -101,8 +124,8 @@ export const ui = {
   },
   en: {
     meta: {
-      title: 'M. Firdaus Suryaningrat (Shuriza) · Junior Web Developer',
-      description: 'Portfolio of Firdaus (Shuriza), a junior web developer in Kediri. Laravel web apps, API and bot integrations, from attendance recaps to online stores.',
+      title: 'M. Firdaus Suryaningrat (Shuriza) · Web Developer',
+      description: 'Portfolio of Firdaus (Shuriza), a web developer in Kediri. Laravel web apps, API and bot integrations, from attendance recaps to online stores.',
     },
     skip: 'Skip to content',
     nav: { label: 'Main navigation', projects: 'Projects', about: 'About', skills: 'Skills', contact: 'Contact', menu: 'Menu', language: 'Language' },
@@ -144,7 +167,7 @@ export const ui = {
       ],
       facts: [
         ['Based in', 'Kediri, East Java'],
-        ['Education', 'Diploma in Informatics Management, GPA 3.63'],
+        ['Education', 'Diploma in Informatics Management'],
         ['Languages', 'Indonesian, English (basic)'],
         ['Main stack', 'Laravel, PHP, MySQL'],
       ],
@@ -162,6 +185,7 @@ export const ui = {
     skills: {
       title: 'What I work with',
       groups: { backend: 'Backend & databases', frontend: 'Frontend', integrations: 'Integrations & automation', tools: 'Tools' },
+      rackAlt: 'Main stack on shrine ema plaques: PHP, Laravel, Livewire, JavaScript, TypeScript, React, Next.js, Tailwind CSS, MySQL, PostgreSQL, SQLite, Supabase, Node.js, Docker, Git, and Vite, watched by a little fox.',
     },
     certificates: {
       title: 'Certificates',
@@ -181,13 +205,35 @@ export const ui = {
       copyFailed: "Couldn't copy it, please copy by hand",
       cv: 'View CV',
     },
+    case: {
+      back: 'All projects',
+      suffix: 'Case study · Shuriza',
+      more: 'More projects',
+      previous: '← Previous',
+      next: 'Next →',
+      ctaTitle: 'Got a similar problem?',
+      ctaText: "Tell me what you need. If it's a good fit, we'll work out how to build it together.",
+      ctaButton: 'Get in touch',
+    },
+    projectsPage: {
+      title: 'All projects',
+      back: 'Back to home',
+      intro: '{n} projects, from coursework to apps people actually use. Open one to read its story.',
+      description: 'Every project by Firdaus (Shuriza): Laravel apps, API integrations, bots, and web experiments.',
+    },
+    notFound: {
+      title: "This page doesn't exist",
+      text: 'The address may have changed when this site was rebuilt. The fox is confused too. Try the home page or the project list.',
+      home: 'Go home',
+      projects: 'See all projects',
+    },
     footer: { credits: 'Torii model by 3D Assets and wood texture by Poly Haven (CC0).', top: 'Back to top' },
     cv: {
       title: 'CV',
       back: 'Back to portfolio',
       print: 'Print / save as PDF',
       summaryTitle: 'Summary',
-      summary: 'Diploma graduate in Informatics Management from Politeknik Negeri Malang (GPA 3.63), focused on Laravel, PHP, and MySQL, including API and bot integrations. During an internship at a Kediri government office, built most of the attendance recap flow: Excel import and validation, dashboards, and reports. Also built Todo AI and Shuriza Store.',
+      summary: 'Diploma graduate in Informatics Management from Politeknik Negeri Malang, focused on Laravel, PHP, and MySQL, including API and bot integrations. During an internship at a Kediri government office, built most of the attendance recap flow: Excel import and validation, dashboards, and reports. Also built Todo AI and Shuriza Store.',
       experience: 'Experience',
       projects: 'Selected projects',
       education: 'Education',

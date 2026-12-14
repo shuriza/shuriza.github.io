@@ -26,7 +26,12 @@ export function content(lang = 'id') {
 const shotUrl = (base, shot) => `${base}project-evidence/${shot.file}`;
 const thumbUrl = (base, shot) => shotUrl(base, shot).replace(/\.webp$/, '-sm.webp');
 const shotAlt = (shot, lang) => (lang === 'en' ? shot.altEn : shot.alt);
-const cvUrl = (base, lang) => `${base}cv.html${lang === 'en' ? '?lang=en' : ''}`;
+const langQuery = (lang) => (lang === 'en' ? '?lang=en' : '');
+const cvUrl = (base, lang) => `${base}cv${langQuery(lang)}`;
+const homeUrl = (base, lang) => `${base}${langQuery(lang)}`;
+// Alamat studi kasus sama dengan portofolio lama (v1), jadi tautan lama tetap jalan.
+export const caseUrl = (base, project, lang) => `${base}projects/${project.slug}${langQuery(lang)}`;
+export const projectsUrl = (base, lang) => `${base}projects${langQuery(lang)}`;
 
 function external(href, label, className = '') {
   const cls = className ? ` class="${className}"` : '';
@@ -36,8 +41,8 @@ function external(href, label, className = '') {
 const tags = (items) => `<ul class="tags">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
 const badge = (status, t) => `<span class="badge badge-${status}">${esc(t.status[status])}</span>`;
 
-// Tanpa JS tautan ini membuka studi kasus; dengan JS membuka dialog detail.
-const projectLink = (project) => `href="${esc(project.caseStudy)}" data-project="${project.id}" aria-haspopup="dialog" target="_blank" rel="noopener"`;
+// Tanpa JS tautan ini membuka halaman studi kasus; dengan JS membuka dialog detail.
+const projectLink = (project, base, lang, dialog = true) => `href="${caseUrl(base, project, lang)}"${dialog ? ` data-project="${project.id}" aria-haspopup="dialog"` : ''}`;
 
 // Sampul kartu dikirim dua ukuran: thumbnail untuk layar biasa, ukuran penuh untuk layar tajam.
 function cardMedia(project, base) {
@@ -54,7 +59,7 @@ function cardMedia(project, base) {
   return `<div class="card-media${phones ? ' phones' : ''}">${images}</div>`;
 }
 
-function card(project, base, t) {
+function card(project, base, t, lang) {
   return `<li class="card" data-reveal>
     ${cardMedia(project, base)}
     <div class="card-body">
@@ -63,7 +68,7 @@ function card(project, base, t) {
       <p>${esc(project.summary)}</p>
       ${tags(project.tech.slice(0, 4))}
       <div class="card-links">
-        <a class="story-link" ${projectLink(project)}>${esc(t.projects.story)}<span class="sr-only">: ${esc(project.title)}</span></a>
+        <a class="story-link" ${projectLink(project, base, lang)}>${esc(t.projects.story)}<span class="sr-only">: ${esc(project.title)}</span></a>
         ${project.demo ? external(project.demo, t.projects.demo) : ''}
         ${project.github ? external(project.github, t.projects.code) : ''}
       </div>
@@ -71,10 +76,10 @@ function card(project, base, t) {
   </li>`;
 }
 
-function row(project, t) {
+function row(project, t, base, lang, dialog = true, level = 4) {
   return `<li data-category="${project.category}">
-    <a class="row" ${projectLink(project)}>
-      <h4 class="row-title">${esc(project.title)}</h4>
+    <a class="row" ${projectLink(project, base, lang, dialog)}>
+      <h${level} class="row-title">${esc(project.title)}</h${level}>
       <span class="row-summary">${esc(project.summary)}</span>
       <span class="row-tech">${esc(project.tech.slice(0, 4).join(' · '))}</span>
       ${badge(project.status, t)}
@@ -84,15 +89,17 @@ function row(project, t) {
 }
 
 export const sections = {
-  header(lang, base) {
+  // home = false untuk halaman lain: tautan menu menuju bagian di beranda.
+  header(lang, base, home = true) {
     const { t } = content(lang);
+    const at = home ? '' : homeUrl(base, lang);
     return `<div class="wrap header-bar">
-      <a class="brand" href="#beranda">shuriza<span aria-hidden="true">.</span></a>
+      <a class="brand" href="${home ? '#beranda' : homeUrl(base, lang)}">shuriza<span aria-hidden="true">.</span></a>
       <nav class="nav" id="menu" aria-label="${esc(t.nav.label)}">
-        <a href="#proyek">${esc(t.nav.projects)}</a>
-        <a href="#tentang">${esc(t.nav.about)}</a>
-        <a href="#keahlian">${esc(t.nav.skills)}</a>
-        <a href="#kontak">${esc(t.nav.contact)}</a>
+        <a href="${at}#proyek">${esc(t.nav.projects)}</a>
+        <a href="${at}#tentang">${esc(t.nav.about)}</a>
+        <a href="${at}#keahlian">${esc(t.nav.skills)}</a>
+        <a href="${at}#kontak">${esc(t.nav.contact)}</a>
         <a class="nav-cv" href="${cvUrl(base, lang)}">CV</a>
       </nav>
       <div class="header-tools">
@@ -131,7 +138,7 @@ export const sections = {
         <h2>${esc(t.projects.title)}</h2>
         <p>${esc(t.projects.intro)}</p>
       </header>
-      <ul class="featured">${featured.map((project) => card(project, base, t)).join('')}</ul>
+      <ul class="featured">${featured.map((project) => card(project, base, t, lang)).join('')}</ul>
       <div class="others">
         <div class="others-head">
           <h3>${esc(t.projects.others)}</h3>
@@ -140,7 +147,7 @@ export const sections = {
             ${categories.map(([key, count]) => filter(key, t.categories[key], count)).join('')}
           </div>
         </div>
-        <ul class="rows">${others.map((project) => row(project, t)).join('')}</ul>
+        <ul class="rows">${others.map((project) => row(project, t, base, lang)).join('')}</ul>
         <button type="button" class="more-button" data-more data-more-label="${esc(t.projects.more.replace('{n}', others.length - ROWS_SHOWN))}" data-less-label="${esc(t.projects.less)}" hidden></button>
       </div>
     </div>`;
@@ -183,10 +190,13 @@ export const sections = {
     </div>`;
   },
 
-  skills(lang) {
+  skills(lang, base) {
     const { t } = content(lang);
     return `<div class="wrap">
       <header class="section-head" data-reveal><h2>${esc(t.skills.title)}</h2></header>
+      <figure class="stack-rack" data-reveal>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="${base}img/stack-still.svg"><img src="${base}img/stack.svg" width="846" height="240" alt="${esc(t.skills.rackAlt)}" loading="lazy" decoding="async"></picture>
+      </figure>
       <div class="skill-grid">${Object.entries(data.skills).map(([key, items]) => `<div class="skill-group" data-reveal>
         <h3>${esc(t.skills.groups[key])}</h3>
         ${tags(items)}
@@ -241,12 +251,12 @@ export const sections = {
     </div>`;
   },
 
-  footer(lang) {
+  footer(lang, base, home = true) {
     const { t, profile } = content(lang);
     return `<div class="wrap footer-bar">
       <p>© <span data-year>${new Date().getFullYear()}</span> ${esc(profile.name)}</p>
       <p>${esc(t.footer.credits)}</p>
-      <a href="#beranda">${esc(t.footer.top)} <span aria-hidden="true">↑</span></a>
+      <a href="${home ? '#beranda' : '#isi'}">${esc(t.footer.top)} <span aria-hidden="true">↑</span></a>
     </div>`;
   },
 };
@@ -285,9 +295,127 @@ export function projectDetail(id, lang, base) {
       <div class="actions">
         ${project.demo ? external(project.demo, t.projects.demo, 'btn primary') : ''}
         ${project.github ? external(project.github, t.projects.code, 'btn') : ''}
-        ${external(project.caseStudy, t.projects.caseStudy, 'btn')}
+        <a class="btn" href="${caseUrl(base, project, lang)}">${esc(t.projects.caseStudy)} <span aria-hidden="true">→</span></a>
       </div>
     </div>`;
+}
+
+/* ---------- halaman lain: studi kasus, daftar proyek, 404 ---------- */
+
+export const projectBySlug = (slug, lang = 'id') => content(lang).projects.find((project) => project.slug === slug);
+
+function caseGallery(project, base, lang, t) {
+  const shots = project.screenshots;
+  if (!shots.length) return '';
+  const phones = project.media === 'phones';
+  const [width, height] = phones ? [390, 800] : [1280, 800];
+  // versi kecil (-sm) untuk layar biasa, ukuran penuh untuk layar tajam atau gambar yang dibentang lebar
+  const small = phones ? 260 : 720;
+  const sizes = (index) => {
+    if (phones) return '(max-width: 640px) 30vw, 210px';
+    return index === 0 ? '(max-width: 1168px) calc(100vw - 36px), 1120px' : '(max-width: 640px) calc(100vw - 36px), 552px';
+  };
+  const figure = (shot, index) => {
+    const url = shotUrl(base, shot);
+    const alt = esc(shotAlt(shot, lang));
+    const loading = index === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
+    return `<figure><a href="${url}" target="_blank" rel="noopener"><img src="${url}" srcset="${thumbUrl(base, shot)} ${small}w, ${url} ${width}w" sizes="${sizes(index)}" alt="${alt}" width="${width}" height="${height}" ${loading} decoding="async"></a><figcaption>${alt}</figcaption></figure>`;
+  };
+  const label = `role="group" aria-label="${esc(t.projects.shots)}"`;
+  if (phones) return `<div class="case-shots phones" ${label}>${shots.map(figure).join('')}</div>`;
+  // screenshot pertama besar, sisanya berbagi satu baris di bawahnya
+  const [cover, ...rest] = shots;
+  const more = rest.length ? `<div class="case-more">${rest.map((shot, index) => figure(shot, index + 1)).join('')}</div>` : '';
+  return `<div class="case-shots" ${label}>${figure(cover, 0)}${more}</div>`;
+}
+
+export function casePage(slug, lang, base) {
+  const { t, projects } = content(lang);
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index < 0) return '';
+  const project = projects[index];
+  const previous = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+  const links = [
+    project.demo ? external(project.demo, t.projects.demo, 'btn primary') : '',
+    project.github ? external(project.github, t.projects.code, 'btn') : '',
+  ].join('');
+
+  return `<article class="wrap case">
+    <a class="case-back" href="${projectsUrl(base, lang)}"><span aria-hidden="true">←</span> ${esc(t.case.back)}</a>
+    <header class="case-head">
+      <p class="case-meta">${badge(project.status, t)}<span>${esc(t.categories[project.category])}</span></p>
+      <h1>${esc(project.title)}</h1>
+      <p class="case-lead">${esc(project.summary)}</p>
+      ${links ? `<div class="actions">${links}</div>` : ''}
+    </header>
+    ${caseGallery(project, base, lang, t)}
+    <div class="case-grid">
+      <div class="case-main">
+        <section><h2>${esc(t.projects.problem)}</h2><p>${esc(project.problem)}</p></section>
+        <section><h2>${esc(t.projects.role)}</h2><p>${esc(project.role)}</p></section>
+        <section><h2>${esc(t.projects.features)}</h2><ul class="checks">${project.features.map((feature) => `<li>${esc(feature)}</li>`).join('')}</ul></section>
+        <p class="note">${esc(project.note)}</p>
+      </div>
+      <aside class="case-side">
+        <h2>${esc(t.projects.tech)}</h2>
+        ${tags(project.tech)}
+      </aside>
+    </div>
+    <nav class="case-nav" aria-label="${esc(t.case.more)}">
+      <a href="${caseUrl(base, previous, lang)}" rel="prev"><span>${esc(t.case.previous)}</span><strong>${esc(previous.title)}</strong></a>
+      <a href="${caseUrl(base, next, lang)}" rel="next"><span>${esc(t.case.next)}</span><strong>${esc(next.title)}</strong></a>
+    </nav>
+    <section class="case-cta">
+      <h2>${esc(t.case.ctaTitle)}</h2>
+      <p>${esc(t.case.ctaText)}</p>
+      <div class="actions">
+        <a class="btn primary" href="${homeUrl(base, lang)}#kontak">${esc(t.case.ctaButton)}</a>
+        <a class="btn" href="${cvUrl(base, lang)}">${esc(t.contact.cv)}</a>
+      </div>
+    </section>
+  </article>`;
+}
+
+export function projectsPage(lang, base) {
+  const { t, projects } = content(lang);
+  return `<div class="wrap case">
+    <a class="case-back" href="${homeUrl(base, lang)}"><span aria-hidden="true">←</span> ${esc(t.projectsPage.back)}</a>
+    <header class="case-head">
+      <h1>${esc(t.projectsPage.title)}</h1>
+      <p class="case-lead">${esc(t.projectsPage.intro.replace('{n}', projects.length))}</p>
+    </header>
+    <ul class="rows rows-page">${projects.map((project) => row(project, t, base, lang, false, 2)).join('')}</ul>
+  </div>`;
+}
+
+export function notFoundPage(lang, base) {
+  const { t } = content(lang);
+  return `<div class="wrap lost">
+    <img class="lost-fox" src="${base}img/fox.svg" width="150" height="222" alt="">
+    <div>
+      <p class="kicker">404</p>
+      <h1>${esc(t.notFound.title)}</h1>
+      <p class="lost-text">${esc(t.notFound.text)}</p>
+      <div class="actions">
+        <a class="btn primary" href="${homeUrl(base, lang)}">${esc(t.notFound.home)}</a>
+        <a class="btn" href="${projectsUrl(base, lang)}">${esc(t.notFound.projects)}</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Judul dan deskripsi per halaman. kind: home | case | projects | notfound
+export function pageMeta(kind, lang, slug) {
+  const { t } = content(lang);
+  const skip = t.skip;
+  if (kind === 'case') {
+    const project = projectBySlug(slug, lang);
+    return { title: `${project.title} · ${t.case.suffix}`, description: project.summary, skip };
+  }
+  if (kind === 'projects') return { title: `${t.projectsPage.title} · Shuriza`, description: t.projectsPage.description, skip };
+  if (kind === 'notfound') return { title: `${t.notFound.title} · Shuriza`, description: t.meta.description, skip };
+  return { ...t.meta, skip };
 }
 
 function formatDate(value, lang) {
@@ -334,7 +462,7 @@ export function cvPage(lang, base) {
         <ul>${item.cvBullets.map((bullet) => `<li>${esc(bullet)}</li>`).join('')}</ul>
       </div>`).join('')}</section>
       <section><h2>${esc(t.cv.projects)}</h2>${selected.map((project) => `<div class="cv-item">
-        <p class="cv-item-head"><strong>${esc(project.title)}</strong><span>${link(project.demo ?? project.github ?? project.caseStudy)}</span></p>
+        <p class="cv-item-head"><strong>${esc(project.title)}</strong><span>${link(project.demo ?? project.github ?? `${profile.website}/projects/${project.slug}`)}</span></p>
         <p>${esc(project.summary)}</p>
         <p class="cv-tech">${esc(project.tech.join(', '))}</p>
       </div>`).join('')}</section>

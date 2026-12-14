@@ -19,7 +19,7 @@
     }
   },
   "education": {
-    "polinema": { "program": "Diploma (D3) in Informatics Management", "period": "2023 – 2026", "note": "GPA 3.63" },
+    "polinema": { "program": "Diploma (D3) in Informatics Management", "period": "2023 – 2026", "note": "" },
     "smkn1-kertosono": { "program": "Software Engineering (vocational high school)" }
   },
   "projects": {

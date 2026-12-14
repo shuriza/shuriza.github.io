@@ -43,3 +43,4 @@ a { color: inherit; }
   .cv-item-head span, .cv-tech { font-size: 10px; }
   a { text-decoration: none; }
 }
+.translating body { visibility: hidden; }
