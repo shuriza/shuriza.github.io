@@ -67,6 +67,16 @@ jalankan `npm run cv-pdf` (butuh Google Chrome). `npm test` gagal kalau PDF-nya 
 
 ## Animasi
 
+- Hero: kelopak, gunung, bintang berkelip, sesekali bintang jatuh, dan kitsunebi (api rubah) di sekitar
+  bukit torii, semuanya satu kanvas di `src/petals.js`; torii 3D di `src/torii.js`.
+- Judul bagian muncul dengan sapuan kuas, angka kanji 一二三 ditulis goresan demi goresan (path dari
+  `src/kanji.js`, dibuat `npm run art`), garis linimasa tergambar dari atas.
+- Dua lampion berayun di kartu kontak.
+
+Supaya ringan: animasi yang berjalan terus dibuat bertahap 8 kali per detik (rak ema, lampion, denyut
+status), dan animasi CSS di hero serta kartu kontak dijeda saat bagiannya tidak terlihat (`is-offscreen`).
+Animasi halus memaksa browser menyusun 60 frame per detik walaupun dikerjakan GPU.
+
 Ada tombol "Jeda animasi" di hero dan footer (WCAG 2.2.2). Pilihannya disimpan di `localStorage`
 (`motion`) dan berlaku di semua halaman; kalau sistem meminta gerak dikurangi, tombolnya disembunyikan
 karena animasi memang sudah mati. Saat dijeda, rak ema dan rubah memakai versi `-still.svg`.

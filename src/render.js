@@ -3,6 +3,7 @@
 import data from './portfolio-data.json' with { type: 'json' };
 import english from './portfolio-data.en.json' with { type: 'json' };
 import { ui } from './copy.js';
+import { KANJI, KANJI_VIEWBOX } from './kanji.js';
 
 export const LANGS = ['id', 'en'];
 // Proyek bertanda "hidden": true tidak tampil di mana pun (halaman, sitemap), tapi datanya tetap ada.
@@ -14,7 +15,8 @@ export const CV_FILES = { id: 'CV-M-Firdaus-Suryaningrat.pdf', en: 'CV-M-Firdaus
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ENTITIES[char]);
-const KANJI = ['一', '二', '三', '四'];
+// Lampion kertas di kartu kontak (dekorasi). Ayunannya diatur CSS lewat transform, jadi dikerjakan GPU.
+const LANTERN = '<svg viewBox="0 0 60 112" focusable="false"><path d="M30 0V15" stroke="#c9a060" stroke-width="1.6"/><rect x="18" y="14" width="24" height="9" rx="2.5" fill="#241a2b"/><path d="M13 23C5 36 5 72 13 86H47C55 72 55 36 47 23Z" fill="#d4533a"/><path d="M13 23C5 36 5 72 13 86H21C16 72 16 36 21 23Z" fill="#a43320" opacity=".55"/><path d="M47 23C55 36 55 72 47 86H41C45 72 45 36 41 23Z" fill="#fff4dc" opacity=".14"/><g fill="none" stroke="#8f2a18" stroke-width=".9" opacity=".55"><path d="M9.9 31Q30 33.4 50.1 31"/><path d="M7.3 39Q30 41.4 52.7 39"/><path d="M5.6 47Q30 49.4 54.4 47"/><path d="M5.0 55Q30 57.4 55.0 55"/><path d="M5.7 63Q30 65.4 54.3 63"/><path d="M7.6 71Q30 73.4 52.4 71"/><path d="M10.3 79Q30 81.4 49.7 79"/></g><g transform="translate(30 55) scale(.55)" fill="#e2b56a"><path transform="rotate(0)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><path transform="rotate(72)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><path transform="rotate(144)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><path transform="rotate(216)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><path transform="rotate(288)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><circle r="2.6" fill="#a43320"/></g><rect x="18" y="86" width="24" height="9" rx="2.5" fill="#241a2b"/><path d="M30 95V103" stroke="#c9a060" stroke-width="1.6"/><path d="M26 103H34L33 111H27Z" fill="#c9a060"/></svg>';
 
 export function content(lang = 'id') {
   const over = lang === 'en' ? english : { profile: {}, experience: {}, education: {}, projects: {} };
@@ -211,7 +213,7 @@ export const sections = {
       </div>
       <div data-reveal>
         <h3 class="journey-title">${esc(t.about.journey)}</h3>
-        <ol class="timeline">${timeline.map((item) => `<li>
+        <ol class="timeline">${timeline.map((item, index) => `<li style="--i:${index}">
           <span class="period">${esc(item.period)}</span>
           <h4>${esc(item.title)}</h4>
           <p class="place">${esc(item.place)}</p>
@@ -226,7 +228,7 @@ export const sections = {
     return `<div class="wrap">
       <header class="section-head" data-reveal><h2>${esc(t.process.title)}</h2></header>
       <ol class="steps">${t.process.steps.map(([title, text], index) => `<li data-reveal>
-        <span class="step-no" aria-hidden="true">${KANJI[index]}</span>
+        <svg class="step-no" viewBox="${KANJI_VIEWBOX}" aria-hidden="true" focusable="false">${KANJI[index].map((stroke, order) => `<path class="brush brush-${stroke.dir}" style="--i:${order}" d="${stroke.d}"/>`).join('')}</svg>
         <h3>${esc(title)}</h3>
         <p>${esc(text)}</p>
       </li>`).join('')}</ol>
@@ -277,6 +279,7 @@ export const sections = {
     const { t, profile } = content(lang);
     return `<div class="wrap">
       <div class="contact-card" data-reveal>
+        <div class="lanterns" aria-hidden="true"><span class="lantern lantern-left">${LANTERN}</span><span class="lantern lantern-right">${LANTERN}</span></div>
         <h2>${esc(t.contact.title)}</h2>
         <p>${esc(t.contact.text)}</p>
         <div class="actions">

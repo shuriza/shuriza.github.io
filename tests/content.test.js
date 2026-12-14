@@ -5,6 +5,7 @@ import data from '../src/portfolio-data.json' with { type: 'json' };
 import english from '../src/portfolio-data.en.json' with { type: 'json' };
 import { ui } from '../src/copy.js';
 import { cvFingerprint } from '../tools/cv/fingerprint.mjs';
+import { KANJI } from '../src/kanji.js';
 import { LANGS, PROJECTS, sections, projectDetail, cvPage, casePage, projectsPage, notFoundPage, pageMeta, projectBySlug, caseJsonLd, techKey } from '../src/render.js';
 
 const publicFile = (path) => new URL(`../public/${path}`, import.meta.url);
@@ -173,5 +174,15 @@ test('CV PDF ada dan isinya sama dengan halaman CV sekarang', () => {
   const saved = JSON.parse(readFileSync(publicFile('cv/cv-pdf.json'), 'utf8'));
   for (const lang of LANGS) {
     assert.equal(saved[lang], cvFingerprint(lang), `CV (${lang}) berubah sejak PDF dibuat, jalankan npm run cv-pdf`);
+  }
+});
+
+test('angka kanji langkah kerja tersedia sebagai goresan SVG', () => {
+  assert.equal(KANJI.length, 4);
+  assert.deepEqual(KANJI.map((strokes) => strokes.length), [1, 2, 3, 1], 'jumlah goresan 一二三 harus 1, 2, 3 (四 disapu utuh)');
+  for (const lang of LANGS) {
+    const html = sections.process(lang, '/');
+    assert.equal((html.match(/<svg class="step-no"/g) ?? []).length, 4);
+    assert.ok(!/[一二三四]/.test(html), 'angka kanji sekarang berupa path, bukan teks');
   }
 });

@@ -213,6 +213,12 @@ addEventListener('scroll', () => {
   if (!navFrame) navFrame = requestAnimationFrame(updateNavigation);
 }, { passive: true });
 
+// Animasi CSS (denyut status, lampion) dijeda saat bagiannya tidak terlihat, supaya tidak membebani CPU.
+const offscreen = new IntersectionObserver((entries) => {
+  for (const entry of entries) entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+});
+for (const section of document.querySelectorAll('#beranda, #kontak')) offscreen.observe(section);
+
 /* ---------- latar hero: kelopak + torii 3D ---------- */
 
 let petals = null;

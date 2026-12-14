@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "art": "node tools/art/stack-svg.mjs",
+    "art": "node tools/art/stack-svg.mjs && node tools/art/kanji.mjs",
     "og": "node tools/og/build-og.mjs",
     "cv-pdf": "node tools/cv/build-cv.mjs"
   },
