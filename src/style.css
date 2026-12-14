@@ -58,7 +58,7 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .menu-button[aria-expanded="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
 /* ---------- tombol ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 22px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform 0.2s, background 0.2s, border-color 0.2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 22px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform 0.2s, background 0.2s, border-color 0.2s; }
 .btn:hover { border-color: var(--paper); }
 @media (hover: hover) { .btn:hover { transform: translateY(-2px); } }
 .btn.primary { background: var(--shu-fill); border-color: var(--shu-fill); color: #fff8ee; }
