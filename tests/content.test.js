@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import data from '../src/portfolio-data.json' with { type: 'json' };
 import english from '../src/portfolio-data.en.json' with { type: 'json' };
 import { ui } from '../src/copy.js';
+import { cvFingerprint } from '../tools/cv/fingerprint.mjs';
 import { LANGS, PROJECTS, sections, projectDetail, cvPage, casePage, projectsPage, notFoundPage, pageMeta, projectBySlug, caseJsonLd, techKey } from '../src/render.js';
 
 const publicFile = (path) => new URL(`../public/${path}`, import.meta.url);
@@ -52,7 +53,7 @@ test('semua gambar, font, dan file yang dirujuk halaman ada di public/', () => {
     readFileSync(new URL('../src/fonts.css', import.meta.url), 'utf8'),
   ].join('\n');
   // src="", srcset="", href="" dan url("") yang menunjuk ke file lokal
-  const paths = new Set([...html.matchAll(/(?:(?:src|href)="|url\("|, )(\/(?:project-evidence|certificates|fonts|img)\/[^"\s]+)/g)].map((match) => match[1]));
+  const paths = new Set([...html.matchAll(/(?:(?:src|href|data-still|data-moving)="|url\("|, )(\/(?:project-evidence|certificates|fonts|img|cv)\/[^"\s]+)/g)].map((match) => match[1]));
   for (const match of html.matchAll(/srcset="([^"]+)"/g)) {
     for (const candidate of match[1].split(',')) paths.add(candidate.trim().split(' ')[0]);
   }
@@ -117,7 +118,7 @@ test('tautan internal hanya menuju halaman dan bagian yang ada', () => {
   const anchors = new Set([...readFileSync(new URL('../index.html', import.meta.url), 'utf8').matchAll(/id="([^"]+)"/g)].map((match) => match[1]));
   for (const lang of LANGS) {
     for (const [, href] of allPages(lang).matchAll(/href="(\/[^"]*|#[^"]*)"/g)) {
-      if (/^\/(project-evidence|certificates|img|fonts)\//.test(href)) continue;
+      if (/^\/(project-evidence|certificates|img|fonts|cv)\//.test(href)) continue; // berkas, bukan halaman
       const [path, hash] = href.split('#');
       if (path) assert.ok(routes.has(path.split('?')[0]), `rute tidak ada: ${href}`);
       if (hash && hash.startsWith('p-') === false && hash !== 'isi') assert.ok(anchors.has(hash), `bagian tidak ada: ${href}`);
@@ -166,4 +167,11 @@ test('filter teknologi hanya menawarkan teknologi yang benar-benar dipakai proye
   assert.equal(techKey('Laravel 12'), 'laravel');
   assert.equal(techKey('Next.js'), 'next');
   assert.equal(techKey('Chrome Extension MV3'), 'chrome-extension');
+});
+
+test('CV PDF ada dan isinya sama dengan halaman CV sekarang', () => {
+  const saved = JSON.parse(readFileSync(publicFile('cv/cv-pdf.json'), 'utf8'));
+  for (const lang of LANGS) {
+    assert.equal(saved[lang], cvFingerprint(lang), `CV (${lang}) berubah sejak PDF dibuat, jalankan npm run cv-pdf`);
+  }
 });

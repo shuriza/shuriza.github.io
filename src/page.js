@@ -35,6 +35,7 @@ async function render() {
   document.querySelector('.skip').textContent = meta.skip;
   setYear();
   applyTechFilter();
+  applyMotion();
 }
 
 async function setLanguage(next) {
@@ -136,6 +137,60 @@ function showShot(index) {
   if (!lightbox.open) lightbox.showModal();
 }
 
+/* ---------- jeda animasi (WCAG 2.2.2), pilihan disimpan untuk semua halaman ---------- */
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let userPaused = false;
+try { userPaused = localStorage.getItem('motion') === 'off'; } catch { /* penyimpanan diblokir */ }
+
+function applyMotion() {
+  const off = reducedMotion.matches || userPaused;
+  root.classList.toggle('motion-off', off);
+  for (const image of document.querySelectorAll('img[data-still]')) {
+    const source = off ? image.dataset.still : image.dataset.moving;
+    if (image.getAttribute('src') !== source) image.src = source;
+  }
+  for (const button of document.querySelectorAll('[data-motion]')) {
+    button.querySelector('.motion-label').textContent = userPaused ? button.dataset.play : button.dataset.pause;
+    button.classList.toggle('paused', userPaused);
+  }
+}
+
+function toggleMotion() {
+  userPaused = !userPaused;
+  try { if (userPaused) localStorage.setItem('motion', 'off'); else localStorage.removeItem('motion'); } catch { /* tidak apa-apa */ }
+  applyMotion();
+}
+
+reducedMotion.addEventListener('change', applyMotion);
+
+/* ---------- studi kasus: bagikan link ---------- */
+
+let toastTimer = 0;
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+// HP: menu bagikan bawaan; desktop: link disalin, karena itu yang biasanya diharapkan
+async function share(button) {
+  const url = location.href;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title: document.title, url }); } catch { /* dibatalkan */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast(button.dataset.copied);
+  } catch {
+    showToast(button.dataset.failed);
+  }
+}
+
 /* ---------- klik & keyboard ---------- */
 
 document.addEventListener('click', (event) => {
@@ -152,6 +207,9 @@ document.addEventListener('click', (event) => {
     showShot(Number(shot.dataset.shot));
     return;
   }
+  const action = event.target.closest('[data-motion], [data-share]');
+  if (action?.matches('[data-motion]')) return toggleMotion();
+  if (action?.matches('[data-share]')) return share(action);
   const target = event.target.closest('[data-lang], [data-menu]');
   if (!target) return setMenu(false);
   if (target.dataset.lang) setLanguage(target.dataset.lang);
@@ -168,5 +226,6 @@ addEventListener('popstate', applyTechFilter);
 
 setYear();
 applyTechFilter();
+applyMotion();
 if (lang === 'id') root.classList.remove('translating');
 else render().finally(() => root.classList.remove('translating'));

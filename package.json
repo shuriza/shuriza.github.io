@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "node --test",
     "art": "node tools/art/stack-svg.mjs",
-    "og": "node tools/og/build-og.mjs"
+    "og": "node tools/og/build-og.mjs",
+    "cv-pdf": "node tools/cv/build-cv.mjs"
   },
   "devDependencies": {
     "fontkit": "^3.0.0",

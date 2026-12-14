@@ -6,6 +6,7 @@ export const ui = {
       description: 'Portofolio Firdaus (Shuriza), web developer di Kediri. Bikin aplikasi web Laravel, integrasi API, dan bot, dari rekap absensi sampai toko online.',
     },
     skip: 'Langsung ke konten',
+    motion: { pause: 'Jeda animasi', play: 'Putar animasi' },
     nav: { label: 'Navigasi utama', projects: 'Proyek', about: 'Tentang', skills: 'Keahlian', contact: 'Kontak', menu: 'Menu', language: 'Bahasa' },
     hero: {
       kicker: 'Halo, saya Firdaus, biasa pakai nama Shuriza.',
@@ -33,6 +34,7 @@ export const ui = {
       features: 'Yang bisa dilakukan',
       tech: 'Dibuat pakai',
       shots: 'Tangkapan layar',
+      allPage: 'Semua proyek, bisa disaring per teknologi',
     },
     status: { live: 'Bisa dicoba', source: 'Kode publik', private: 'Kode privat' },
     categories: { laravel: 'Laravel', web: 'Web', 'mobile-desktop': 'Mobile & Desktop', 'ai-automation': 'AI & Otomasi' },
@@ -50,6 +52,7 @@ export const ui = {
         ['Stack utama', 'Laravel, PHP, MySQL'],
       ],
       journey: 'Perjalanan',
+      stats: { projects: 'proyek', laravel: 'pakai Laravel', source: 'kode publik', live: 'bisa dicoba' },
     },
     process: {
       title: 'Cara saya ngerjain proyek',
@@ -94,6 +97,8 @@ export const ui = {
       ctaText: 'Ceritain aja kebutuhannya. Kalau cocok, kita bahas bareng cara ngerjainnya.',
       ctaButton: 'Hubungi saya',
       related: 'Proyek serupa',
+      share: 'Bagikan',
+      copied: 'Link disalin',
       lightbox: { close: 'Tutup', previous: 'Gambar sebelumnya', next: 'Gambar berikutnya', of: '{i} dari {n}' },
     },
     projectsPage: {
@@ -114,7 +119,8 @@ export const ui = {
     cv: {
       title: 'CV',
       back: 'Kembali ke portofolio',
-      print: 'Cetak / simpan PDF',
+      print: 'Cetak',
+      download: 'Unduh PDF',
       summaryTitle: 'Ringkasan',
       summary: 'Lulusan D3 Manajemen Informatika Politeknik Negeri Malang yang fokus di Laravel, PHP, dan MySQL, termasuk integrasi API dan bot. Waktu magang di DPMPTSP Kota Kediri mengerjakan sebagian besar alur rekap absensi: impor dan validasi Excel, dasbor, serta laporan. Di luar itu membangun Todo AI dan Shuriza Store.',
       experience: 'Pengalaman',
@@ -133,6 +139,7 @@ export const ui = {
       description: 'Portfolio of Firdaus (Shuriza), a web developer in Kediri. Laravel web apps, API and bot integrations, from attendance recaps to online stores.',
     },
     skip: 'Skip to content',
+    motion: { pause: 'Pause animations', play: 'Play animations' },
     nav: { label: 'Main navigation', projects: 'Projects', about: 'About', skills: 'Skills', contact: 'Contact', menu: 'Menu', language: 'Language' },
     hero: {
       kicker: "Hi, I'm Firdaus. Online I go by Shuriza.",
@@ -160,6 +167,7 @@ export const ui = {
       features: 'What it does',
       tech: 'Built with',
       shots: 'Screenshots',
+      allPage: 'All projects, filterable by technology',
     },
     status: { live: 'Live demo', source: 'Public code', private: 'Private code' },
     categories: { laravel: 'Laravel', web: 'Web', 'mobile-desktop': 'Mobile & desktop', 'ai-automation': 'AI & automation' },
@@ -177,6 +185,7 @@ export const ui = {
         ['Main stack', 'Laravel, PHP, MySQL'],
       ],
       journey: 'So far',
+      stats: { projects: 'projects', laravel: 'built with Laravel', source: 'public repos', live: 'live demos' },
     },
     process: {
       title: 'How I work on a project',
@@ -221,6 +230,8 @@ export const ui = {
       ctaText: "Tell me what you need. If it's a good fit, we'll work out how to build it together.",
       ctaButton: 'Get in touch',
       related: 'Similar projects',
+      share: 'Share',
+      copied: 'Link copied',
       lightbox: { close: 'Close', previous: 'Previous image', next: 'Next image', of: '{i} of {n}' },
     },
     projectsPage: {
@@ -241,7 +252,8 @@ export const ui = {
     cv: {
       title: 'CV',
       back: 'Back to portfolio',
-      print: 'Print / save as PDF',
+      print: 'Print',
+      download: 'Download PDF',
       summaryTitle: 'Summary',
       summary: 'Diploma graduate in Informatics Management from Politeknik Negeri Malang, focused on Laravel, PHP, and MySQL, including API and bot integrations. During an internship at a Kediri government office, built most of the attendance recap flow: Excel import and validation, dashboards, and reports. Also built Todo AI and Shuriza Store.',
       experience: 'Experience',

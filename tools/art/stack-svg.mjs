@@ -2,7 +2,7 @@
 // bingung untuk halaman 404. Rubahnya karakter orisinal. Latar transparan, jadi satu berkas cocok
 // untuk tema gelap dan terang. Ikon dari Devicon (MIT, lihat icons/LICENSE), teks diubah jadi path.
 //
-//   npm run art   → menulis public/img/stack.svg, stack-still.svg, dan fox.svg
+//   npm run art   → menulis public/img/stack.svg, stack-still.svg, fox.svg, dan fox-still.svg
 //
 // Mau ganti isi rak: ubah daftar STACK di bawah (16 papan, 2 baris), taruh ikonnya di tools/art/icons.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -256,7 +256,10 @@ ${fox()}
 scene();
 seed = 7;
 const svg = scene();
+const pause = (source) => source.replace('@media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important; } }',
+  '* { animation-play-state: paused !important; }');
 writeFileSync(join(outDir, 'fox.svg'), foxScene());
+writeFileSync(join(outDir, 'fox-still.svg'), pause(foxScene()));
 writeFileSync(join(outDir, 'stack.svg'), svg);
 writeFileSync(join(outDir, 'stack-still.svg'), svg.replace('@media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important; } }',
   '* { animation-play-state: paused !important; }'));

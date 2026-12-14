@@ -9,6 +9,8 @@ export const LANGS = ['id', 'en'];
 export const PROJECTS = data.projects.filter((project) => !project.hidden);
 // baris proyek lain yang tampil sebelum tombol "tampilkan lainnya"
 export const ROWS_SHOWN = 6;
+// CV PDF yang dibuat `npm run cv-pdf`
+export const CV_FILES = { id: 'CV-M-Firdaus-Suryaningrat.pdf', en: 'CV-M-Firdaus-Suryaningrat-EN.pdf' };
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ENTITIES[char]);
@@ -41,6 +43,9 @@ function external(href, label, className = '') {
 }
 
 const tags = (items) => `<ul class="tags">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
+// Tombol jeda animasi (WCAG 2.2.2). Labelnya diganti skrip sesuai keadaan; teks awal = aksi jeda.
+const motionToggle = (t, extra = '') => `<button type="button" class="motion-toggle${extra}" data-motion data-pause="${esc(t.motion.pause)}" data-play="${esc(t.motion.play)}"><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">${esc(t.motion.pause)}</span></button>`;
+
 const badge = (status, t) => `<span class="badge badge-${status}">${esc(t.status[status])}</span>`;
 
 // Nama teknologi tanpa nomor versi ("Laravel 12" → "Laravel") dan kuncinya untuk URL (?tech=laravel),
@@ -146,7 +151,8 @@ export const sections = {
         <a class="btn primary" href="#proyek">${esc(t.hero.primary)}</a>
         <a class="btn" href="#kontak">${esc(t.hero.secondary)}</a>
       </div>
-      <p class="availability"><span class="pulse" aria-hidden="true"></span>${esc(t.hero.status)}</p>`;
+      <p class="availability"><span class="pulse" aria-hidden="true"></span>${esc(t.hero.status)}</p>
+      ${motionToggle(t, ' in-hero')}`;
   },
 
   projects(lang, base) {
@@ -174,12 +180,20 @@ export const sections = {
         </div>
         <ul class="rows">${others.map((project) => row(project, t, base, lang)).join('')}</ul>
         <button type="button" class="more-button" data-more data-more-label="${esc(t.projects.more.replace('{n}', others.length - ROWS_SHOWN))}" data-less-label="${esc(t.projects.less)}" hidden></button>
+        <a class="all-projects" href="${projectsUrl(base, lang)}">${esc(t.projects.allPage)} <span aria-hidden="true">→</span></a>
       </div>
     </div>`;
   },
 
-  about(lang) {
-    const { t, experience, education } = content(lang);
+  about(lang, base) {
+    const { t, experience, education, projects } = content(lang);
+    // angka dihitung dari data proyek, jadi selalu sesuai isi situs
+    const stats = [
+      [projects.length, t.about.stats.projects, projectsUrl(base, lang)],
+      [projects.filter((project) => techKeys(project).includes('laravel')).length, t.about.stats.laravel, techUrl(base, 'laravel', lang)],
+      [projects.filter((project) => project.status === 'source').length, t.about.stats.source, ''],
+      [projects.filter((project) => project.status === 'live').length, t.about.stats.live, ''],
+    ];
     const timeline = [
       ...experience.map((item) => ({ year: item.year, period: item.period, title: item.title, place: item.company, bullets: item.bullets })),
       ...education.map((item) => ({ year: item.year, period: item.period, title: item.program, place: [item.school, item.note].filter(Boolean).join(' · ') })),
@@ -190,6 +204,10 @@ export const sections = {
         <h2>${esc(t.about.title)}</h2>
         ${t.about.paragraphs.map((text) => `<p>${esc(text)}</p>`).join('')}
         <dl class="facts">${t.about.facts.map(([term, value]) => `<div><dt>${esc(term)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+        <ul class="stats">${stats.map(([value, label, href]) => {
+          const inner = `<strong>${value}</strong><span>${esc(label)}</span>`;
+          return `<li>${href ? `<a href="${href}">${inner}</a>` : inner}</li>`;
+        }).join('')}</ul>
       </div>
       <div data-reveal>
         <h3 class="journey-title">${esc(t.about.journey)}</h3>
@@ -220,7 +238,7 @@ export const sections = {
     return `<div class="wrap">
       <header class="section-head" data-reveal><h2>${esc(t.skills.title)}</h2></header>
       <figure class="stack-rack" data-reveal>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="${base}img/stack-still.svg"><img src="${base}img/stack.svg" width="846" height="240" alt="${esc(t.skills.rackAlt)}" loading="lazy" decoding="async"></picture>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="${base}img/stack-still.svg"><img src="${base}img/stack.svg" data-still="${base}img/stack-still.svg" data-moving="${base}img/stack.svg" width="846" height="240" alt="${esc(t.skills.rackAlt)}" loading="lazy" decoding="async"></picture>
       </figure>
       <div class="skill-grid">${Object.entries(data.skills).map(([key, items]) => `<div class="skill-group" data-reveal>
         <h3>${esc(t.skills.groups[key])}</h3>
@@ -281,7 +299,7 @@ export const sections = {
     return `<div class="wrap footer-bar">
       <p>© <span data-year>${new Date().getFullYear()}</span> ${esc(profile.name)}</p>
       <p>${esc(t.footer.credits)}</p>
-      <a href="${home ? '#beranda' : '#isi'}">${esc(t.footer.top)} <span aria-hidden="true">↑</span></a>
+      <div class="footer-tools">${motionToggle(t)}<a href="${home ? '#beranda' : '#isi'}">${esc(t.footer.top)} <span aria-hidden="true">↑</span></a></div>
     </div>`;
   },
 };
@@ -382,7 +400,7 @@ export function casePage(slug, lang, base) {
       <p class="case-meta">${badge(project.status, t)}<span>${esc(t.categories[project.category])}</span></p>
       <h1>${esc(project.title)}</h1>
       <p class="case-lead">${esc(project.summary)}</p>
-      ${links ? `<div class="actions">${links}</div>` : ''}
+      <div class="actions">${links}<button type="button" class="btn" data-share data-copied="${esc(t.case.copied)}" data-failed="${esc(t.contact.copyFailed)}">${esc(t.case.share)}</button></div>
     </header>
     ${caseGallery(project, base, lang, t)}
     <div class="case-grid">
@@ -444,7 +462,7 @@ export function projectsPage(lang, base) {
 export function notFoundPage(lang, base) {
   const { t } = content(lang);
   return `<div class="wrap lost">
-    <img class="lost-fox" src="${base}img/fox.svg" width="150" height="222" alt="">
+    <img class="lost-fox" src="${base}img/fox.svg" data-still="${base}img/fox-still.svg" data-moving="${base}img/fox.svg" width="164" height="232" alt="">
     <div>
       <p class="kicker">404</p>
       <h1>${esc(t.notFound.title)}</h1>
@@ -493,6 +511,7 @@ export function cvPage(lang, base) {
       <a href="${base}${lang === 'en' ? '?lang=en' : ''}"><span aria-hidden="true">←</span> ${esc(t.cv.back)}</a>
       <div>
         ${LANGS.map((code) => `<a href="?lang=${code}"${code === lang ? ' aria-current="true"' : ''}>${code.toUpperCase()}</a>`).join('')}
+        <a class="cv-download" href="${base}cv/${CV_FILES[lang]}" download>${esc(t.cv.download)}</a>
         <button type="button" data-print>${esc(t.cv.print)}</button>
       </div>
     </div>

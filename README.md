@@ -59,9 +59,21 @@ Tiap studi kasus punya gambar `public/og/<slug>.jpg` (1200 × 630) untuk WhatsAp
 Habis menambah atau mengubah proyek, jalankan `npm run og` (butuh Google Chrome; kalau tidak ketemu,
 set env `CHROME_PATH`). `npm test` akan mengingatkan kalau ada yang belum dibuat.
 
+## CV PDF
+
+Tombol "Unduh PDF" di `/cv` memakai `public/cv/CV-M-Firdaus-Suryaningrat.pdf` (dan `-EN.pdf`).
+Habis mengubah isi CV (data proyek, pengalaman, teks di `src/copy.js`, atau `src/cv.css`),
+jalankan `npm run cv-pdf` (butuh Google Chrome). `npm test` gagal kalau PDF-nya ketinggalan.
+
+## Animasi
+
+Ada tombol "Jeda animasi" di hero dan footer (WCAG 2.2.2). Pilihannya disimpan di `localStorage`
+(`motion`) dan berlaku di semua halaman; kalau sistem meminta gerak dikurangi, tombolnya disembunyikan
+karena animasi memang sudah mati. Saat dijeda, rak ema dan rubah memakai versi `-still.svg`.
+
 ## Gambar rak ema dan rubah
 
-`public/img/stack.svg`, `stack-still.svg`, dan `fox.svg` dibuat oleh `npm run art`
+`public/img/stack.svg`, `stack-still.svg`, `fox.svg`, dan `fox-still.svg` dibuat oleh `npm run art`
 (`tools/art/stack-svg.mjs`). Animasinya sengaja bertahap 8 kali per detik seperti sprite game:
 Chrome hanya menggambar ulang saat ada yang berubah, jadi bebannya jauh lebih ringan
 daripada animasi halus. Kalau menambah papan, ikutkan ikonnya di `tools/art/icons`.

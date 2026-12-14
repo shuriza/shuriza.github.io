@@ -5,6 +5,13 @@ import { mountPetals } from './petals.js';
 const BASE = import.meta.env.BASE_URL;
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Animasi berhenti kalau sistem meminta (prefers-reduced-motion) atau pengunjung menekan tombol jeda.
+// Bentuknya meniru MediaQueryList (matches + event change), jadi torii 3D bisa memakainya langsung.
+const motion = new EventTarget();
+let userPaused = false;
+try { userPaused = localStorage.getItem('motion') === 'off'; } catch { /* penyimpanan diblokir */ }
+Object.defineProperty(motion, 'matches', { get: () => reducedMotion.matches || userPaused });
+reducedMotion.addEventListener('change', () => motion.dispatchEvent(new Event('change')));
 const dialog = document.getElementById('detail');
 const toast = document.getElementById('toast');
 
@@ -34,6 +41,7 @@ function render() {
   applyFilter(activeFilter);
   watchReveals();
   updateNavigation();
+  applyMotion();
 }
 
 function setLanguage(next) {
@@ -50,7 +58,7 @@ function setLanguage(next) {
     render();
     document.querySelector(`[data-lang="${lang}"]`)?.focus({ preventScroll: true });
   };
-  if (document.startViewTransition && !reducedMotion.matches) document.startViewTransition(update);
+  if (document.startViewTransition && !motion.matches) document.startViewTransition(update);
   else update();
 }
 
@@ -132,7 +140,7 @@ async function copyEmail(value) {
 }
 
 document.addEventListener('click', (event) => {
-  const target = event.target.closest('[data-lang], [data-filter], [data-project], [data-copy], [data-menu], [data-more], .nav a');
+  const target = event.target.closest('[data-lang], [data-filter], [data-project], [data-copy], [data-menu], [data-more], [data-motion], .nav a');
   if (!target) {
     setMenu(false);
     return;
@@ -146,6 +154,7 @@ document.addEventListener('click', (event) => {
       history.pushState({ detail: true }, '', `#p-${target.dataset.project}`);
     }
   } else if (target.dataset.copy) copyEmail(target.dataset.copy);
+  else if (target.matches('[data-motion]')) setMotion(!userPaused);
   else if (target.matches('[data-menu]')) setMenu(target.getAttribute('aria-expanded') !== 'true');
   else if (target.matches('[data-more]')) {
     showAllRows = !showAllRows;
@@ -171,7 +180,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '0px 0px -6% 0px' });
 
 function watchReveals() {
-  if (reducedMotion.matches) return;
+  if (motion.matches) return;
   // semua posisi dibaca dulu, baru kelasnya diubah, supaya layout tidak dihitung berulang-ulang
   // (yang sudah terlihat dibiarkan, supaya tidak berkedip)
   const below = [...document.querySelectorAll('[data-reveal]')]
@@ -207,7 +216,30 @@ addEventListener('scroll', () => {
 /* ---------- latar hero: kelopak + torii 3D ---------- */
 
 let petals = null;
-reducedMotion.addEventListener('change', () => petals?.setPaused(reducedMotion.matches));
+
+function setMotion(paused) {
+  userPaused = paused;
+  try { if (paused) localStorage.setItem('motion', 'off'); else localStorage.removeItem('motion'); } catch { /* tidak apa-apa */ }
+  motion.dispatchEvent(new Event('change'));
+}
+
+// kelas motion-off menghentikan animasi CSS; gambar SVG bergerak diganti versi diamnya
+function applyMotion() {
+  root.classList.toggle('motion-off', motion.matches);
+  for (const image of document.querySelectorAll('img[data-still]')) {
+    const source = motion.matches ? image.dataset.still : image.dataset.moving;
+    if (image.getAttribute('src') !== source) image.src = source;
+  }
+  for (const button of document.querySelectorAll('[data-motion]')) {
+    button.querySelector('.motion-label').textContent = userPaused ? button.dataset.play : button.dataset.pause;
+    button.classList.toggle('paused', userPaused);
+  }
+}
+
+motion.addEventListener('change', () => {
+  applyMotion();
+  petals?.setPaused(motion.matches);
+});
 
 function afterLoad(task) {
   const run = () => ('requestIdleCallback' in window ? requestIdleCallback(task, { timeout: 2000 }) : setTimeout(task, 200));
@@ -218,7 +250,7 @@ function afterLoad(task) {
 function loadTorii() {
   if (navigator.connection?.saveData) return;
   import('./torii.js')
-    .then(({ mountTorii }) => mountTorii(document.querySelector('.hero-stage'), { base: BASE, reducedMotion }))
+    .then(({ mountTorii }) => mountTorii(document.querySelector('.hero-stage'), { base: BASE, reducedMotion: motion }))
     .catch(() => { /* torii versi SVG tetap tampil */ });
 }
 
@@ -243,6 +275,7 @@ function scheduleTorii() {
 /* ---------- mulai ---------- */
 
 if (lang !== 'id') render();
+else applyMotion();
 root.classList.remove('translating');
 document.querySelector('[data-year]').textContent = String(new Date().getFullYear());
 addEventListener('popstate', syncWithUrl);
@@ -251,7 +284,7 @@ syncWithUrl();
 // Kanvas latar dibuat sekarang (GPU ikut siap), gambarnya menyusul setelah layout.
 // Kelopak dan torii 3D menunggu halaman selesai dimuat.
 petals = mountPetals(document.querySelector('.sky'), { paused: true });
-afterLoad(() => petals?.setPaused(reducedMotion.matches));
+afterLoad(() => petals?.setPaused(motion.matches));
 scheduleTorii();
 
 // Yang membaca ukuran elemen ditunda sampai frame pertama tergambar, supaya browser

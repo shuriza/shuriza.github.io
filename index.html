@@ -28,7 +28,10 @@
       (function (root) {
         root.classList.add('js');
         var picked = new URLSearchParams(location.search).get('lang');
-        try { picked = picked || localStorage.getItem('lang'); } catch (error) {}
+        try {
+          picked = picked || localStorage.getItem('lang');
+          if (localStorage.getItem('motion') === 'off') root.classList.add('motion-off');
+        } catch (error) {}
         if (picked !== 'en') return;
         root.classList.add('translating');
         setTimeout(function () { root.classList.remove('translating'); }, 2500);
