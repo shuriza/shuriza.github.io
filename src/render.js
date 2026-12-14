@@ -43,6 +43,29 @@ function external(href, label, className = '') {
 const tags = (items) => `<ul class="tags">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
 const badge = (status, t) => `<span class="badge badge-${status}">${esc(t.status[status])}</span>`;
 
+// Nama teknologi tanpa nomor versi ("Laravel 12" → "Laravel") dan kuncinya untuk URL (?tech=laravel),
+// supaya proyek bisa dikelompokkan per teknologi.
+export const techName = (name) => name.replace(/\s+(v?\d+(\.\d+)*|MV3)$/i, '').replace(/^NativePHP\b.*$/, 'NativePHP').trim();
+export const techKey = (name) => techName(name).toLowerCase().replace(/\.js$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// teknologi yang otomatis ikut terpakai: semua proyek Laravel juga proyek PHP
+const IMPLIES = { laravel: ['php'] };
+const techKeys = (project) => [...new Set(project.tech.map(techKey).flatMap((key) => [key, ...(IMPLIES[key] ?? [])]))];
+const techUrl = (base, key, lang) => `${base}projects?tech=${key}${lang === 'en' ? '&lang=en' : ''}`;
+
+// Tag teknologi yang menaut ke daftar proyek yang memakainya, jadi tiap skill ada buktinya.
+// showCount = false di studi kasus, karena di sana nama memuat versi ("Laravel 13") dan angka jumlah membingungkan.
+function techTags(items, base, lang, projects, t, showCount = true) {
+  return `<ul class="tags tags-linked">${items.map((item) => {
+    const key = techKey(item);
+    const count = projects.filter((project) => techKeys(project).includes(key)).length;
+    if (!count) return `<li>${esc(item)}</li>`;
+    if (!showCount) return `<li><a href="${techUrl(base, key, lang)}">${esc(item)}</a></li>`;
+    // nama yang dibacakan memuat teks yang terlihat ("Laravel, 13 proyek"), sesuai WCAG 2.5.3
+    const unit = t.skills.evidenceUnit[count === 1 ? 0 : 1];
+    return `<li><a href="${techUrl(base, key, lang)}">${esc(item)}<span class="tag-count"><span class="sr-only">, </span>${count}<span class="sr-only"> ${esc(unit)}</span></span></a></li>`;
+  }).join('')}</ul>`;
+}
+
 // Tanpa JS tautan ini membuka halaman studi kasus; dengan JS membuka dialog detail.
 const projectLink = (project, base, lang, dialog = true) => `href="${caseUrl(base, project, lang)}"${dialog ? ` data-project="${project.id}" aria-haspopup="dialog"` : ''}`;
 
@@ -79,7 +102,7 @@ function card(project, base, t, lang) {
 }
 
 function row(project, t, base, lang, dialog = true, level = 4) {
-  return `<li data-category="${project.category}">
+  return `<li data-category="${project.category}" data-tech="${techKeys(project).join(' ')}">
     <a class="row" ${projectLink(project, base, lang, dialog)}>
       <h${level} class="row-title">${esc(project.title)}</h${level}>
       <span class="row-summary">${esc(project.summary)}</span>
@@ -193,7 +216,7 @@ export const sections = {
   },
 
   skills(lang, base) {
-    const { t } = content(lang);
+    const { t, projects } = content(lang);
     return `<div class="wrap">
       <header class="section-head" data-reveal><h2>${esc(t.skills.title)}</h2></header>
       <figure class="stack-rack" data-reveal>
@@ -201,7 +224,7 @@ export const sections = {
       </figure>
       <div class="skill-grid">${Object.entries(data.skills).map(([key, items]) => `<div class="skill-group" data-reveal>
         <h3>${esc(t.skills.groups[key])}</h3>
-        ${tags(items)}
+        ${techTags(items, base, lang, projects, t)}
       </div>`).join('')}</div>
     </div>`;
   },
@@ -321,9 +344,10 @@ function caseGallery(project, base, lang, t) {
     const url = shotUrl(base, shot);
     const alt = esc(shotAlt(shot, lang));
     const loading = index === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
-    return `<figure><a href="${url}" target="_blank" rel="noopener"><img src="${url}" srcset="${thumbUrl(base, shot)} ${small}w, ${url} ${width}w" sizes="${sizes(index)}" alt="${alt}" width="${width}" height="${height}" ${loading} decoding="async"></a><figcaption>${alt}</figcaption></figure>`;
+    return `<figure><a href="${url}" target="_blank" rel="noopener" data-shot="${index}"><img src="${url}" srcset="${thumbUrl(base, shot)} ${small}w, ${url} ${width}w" sizes="${sizes(index)}" alt="${alt}" width="${width}" height="${height}" ${loading} decoding="async"></a><figcaption>${alt}</figcaption></figure>`;
   };
-  const label = `role="group" aria-label="${esc(t.projects.shots)}"`;
+  const box = t.case.lightbox;
+  const label = `role="group" aria-label="${esc(t.projects.shots)}" data-close="${esc(box.close)}" data-previous="${esc(box.previous)}" data-next="${esc(box.next)}" data-of="${esc(box.of)}"`;
   if (phones) return `<div class="case-shots phones" ${label}>${shots.map(figure).join('')}</div>`;
   // screenshot pertama besar, sisanya berbagi satu baris di bawahnya
   const [cover, ...rest] = shots;
@@ -338,6 +362,15 @@ export function casePage(slug, lang, base) {
   const project = projects[index];
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
+  // proyek serupa: paling banyak teknologi yang sama, lalu kategori yang sama dan proyek utama
+  const keys = techKeys(project);
+  const related = projects
+    .filter((other) => other.id !== project.id)
+    .map((other) => ({ other, score: techKeys(other).filter((key) => keys.includes(key)).length + (other.category === project.category ? 0.5 : 0) + (other.featured ? 0.25 : 0) }))
+    .filter(({ score }) => score >= 1)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ other }) => other);
   const links = [
     project.demo ? external(project.demo, t.projects.demo, 'btn primary') : '',
     project.github ? external(project.github, t.projects.code, 'btn') : '',
@@ -361,9 +394,13 @@ export function casePage(slug, lang, base) {
       </div>
       <aside class="case-side">
         <h2>${esc(t.projects.tech)}</h2>
-        ${tags(project.tech)}
+        ${techTags(project.tech, base, lang, projects, t, false)}
       </aside>
     </div>
+    ${related.length ? `<section class="case-related">
+      <h2>${esc(t.case.related)}</h2>
+      <ul class="rows">${related.map((other) => row(other, t, base, lang, false, 3)).join('')}</ul>
+    </section>` : ''}
     <nav class="case-nav" aria-label="${esc(t.case.more)}">
       <a href="${caseUrl(base, previous, lang)}" rel="prev"><span>${esc(t.case.previous)}</span><strong>${esc(previous.title)}</strong></a>
       <a href="${caseUrl(base, next, lang)}" rel="next"><span>${esc(t.case.next)}</span><strong>${esc(next.title)}</strong></a>
@@ -381,12 +418,25 @@ export function casePage(slug, lang, base) {
 
 export function projectsPage(lang, base) {
   const { t, projects } = content(lang);
+  // pilihan filter: teknologi yang dipakai minimal dua proyek, yang paling sering lebih dulu
+  const counts = new Map();
+  const names = new Map();
+  for (const project of projects) {
+    for (const tech of project.tech) if (!names.has(techKey(tech))) names.set(techKey(tech), techName(tech));
+    for (const key of techKeys(project)) counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const choices = [...counts].filter(([, count]) => count >= 2).sort((a, b) => b[1] - a[1] || names.get(a[0]).localeCompare(names.get(b[0])));
+  const chip = (key, label, count) => `<a href="${key ? techUrl(base, key, lang) : projectsUrl(base, lang)}" data-tech-filter="${key}"${key ? '' : ' aria-current="true"'}>${esc(label)} <span>${count}</span></a>`;
   return `<div class="wrap case">
     <a class="case-back" href="${homeUrl(base, lang)}"><span aria-hidden="true">←</span> ${esc(t.projectsPage.back)}</a>
     <header class="case-head">
       <h1>${esc(t.projectsPage.title)}</h1>
       <p class="case-lead">${esc(t.projectsPage.intro.replace('{n}', projects.length))}</p>
     </header>
+    <nav class="tech-filter" aria-label="${esc(t.projectsPage.filterLabel)}">
+      ${chip('', t.projects.all, projects.length)}${choices.map(([key, count]) => chip(key, names.get(key), count)).join('')}
+    </nav>
+    <p class="filter-status" role="status" data-template="${esc(t.projectsPage.status)}"></p>
     <ul class="rows rows-page">${projects.map((project) => row(project, t, base, lang, false, 2)).join('')}</ul>
   </div>`;
 }
@@ -482,6 +532,34 @@ export function cvPage(lang, base) {
 export function documentMeta(lang) {
   const { t } = content(lang);
   return { ...t.meta, skip: t.skip };
+}
+
+// Data terstruktur studi kasus: remah roti (Beranda › Proyek › judul) dan karya itu sendiri.
+export function caseJsonLd(slug, siteUrl) {
+  const project = projectBySlug(slug);
+  const url = `${siteUrl}/projects/${slug}`;
+  const graph = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Proyek', item: `${siteUrl}/projects` },
+        { '@type': 'ListItem', position: 3, name: project.title, item: url },
+      ],
+    },
+    {
+      '@type': 'CreativeWork',
+      name: project.title,
+      description: project.summary,
+      url,
+      image: `${siteUrl}/og/${slug}.jpg`,
+      inLanguage: 'id',
+      keywords: project.tech.join(', '),
+      author: { '@type': 'Person', name: data.profile.name, url: `${siteUrl}/` },
+      ...(project.demo || project.github ? { sameAs: [project.demo, project.github].filter(Boolean) } : {}),
+    },
+  ];
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 }
 
 export function jsonLd(siteUrl) {

@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import data from '../src/portfolio-data.json' with { type: 'json' };
 import english from '../src/portfolio-data.en.json' with { type: 'json' };
 import { ui } from '../src/copy.js';
-import { LANGS, PROJECTS, sections, projectDetail, cvPage, casePage, projectsPage, notFoundPage, pageMeta, projectBySlug } from '../src/render.js';
+import { LANGS, PROJECTS, sections, projectDetail, cvPage, casePage, projectsPage, notFoundPage, pageMeta, projectBySlug, caseJsonLd, techKey } from '../src/render.js';
 
 const publicFile = (path) => new URL(`../public/${path}`, import.meta.url);
 const TEMPLATES = ['index.html', 'cv.html', 'project.html', 'projects.html', '404.html'];
@@ -144,4 +144,26 @@ test('proyek tersembunyi tidak muncul di halaman mana pun', () => {
     }
   }
   for (const id of data.cvProjects) assert.ok(!hidden.some((project) => project.id === id), `proyek CV disembunyikan: ${id}`);
+});
+
+test('tiap studi kasus punya gambar pratinjau dan data terstruktur yang valid', () => {
+  for (const project of PROJECTS) {
+    assert.ok(existsSync(publicFile(`og/${project.slug}.jpg`)), `og/${project.slug}.jpg belum ada, jalankan npm run og`);
+    const json = caseJsonLd(project.slug, 'https://shuriza.tech').match(/<script type="application\/ld\+json">(.*)<\/script>/s)[1];
+    const graph = JSON.parse(json)['@graph'];
+    assert.equal(graph[1].url, `https://shuriza.tech/projects/${project.slug}`);
+  }
+});
+
+test('filter teknologi hanya menawarkan teknologi yang benar-benar dipakai proyek', () => {
+  for (const lang of LANGS) {
+    const html = projectsPage(lang, '/');
+    const rows = [...html.matchAll(/data-tech="([^"]*)"/g)].map((match) => match[1].split(' '));
+    for (const [, key, count] of html.matchAll(/data-tech-filter="([^"]+)"[^>]*>[^<]+<span>(\d+)<\/span>/g)) {
+      assert.equal(rows.filter((keys) => keys.includes(key)).length, Number(count), key);
+    }
+  }
+  assert.equal(techKey('Laravel 12'), 'laravel');
+  assert.equal(techKey('Next.js'), 'next');
+  assert.equal(techKey('Chrome Extension MV3'), 'chrome-extension');
 });

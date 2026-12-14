@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import { PROJECTS, sections, cvPage, casePage, projectsPage, notFoundPage, pageMeta, jsonLd } from './src/render.js';
+import { PROJECTS, sections, cvPage, casePage, projectsPage, notFoundPage, pageMeta, jsonLd, caseJsonLd } from './src/render.js';
 
 // Header keamanan produksi ada di vercel.json; preview lokal memakai yang sama supaya CSP ikut teruji.
 // (tanpa upgrade-insecure-requests dan HSTS, karena preview berjalan di http://localhost)
@@ -33,7 +33,7 @@ function fill(html, kind, base, slug = '') {
   };
   return html
     .replace(/\{\{(\w+)\}\}/g, (match, key) => (key in values ? esc(values[key]) : match))
-    .replace('<!--jsonld-->', () => jsonLd(SITE_URL))
+    .replace('<!--jsonld-->', () => (kind === 'case' ? caseJsonLd(slug, SITE_URL) : jsonLd(SITE_URL)))
     .replace(/<!--r:(\w+)-->/g, (_, name) => part(name));
 }
 

@@ -1,6 +1,6 @@
-// Skrip halaman selain beranda (studi kasus, daftar proyek, 404): ganti bahasa dan menu HP.
-// Isi bahasa Indonesia sudah diprerender. Data dan fungsi render (sekitar 20 KB) baru dimuat
-// kalau pengunjung memakai bahasa Inggris.
+// Skrip halaman selain beranda (studi kasus, daftar proyek, 404): ganti bahasa, menu HP,
+// saring proyek per teknologi, dan lightbox screenshot. Isi bahasa Indonesia sudah diprerender.
+// Data dan fungsi render (sekitar 20 KB) baru dimuat kalau pengunjung memakai bahasa Inggris.
 const LANGS = ['id', 'en'];
 const BASE = import.meta.env.BASE_URL;
 const root = document.documentElement;
@@ -34,6 +34,7 @@ async function render() {
   document.querySelector('meta[name="description"]').content = meta.description;
   document.querySelector('.skip').textContent = meta.skip;
   setYear();
+  applyTechFilter();
 }
 
 async function setLanguage(next) {
@@ -58,7 +59,99 @@ function setYear() {
   if (year) year.textContent = String(new Date().getFullYear());
 }
 
+/* ---------- daftar proyek: saring per teknologi (?tech=laravel) ---------- */
+
+function applyTechFilter() {
+  const list = document.querySelector('.rows-page');
+  if (!list) return;
+  const chips = [...document.querySelectorAll('[data-tech-filter]')];
+  const wanted = new URLSearchParams(location.search).get('tech') ?? '';
+  const active = chips.find((chip) => chip.dataset.techFilter === wanted) ?? chips[0];
+  const key = active.dataset.techFilter;
+  let shown = 0;
+  for (const item of list.children) {
+    const match = !key || item.dataset.tech.split(' ').includes(key);
+    item.hidden = !match;
+    if (match) shown += 1;
+  }
+  for (const chip of chips) {
+    if (chip === active) chip.setAttribute('aria-current', 'true');
+    else chip.removeAttribute('aria-current');
+  }
+  const status = document.querySelector('.filter-status');
+  status.textContent = key ? status.dataset.template.replace('{n}', shown).replace('{tech}', active.firstChild.textContent.trim()) : '';
+}
+
+function chooseTech(chip) {
+  const url = new URL(location.href);
+  if (chip.dataset.techFilter) url.searchParams.set('tech', chip.dataset.techFilter);
+  else url.searchParams.delete('tech');
+  history.pushState(null, '', url);
+  applyTechFilter();
+}
+
+/* ---------- studi kasus: lightbox screenshot ---------- */
+
+let lightbox = null;
+let current = 0;
+
+function showShot(index) {
+  const links = [...document.querySelectorAll('[data-shot]')];
+  if (!links.length) return;
+  current = (index + links.length) % links.length;
+  const labels = links[0].closest('[data-close]').dataset;
+  if (!lightbox) {
+    lightbox = document.createElement('dialog');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = `<figure><img alt=""><figcaption><span class="lb-caption"></span><span class="lb-count"></span></figcaption></figure>
+      <button type="button" class="lb-close" data-lb="close"><span aria-hidden="true">×</span></button>
+      <button type="button" class="lb-prev" data-lb="previous"><span aria-hidden="true">‹</span></button>
+      <button type="button" class="lb-next" data-lb="next"><span aria-hidden="true">›</span></button>`;
+    // klik di area kosong menutup; Esc ditangani dialog sendiri
+    lightbox.addEventListener('click', (event) => {
+      const action = event.target.closest('[data-lb]')?.dataset.lb;
+      if (action === 'close' || event.target === lightbox || event.target.matches('figure')) lightbox.close();
+      else if (action === 'previous') showShot(current - 1);
+      else if (action === 'next') showShot(current + 1);
+    });
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') showShot(current - 1);
+      else if (event.key === 'ArrowRight') showShot(current + 1);
+    });
+    document.body.append(lightbox);
+  }
+  const link = links[current];
+  const image = lightbox.querySelector('img');
+  image.src = link.href;
+  image.alt = link.querySelector('img').alt;
+  lightbox.setAttribute('aria-label', image.alt);
+  lightbox.querySelector('.lb-caption').textContent = image.alt;
+  lightbox.querySelector('.lb-count').textContent = links.length > 1 ? labels.of.replace('{i}', current + 1).replace('{n}', links.length) : '';
+  lightbox.querySelector('.lb-close').setAttribute('aria-label', labels.close);
+  for (const [name, label] of [['previous', labels.previous], ['next', labels.next]]) {
+    const button = lightbox.querySelector(`[data-lb="${name}"]`);
+    button.setAttribute('aria-label', label);
+    button.hidden = links.length < 2;
+  }
+  if (!lightbox.open) lightbox.showModal();
+}
+
+/* ---------- klik & keyboard ---------- */
+
 document.addEventListener('click', (event) => {
+  const plainClick = event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+  const chip = event.target.closest('[data-tech-filter]');
+  const shot = event.target.closest('[data-shot]');
+  if (chip && plainClick) {
+    event.preventDefault();
+    chooseTech(chip);
+    return;
+  }
+  if (shot && plainClick) {
+    event.preventDefault();
+    showShot(Number(shot.dataset.shot));
+    return;
+  }
   const target = event.target.closest('[data-lang], [data-menu]');
   if (!target) return setMenu(false);
   if (target.dataset.lang) setLanguage(target.dataset.lang);
@@ -71,6 +164,9 @@ document.addEventListener('keydown', (event) => {
   document.querySelector('[data-menu]').focus();
 });
 
+addEventListener('popstate', applyTechFilter);
+
 setYear();
+applyTechFilter();
 if (lang === 'id') root.classList.remove('translating');
 else render().finally(() => root.classList.remove('translating'));

@@ -40,7 +40,7 @@ dan tambahkan kodenya di `src/fonts.css` (test akan mengingatkan).
 | --- | --- |
 | `/` | Beranda (`index.html`) |
 | `/cv` | CV yang bisa dicetak (`cv.html`) |
-| `/projects` | Daftar semua proyek (`projects.html`) |
+| `/projects` | Daftar semua proyek (`projects.html`), bisa disaring: `/projects?tech=laravel` |
 | `/projects/<slug>` | Studi kasus tiap proyek, dibuat otomatis dari `project.html` |
 | halaman lain | `404.html`, dengan rubah yang kebingungan |
 
@@ -48,6 +48,16 @@ dan tambahkan kodenya di `src/fonts.css` (test akan mengingatkan).
 lama (README GitHub, LinkedIn, hasil pencarian) tetap jalan. Jangan diubah kecuali memang perlu.
 
 Bahasa Indonesia ditulis langsung ke HTML saat build; bahasa Inggris (`?lang=en`) dirender di browser.
+
+Tag teknologi di bagian Keahlian dan di studi kasus menaut ke daftar proyek yang memakainya.
+Nama versi digabung otomatis ("Laravel 12" dan "Laravel 13" jadi satu), dan proyek Laravel ikut
+terhitung PHP. Aturannya ada di `techName`, `techKey`, dan `IMPLIES` di `src/render.js`.
+
+## Gambar pratinjau (saat link dibagikan)
+
+Tiap studi kasus punya gambar `public/og/<slug>.jpg` (1200 × 630) untuk WhatsApp, LinkedIn, dan sebagainya.
+Habis menambah atau mengubah proyek, jalankan `npm run og` (butuh Google Chrome; kalau tidak ketemu,
+set env `CHROME_PATH`). `npm test` akan mengingatkan kalau ada yang belum dibuat.
 
 ## Gambar rak ema dan rubah
 

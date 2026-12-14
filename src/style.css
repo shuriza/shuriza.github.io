@@ -286,6 +286,45 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .case-cta .actions { justify-content: center; margin-top: 24px; }
 .rows-page { margin-top: 40px; }
 
+/* ---------- tag teknologi yang menaut ke proyek ---------- */
+.tags li:has(> a), .skill-group .tags li:has(> a) { padding: 0; transition: border-color 0.2s; }
+.tags li > a { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: inherit; text-decoration: none; }
+.tags li > a:has(.tag-count) { padding-right: 6px; }
+.skill-group .tags li > a { padding: 5px 7px 5px 12px; }
+.tags li:has(> a:hover), .tags li:has(> a:focus-visible) { border-color: rgba(221, 176, 100, 0.6); }
+.tags li > a:hover { color: var(--paper); }
+.tag-count { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: rgba(221, 176, 100, 0.16); color: var(--kin); font-size: 10.5px; line-height: 1.5; text-align: center; }
+
+/* ---------- daftar proyek: filter teknologi ---------- */
+.tech-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.tech-filter a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+.tech-filter a:hover { color: var(--paper); border-color: var(--line-strong); }
+.tech-filter a[aria-current] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.tech-filter span { font-family: var(--mono); opacity: 0.75; }
+.filter-status { min-height: 1.6em; margin-top: 16px; font: 400 13px/1.6 var(--mono); color: var(--kin); }
+.rows-page { margin-top: 10px; }
+html:not(.js) .tech-filter, html:not(.js) .filter-status { display: none; }
+
+/* ---------- studi kasus: proyek serupa ---------- */
+.case-related { margin-top: 64px; }
+.case-related h2 { margin-bottom: 14px; font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--kin); }
+
+/* ---------- lightbox screenshot ---------- */
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 60px 84px 32px; border: 0; background: rgba(5, 8, 22, 0.94); color: var(--paper); }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; animation: fade 0.2s ease; }
+.lightbox::backdrop { background: transparent; }
+@keyframes fade { from { opacity: 0; } }
+.lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; max-height: 100%; }
+.lightbox img { width: auto; height: auto; max-width: min(1280px, 100%); max-height: calc(100svh - 150px); border: 1px solid var(--line); border-radius: 12px; background: var(--ink-3); }
+.lightbox figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 14px; color: var(--muted); text-align: center; }
+.lb-count { font-family: var(--mono); color: var(--kin); }
+.lb-close, .lb-prev, .lb-next { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line-strong); border-radius: 50%; background: rgba(14, 20, 48, 0.85); font-size: 26px; line-height: 1; }
+.lb-close:hover, .lb-prev:hover, .lb-next:hover { border-color: var(--paper); }
+.lb-close { top: 14px; right: 18px; }
+.lb-prev, .lb-next { top: 50%; translate: 0 -50%; }
+.lb-prev { left: 18px; }
+.lb-next { right: 18px; }
+
 /* ---------- 404 ---------- */
 .lost { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 56px; min-height: calc(100svh - var(--header) - 90px); padding-block: 48px; }
 .lost-fox { width: 100%; height: auto; }
@@ -333,6 +372,8 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   .case-shots.phones figcaption { display: none; }
   .case-nav { grid-template-columns: minmax(0, 1fr); }
   .case-nav a[rel="next"] { text-align: left; }
+  .lightbox { padding: 64px 12px 84px; }
+  .lb-prev, .lb-next { top: auto; bottom: 18px; translate: none; }
 }
 
 @media (max-width: 520px) {

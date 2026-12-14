@@ -63,6 +63,7 @@ export const ui = {
     skills: {
       title: 'Yang biasa saya pakai',
       groups: { backend: 'Backend & database', frontend: 'Frontend', integrations: 'Integrasi & otomasi', tools: 'Alat kerja' },
+      evidenceUnit: ['proyek', 'proyek'],
       rackAlt: 'Stack utama di papan ema kuil: PHP, Laravel, Livewire, JavaScript, TypeScript, React, Next.js, Tailwind CSS, MySQL, PostgreSQL, SQLite, Supabase, Node.js, Docker, Git, dan Vite, dijaga rubah kecil.',
     },
     certificates: {
@@ -92,12 +93,16 @@ export const ui = {
       ctaTitle: 'Punya masalah yang mirip?',
       ctaText: 'Ceritain aja kebutuhannya. Kalau cocok, kita bahas bareng cara ngerjainnya.',
       ctaButton: 'Hubungi saya',
+      related: 'Proyek serupa',
+      lightbox: { close: 'Tutup', previous: 'Gambar sebelumnya', next: 'Gambar berikutnya', of: '{i} dari {n}' },
     },
     projectsPage: {
       title: 'Semua proyek',
       back: 'Kembali ke beranda',
       intro: '{n} proyek, dari tugas kuliah sampai aplikasi yang dipakai beneran. Klik salah satu buat lihat ceritanya.',
       description: 'Daftar lengkap proyek Firdaus (Shuriza): aplikasi Laravel, integrasi API, bot, dan eksperimen web.',
+      filterLabel: 'Saring berdasarkan teknologi',
+      status: '{n} proyek memakai {tech}',
     },
     notFound: {
       title: 'Halamannya nggak ketemu',
@@ -185,6 +190,7 @@ export const ui = {
     skills: {
       title: 'What I work with',
       groups: { backend: 'Backend & databases', frontend: 'Frontend', integrations: 'Integrations & automation', tools: 'Tools' },
+      evidenceUnit: ['project', 'projects'],
       rackAlt: 'Main stack on shrine ema plaques: PHP, Laravel, Livewire, JavaScript, TypeScript, React, Next.js, Tailwind CSS, MySQL, PostgreSQL, SQLite, Supabase, Node.js, Docker, Git, and Vite, watched by a little fox.',
     },
     certificates: {
@@ -214,12 +220,16 @@ export const ui = {
       ctaTitle: 'Got a similar problem?',
       ctaText: "Tell me what you need. If it's a good fit, we'll work out how to build it together.",
       ctaButton: 'Get in touch',
+      related: 'Similar projects',
+      lightbox: { close: 'Close', previous: 'Previous image', next: 'Next image', of: '{i} of {n}' },
     },
     projectsPage: {
       title: 'All projects',
       back: 'Back to home',
       intro: '{n} projects, from coursework to apps people actually use. Open one to read its story.',
       description: 'Every project by Firdaus (Shuriza): Laravel apps, API integrations, bots, and web experiments.',
+      filterLabel: 'Filter by technology',
+      status: '{n} projects use {tech}',
     },
     notFound: {
       title: "This page doesn't exist",
