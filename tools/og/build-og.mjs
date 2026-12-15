@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
-import { PROJECTS, content, techName } from '../../src/render.js';
+import { DEFAULT_LANG, content, techName } from '../../src/render.js';
 
 const root = new URL('../../', import.meta.url);
 const file = (path) => new URL(path, root).href;
@@ -25,7 +25,7 @@ if (!CHROME) throw new Error('Chrome tidak ditemukan. Set env CHROME_PATH ke lok
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (value) => String(value).replace(/[&<>"]/g, (char) => ENTITIES[char]);
-const { t } = content('id');
+const { t, projects } = content(DEFAULT_LANG);
 // rubah duduk biasa: fox.svg tanpa tanda tanya bingungnya (itu khusus halaman 404)
 const fox = readFileSync(new URL('public/img/fox.svg', root), 'utf8').replace(/<g class="bob">.*?<\/g><\/g>\n?/s, '');
 if (fox.includes('class="bob"')) throw new Error('tanda tanya di fox.svg tidak terhapus');
@@ -55,7 +55,7 @@ function page(project) {
   .copy { position: absolute; left: 72px; top: 64px; width: 560px; }
   .brand { font: 700 30px/1 Mincho, serif; }
   .brand span { color: #f2735b; }
-  .kicker { margin-top: 52px; font: 500 17px/1 Mono, monospace; letter-spacing: 0.22em; color: #ddb064; }
+  .kicker { margin-top: 50px; font: 700 22px/1 Mincho, serif; color: #ddb064; }
   h1 { margin-top: 18px; font: 700 ${long ? 50 : 64}px/1.14 Mincho, serif; }
   p { margin-top: 18px; font-size: 24px; line-height: 1.45; color: #c3c9e2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding: 0; list-style: none; }
@@ -73,7 +73,7 @@ function page(project) {
   ${visual(project)}
   <div class="copy">
     <div class="brand">shuriza<span>.</span></div>
-    <div class="kicker">${esc(t.case.suffix.split(' · ')[0].toUpperCase())}</div>
+    <div class="kicker">${esc(t.case.suffix.split(' · ')[0])}</div>
     <h1>${esc(project.title)}</h1>
     <p>${esc(project.summary)}</p>
     <ul>${tech.map((name) => `<li>${esc(name)}</li>`).join('')}</ul>
@@ -88,7 +88,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
 try {
   const tab = await browser.newPage();
   await tab.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-  for (const project of PROJECTS) {
+  for (const project of projects) {
     writeFileSync(temp, page(project));
     await tab.goto(pathToFileURL(temp).href, { waitUntil: 'networkidle0' });
     await tab.evaluate(() => document.fonts.ready);

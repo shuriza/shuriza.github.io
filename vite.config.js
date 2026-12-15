@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import { PROJECTS, sections, cvPage, casePage, projectsPage, notFoundPage, pageMeta, jsonLd, caseJsonLd } from './src/render.js';
+import { DEFAULT_LANG, PROJECTS, sections, cvPage, casePage, projectsPage, notFoundPage, pageMeta, jsonLd, caseJsonLd } from './src/render.js';
 
 // Header keamanan produksi ada di vercel.json; preview lokal memakai yang sama supaya CSP ikut teruji.
 // (tanpa upgrade-insecure-requests dan HSTS, karena preview berjalan di http://localhost)
@@ -19,17 +19,18 @@ const slugs = new Set(PROJECTS.map((project) => project.slug));
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (value) => String(value).replace(/[&<>"]/g, (char) => ENTITIES[char]);
 
-// Isi halaman (bahasa Indonesia) ditulis langsung ke HTML, supaya tetap terbaca tanpa JavaScript
-// dan oleh mesin pencari. Bahasa Inggris dirender di browser.
+// Isi halaman dalam bahasa awal (Inggris) ditulis langsung ke HTML, supaya tetap terbaca tanpa JavaScript
+// dan oleh mesin pencari. Bahasa Indonesia (?lang=id) dirender di browser.
 function fill(html, kind, base, slug = '') {
-  const meta = pageMeta(kind === 'cv' ? 'home' : kind, 'id', slug);
+  const lang = DEFAULT_LANG;
+  const meta = pageMeta(kind === 'cv' ? 'home' : kind, lang, slug);
   const values = { ...meta, siteUrl: SITE_URL, slug };
   const part = (name) => {
-    if (name === 'cv') return cvPage('id', base);
-    if (name === 'case') return casePage(slug, 'id', base);
-    if (name === 'list') return projectsPage('id', base);
-    if (name === 'notfound') return notFoundPage('id', base);
-    return sections[name]('id', base, kind === 'home');
+    if (name === 'cv') return cvPage(lang, base);
+    if (name === 'case') return casePage(slug, lang, base);
+    if (name === 'list') return projectsPage(lang, base);
+    if (name === 'notfound') return notFoundPage(lang, base);
+    return sections[name](lang, base, kind === 'home');
   };
   return html
     .replace(/\{\{(\w+)\}\}/g, (match, key) => (key in values ? esc(values[key]) : match))

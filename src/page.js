@@ -1,7 +1,8 @@
 // Skrip halaman selain beranda (studi kasus, daftar proyek, 404): ganti bahasa, menu HP,
-// saring proyek per teknologi, dan lightbox screenshot. Isi bahasa Indonesia sudah diprerender.
-// Data dan fungsi render (sekitar 20 KB) baru dimuat kalau pengunjung memakai bahasa Inggris.
-const LANGS = ['id', 'en'];
+// saring proyek per teknologi, dan lightbox screenshot. Isi bahasa awal sudah diprerender.
+// Data dan fungsi render (sekitar 20 KB) baru dimuat kalau pengunjung memilih bahasa lain.
+import { LANGS, DEFAULT_LANG } from './lang.js';
+
 const BASE = import.meta.env.BASE_URL;
 const root = document.documentElement;
 const kind = root.dataset.page;
@@ -13,7 +14,7 @@ function initialLanguage() {
   const fromUrl = new URLSearchParams(location.search).get('lang');
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch { /* penyimpanan diblokir */ }
-  return [fromUrl, saved].find((value) => LANGS.includes(value)) ?? 'id';
+  return [fromUrl, saved].find((value) => LANGS.includes(value)) ?? DEFAULT_LANG;
 }
 
 async function render() {
@@ -43,7 +44,7 @@ async function setLanguage(next) {
   lang = next;
   try { localStorage.setItem('lang', lang); } catch { /* tidak apa-apa */ }
   const url = new URL(location.href);
-  if (lang === 'id') url.searchParams.delete('lang');
+  if (lang === DEFAULT_LANG) url.searchParams.delete('lang');
   else url.searchParams.set('lang', lang);
   history.replaceState(history.state, '', url);
   await render();
@@ -227,5 +228,5 @@ addEventListener('popstate', applyTechFilter);
 setYear();
 applyTechFilter();
 applyMotion();
-if (lang === 'id') root.classList.remove('translating');
+if (lang === DEFAULT_LANG) root.classList.remove('translating');
 else render().finally(() => root.classList.remove('translating'));

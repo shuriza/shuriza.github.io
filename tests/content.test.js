@@ -6,7 +6,7 @@ import english from '../src/portfolio-data.en.json' with { type: 'json' };
 import { ui } from '../src/copy.js';
 import { cvFingerprint } from '../tools/cv/fingerprint.mjs';
 import { KANJI } from '../src/kanji.js';
-import { LANGS, PROJECTS, sections, projectDetail, cvPage, casePage, projectsPage, notFoundPage, pageMeta, projectBySlug, caseJsonLd, techKey } from '../src/render.js';
+import { LANGS, DEFAULT_LANG, PROJECTS, sections, projectDetail, cvPage, casePage, projectsPage, notFoundPage, pageMeta, projectBySlug, caseJsonLd, techKey } from '../src/render.js';
 
 const publicFile = (path) => new URL(`../public/${path}`, import.meta.url);
 const TEMPLATES = ['index.html', 'cv.html', 'project.html', 'projects.html', '404.html'];
@@ -38,6 +38,18 @@ test('teks Inggris tidak kehilangan poin fitur', () => {
 test('teks situs tanpa tanda pisah panjang (—)', () => {
   const text = [...LANGS.map(allPages), JSON.stringify(ui), JSON.stringify(data), JSON.stringify(english)].join('\n');
   assert.deepEqual(text.match(/.{0,30}—.{0,30}/g) ?? [], []);
+});
+
+test('bahasa awal ditulis ke HTML (tag <html lang>)', () => {
+  for (const name of TEMPLATES) {
+    const html = readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+    assert.match(html, new RegExp(`<html lang="${DEFAULT_LANG}"`), name);
+  }
+});
+
+test('teks Indonesia tanpa kata ganti orang pertama', () => {
+  const text = [allPages('id'), JSON.stringify(ui.id)].join('\n');
+  assert.deepEqual(text.match(/.{0,30}\b(saya|aku|kami|kita)\b.{0,30}/gi) ?? [], []);
 });
 
 test('screenshot dan bukti sertifikat ada di public/', () => {

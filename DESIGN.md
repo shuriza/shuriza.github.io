@@ -56,9 +56,11 @@ Gradien hanya dipakai untuk cahaya: langit, bulan, dan sorotan di atas kartu kon
 
 ## Teks
 
-- Bahasa Indonesia santai (saya/kamu), versi Inggris setara. Kalimatnya spesifik, tanpa kata promosi.
-- Tidak memakai tanda pisah panjang (—). `npm test` memeriksanya.
-- Label tombol menyebut aksinya, misalnya "Lihat proyeknya", "Kirim email", "Unduh PDF".
+- Bahasa awal Inggris, ditulis langsung ke HTML. Bahasa Indonesia lewat tombol ID atau `?lang=id` (diatur di `src/lang.js`).
+- Acuan gaya: brittanychiang.com. Nama dan peran di atas, satu kalimat tentang apa yang dibuat, Tentang tiga paragraf pendek (pegangan, latar nyata, satu detail pribadi), baris pengalaman dibuka kata kerja, proyek dibuka nama bendanya, judul dan label polos.
+- Versi Indonesia tanpa kata ganti orang pertama (tanpa saya, aku, kita, -ku). Kalimatnya pendek dan santai, tanpa kata promosi. `npm test` memeriksanya.
+- Tidak memakai tanda pisah panjang (—). `npm test` juga memeriksanya.
+- Label tombol menyebut aksinya, misalnya "Lihat proyek", "Kirim email", "Unduh PDF".
 
 ## Sentuh dan keyboard
 

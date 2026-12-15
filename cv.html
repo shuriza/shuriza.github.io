@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,8 +16,8 @@
     <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/shippori-800.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      // versi Inggris dirender setelah datanya dimuat, jadi tampilan ditahan sebentar supaya tidak berkedip
-      if (new URLSearchParams(location.search).get('lang') === 'en') {
+      // versi Indonesia dirender setelah datanya dimuat, jadi tampilan ditahan sebentar supaya tidak berkedip
+      if (new URLSearchParams(location.search).get('lang') === 'id') {
         document.documentElement.classList.add('translating');
         setTimeout(function () { document.documentElement.classList.remove('translating'); }, 2500);
       }

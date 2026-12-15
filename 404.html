@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-page="notfound">
+<html lang="en" data-page="notfound">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -13,7 +13,7 @@
     <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/shippori-700.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      // sama seperti beranda: tandai ada JS, dan tahan tampilan sebentar kalau bahasa Inggris dipilih
+      // sama seperti beranda: tandai ada JS, dan tahan tampilan sebentar kalau bahasa Indonesia dipilih
       (function (root) {
         root.classList.add('js');
         var picked = new URLSearchParams(location.search).get('lang');
@@ -21,7 +21,7 @@
           picked = picked || localStorage.getItem('lang');
           if (localStorage.getItem('motion') === 'off') root.classList.add('motion-off');
         } catch (error) {}
-        if (picked !== 'en') return;
+        if (picked !== 'id') return;
         root.classList.add('translating');
         setTimeout(function () { root.classList.remove('translating'); }, 2500);
       })(document.documentElement);

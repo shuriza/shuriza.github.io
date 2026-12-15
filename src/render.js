@@ -4,8 +4,9 @@ import data from './portfolio-data.json' with { type: 'json' };
 import english from './portfolio-data.en.json' with { type: 'json' };
 import { ui } from './copy.js';
 import { KANJI, KANJI_VIEWBOX } from './kanji.js';
+import { LANGS, DEFAULT_LANG } from './lang.js';
 
-export const LANGS = ['id', 'en'];
+export { LANGS, DEFAULT_LANG };
 // Proyek bertanda "hidden": true tidak tampil di mana pun (halaman, sitemap), tapi datanya tetap ada.
 export const PROJECTS = data.projects.filter((project) => !project.hidden);
 // baris proyek lain yang tampil sebelum tombol "tampilkan lainnya"
@@ -18,7 +19,7 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ENTITIES[char
 // Lampion kertas di kartu kontak (dekorasi). Ayunannya diatur CSS lewat transform, jadi dikerjakan GPU.
 const LANTERN = '<svg viewBox="0 0 60 112" focusable="false"><path d="M30 0V15" stroke="#c9a060" stroke-width="1.6"/><rect x="18" y="14" width="24" height="9" rx="2.5" fill="#241a2b"/><path d="M13 23C5 36 5 72 13 86H47C55 72 55 36 47 23Z" fill="#d4533a"/><path d="M13 23C5 36 5 72 13 86H21C16 72 16 36 21 23Z" fill="#a43320" opacity=".55"/><path d="M47 23C55 36 55 72 47 86H41C45 72 45 36 41 23Z" fill="#fff4dc" opacity=".14"/><g fill="none" stroke="#8f2a18" stroke-width=".9" opacity=".55"><path d="M9.9 31Q30 33.4 50.1 31"/><path d="M7.3 39Q30 41.4 52.7 39"/><path d="M5.6 47Q30 49.4 54.4 47"/><path d="M5.0 55Q30 57.4 55.0 55"/><path d="M5.7 63Q30 65.4 54.3 63"/><path d="M7.6 71Q30 73.4 52.4 71"/><path d="M10.3 79Q30 81.4 49.7 79"/></g><g transform="translate(30 55) scale(.55)" fill="#e2b56a"><path transform="rotate(0)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><path transform="rotate(72)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><path transform="rotate(144)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><path transform="rotate(216)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><path transform="rotate(288)" d="M0 0C-7 -5 -8 -14 -3 -16L0 -13L3 -16C8 -14 7 -5 0 0Z"/><circle r="2.6" fill="#a43320"/></g><rect x="18" y="86" width="24" height="9" rx="2.5" fill="#241a2b"/><path d="M30 95V103" stroke="#c9a060" stroke-width="1.6"/><path d="M26 103H34L33 111H27Z" fill="#c9a060"/></svg>';
 
-export function content(lang = 'id') {
+export function content(lang = DEFAULT_LANG) {
   const over = lang === 'en' ? english : { profile: {}, experience: {}, education: {}, projects: {} };
   return {
     t: ui[lang] ?? ui.id,
@@ -32,7 +33,7 @@ export function content(lang = 'id') {
 const shotUrl = (base, shot) => `${base}project-evidence/${shot.file}`;
 const thumbUrl = (base, shot) => shotUrl(base, shot).replace(/\.webp$/, '-sm.webp');
 const shotAlt = (shot, lang) => (lang === 'en' ? shot.altEn : shot.alt);
-const langQuery = (lang) => (lang === 'en' ? '?lang=en' : '');
+const langQuery = (lang) => (lang === DEFAULT_LANG ? '' : `?lang=${lang}`);
 const cvUrl = (base, lang) => `${base}cv${langQuery(lang)}`;
 const homeUrl = (base, lang) => `${base}${langQuery(lang)}`;
 // Alamat studi kasus sama dengan portofolio lama (v1), jadi tautan lama tetap jalan.
@@ -57,7 +58,7 @@ export const techKey = (name) => techName(name).toLowerCase().replace(/\.js$/, '
 // teknologi yang otomatis ikut terpakai: semua proyek Laravel juga proyek PHP
 const IMPLIES = { laravel: ['php'] };
 const techKeys = (project) => [...new Set(project.tech.map(techKey).flatMap((key) => [key, ...(IMPLIES[key] ?? [])]))];
-const techUrl = (base, key, lang) => `${base}projects?tech=${key}${lang === 'en' ? '&lang=en' : ''}`;
+const techUrl = (base, key, lang) => `${base}projects?tech=${key}${lang === DEFAULT_LANG ? '' : `&lang=${lang}`}`;
 
 // Tag teknologi yang menaut ke daftar proyek yang memakainya, jadi tiap skill ada buktinya.
 // showCount = false di studi kasus, karena di sana nama memuat versi ("Laravel 13") dan angka jumlah membingungkan.
@@ -349,7 +350,7 @@ export function projectDetail(id, lang, base) {
 
 /* halaman lain: studi kasus, daftar proyek, 404 */
 
-export const projectBySlug = (slug, lang = 'id') => content(lang).projects.find((project) => project.slug === slug);
+export const projectBySlug = (slug, lang = DEFAULT_LANG) => content(lang).projects.find((project) => project.slug === slug);
 
 function caseGallery(project, base, lang, t) {
   const shots = project.screenshots;
@@ -512,7 +513,7 @@ export function cvPage(lang, base) {
   const link = (url) => `<a href="${esc(url)}">${esc(url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`;
 
   return `<nav class="cv-toolbar" aria-label="${esc(t.cv.toolbar)}">
-      <a href="${base}${lang === 'en' ? '?lang=en' : ''}"><span aria-hidden="true">←</span> ${esc(t.cv.back)}</a>
+      <a href="${base}${langQuery(lang)}"><span aria-hidden="true">←</span> ${esc(t.cv.back)}</a>
       <div>
         ${LANGS.map((code) => `<a href="?lang=${code}"${code === lang ? ' aria-current="true"' : ''}>${code.toUpperCase()}</a>`).join('')}
         <a class="cv-download" href="${base}cv/${CV_FILES[lang]}" download>${esc(t.cv.download)}</a>
@@ -557,16 +558,18 @@ export function documentMeta(lang) {
   return { ...t.meta, skip: t.skip };
 }
 
-// Data terstruktur studi kasus: remah roti (Beranda › Proyek › judul) dan karya itu sendiri.
+// Data terstruktur studi kasus: remah roti (Beranda › Proyek › judul) dan karya itu sendiri, dalam bahasa awal.
+const CRUMBS = { id: ['Beranda', 'Proyek'], en: ['Home', 'Projects'] };
 export function caseJsonLd(slug, siteUrl) {
   const project = projectBySlug(slug);
+  const [home, list] = CRUMBS[DEFAULT_LANG];
   const url = `${siteUrl}/projects/${slug}`;
   const graph = [
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${siteUrl}/` },
-        { '@type': 'ListItem', position: 2, name: 'Proyek', item: `${siteUrl}/projects` },
+        { '@type': 'ListItem', position: 1, name: home, item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: list, item: `${siteUrl}/projects` },
         { '@type': 'ListItem', position: 3, name: project.title, item: url },
       ],
     },
@@ -576,7 +579,7 @@ export function caseJsonLd(slug, siteUrl) {
       description: project.summary,
       url,
       image: `${siteUrl}/og/${slug}.jpg`,
-      inLanguage: 'id',
+      inLanguage: DEFAULT_LANG,
       keywords: project.tech.join(', '),
       author: { '@type': 'Person', name: data.profile.name, url: `${siteUrl}/` },
       ...(project.demo || project.github ? { sameAs: [project.demo, project.github].filter(Boolean) } : {}),

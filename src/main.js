@@ -1,4 +1,4 @@
-import { LANGS, ROWS_SHOWN, sections, projectDetail, documentMeta } from './render.js';
+import { LANGS, DEFAULT_LANG, ROWS_SHOWN, sections, projectDetail, documentMeta } from './render.js';
 import { ui } from './copy.js';
 import { mountPetals } from './petals.js';
 
@@ -23,7 +23,7 @@ function initialLanguage() {
   const fromUrl = new URLSearchParams(location.search).get('lang');
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch { /* penyimpanan diblokir */ }
-  return [fromUrl, saved].find((value) => LANGS.includes(value)) ?? 'id';
+  return [fromUrl, saved].find((value) => LANGS.includes(value)) ?? DEFAULT_LANG;
 }
 
 /* render & bahasa */
@@ -50,7 +50,7 @@ function setLanguage(next) {
   lang = next;
   try { localStorage.setItem('lang', lang); } catch { /* tidak apa-apa */ }
   const url = new URL(location.href);
-  if (lang === 'id') url.searchParams.delete('lang');
+  if (lang === DEFAULT_LANG) url.searchParams.delete('lang');
   else url.searchParams.set('lang', lang);
   history.replaceState(history.state, '', url);
 
@@ -285,7 +285,7 @@ function scheduleTorii() {
 
 /* mulai */
 
-if (lang !== 'id') render();
+if (lang !== DEFAULT_LANG) render();
 else {
   applyMotion();
   labelTorii();
@@ -304,7 +304,7 @@ scheduleTorii();
 // Yang membaca ukuran elemen ditunda sampai frame pertama tergambar, supaya browser
 // tidak dipaksa menghitung layout seluruh halaman di tengah eksekusi script.
 requestAnimationFrame(() => setTimeout(() => {
-  if (lang !== 'id') return; // render() sudah mengerjakannya
+  if (lang !== DEFAULT_LANG) return; // render() sudah mengerjakannya
   applyFilter(activeFilter);
   watchReveals();
   updateNavigation();

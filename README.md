@@ -49,7 +49,8 @@ dan tambahkan kodenya di `src/fonts.css` (test akan mengingatkan).
 `slug` di `src/portfolio-data.json` sengaja sama dengan alamat di portofolio lama, jadi tautan
 lama (README GitHub, LinkedIn, hasil pencarian) tetap jalan. Jangan diubah kecuali memang perlu.
 
-Bahasa Indonesia ditulis langsung ke HTML saat build; bahasa Inggris (`?lang=en`) dirender di browser.
+Bahasa Inggris (bahasa awal) ditulis langsung ke HTML saat build; bahasa Indonesia (`?lang=id`) dirender di browser.
+Bahasa awal diatur di `src/lang.js`.
 
 Tag teknologi di bagian Keahlian dan di studi kasus menaut ke daftar proyek yang memakainya.
 Nama versi digabung otomatis ("Laravel 12" dan "Laravel 13" jadi satu), dan proyek Laravel ikut
