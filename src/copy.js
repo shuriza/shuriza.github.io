@@ -15,7 +15,6 @@ export const ui = {
       primary: 'Lihat proyek',
       secondary: 'Ajak ngobrol',
       status: 'Lagi terbuka buat kerja penuh waktu, kontrak, atau proyek lepas',
-      torii: 'Putar torii 3D',
     },
     projects: {
       title: 'Proyek',
@@ -116,7 +115,7 @@ export const ui = {
       home: 'Ke beranda',
       projects: 'Lihat semua proyek',
     },
-    footer: { credits: 'Dibangun dengan Vite dan Three.js, di-deploy di Vercel. Judul pakai Shippori Mincho B1, teks pakai Plus Jakarta Sans. Model torii dari 3D Assets, tekstur kayu dari Poly Haven (CC0).', top: 'Kembali ke atas' },
+    footer: { credits: 'Dibangun dengan Vite dan JavaScript biasa, di-deploy di Vercel. Judul pakai Shippori Mincho B1, teks pakai Plus Jakarta Sans.', top: 'Kembali ke atas' },
     cv: {
       title: 'CV',
       toolbar: 'Menu CV',
@@ -150,7 +149,6 @@ export const ui = {
       primary: 'View projects',
       secondary: 'Get in touch',
       status: 'Open to full-time, contract, and freelance work',
-      torii: 'Turn the 3D torii',
     },
     projects: {
       title: 'Projects',
@@ -251,7 +249,7 @@ export const ui = {
       home: 'Go home',
       projects: 'See all projects',
     },
-    footer: { credits: 'Built with Vite and Three.js, deployed on Vercel. Headings set in Shippori Mincho B1, text in Plus Jakarta Sans. Torii model by 3D Assets, wood texture by Poly Haven (CC0).', top: 'Back to top' },
+    footer: { credits: 'Built with Vite and plain JavaScript, deployed on Vercel. Headings set in Shippori Mincho B1, text in Plus Jakarta Sans.', top: 'Back to top' },
     cv: {
       title: 'CV',
       toolbar: 'CV menu',

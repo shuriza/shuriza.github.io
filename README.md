@@ -1,6 +1,6 @@
 # Portofolio v2
 
-Portofolio M. Firdaus Suryaningrat (Shuriza). Vite + JavaScript biasa, torii 3D pakai Three.js.
+Portofolio M. Firdaus Suryaningrat (Shuriza). Vite + JavaScript biasa, tanpa framework.
 
 Arah desain (warna, huruf, gerak, dan alasannya) ada di [DESIGN.md](DESIGN.md).
 
@@ -71,8 +71,8 @@ jalankan `npm run cv-pdf` (butuh Google Chrome). `npm test` gagal kalau PDF-nya 
 ## Animasi
 
 - Hero: kelopak, gunung, bintang berkelip, sesekali bintang jatuh, dan kitsunebi (api rubah) di sekitar
-  bukit torii, semuanya satu kanvas di `src/petals.js`; torii 3D di `src/torii.js` (bisa diputar dengan
-  diseret atau tombol panah).
+  bukit torii, semuanya satu kanvas di `src/petals.js`. Torii dan bulan berupa SVG di `index.html`
+  (sama dengan banner profil GitHub), dan bukitnya mengikuti tepi bawah gambar torii.
 - Judul bagian muncul dengan sapuan kuas, angka kanji 一二三 ditulis goresan demi goresan (path dari
   `src/kanji.js`, dibuat `npm run art`), garis linimasa tergambar dari atas. Blok lain cukup memudar.
 - Dua lampion berayun di kartu kontak.
@@ -104,5 +104,5 @@ dan sitemap benar.
 
 ## Aset
 
-Model torii dan tekstur kayu berlisensi CC0, logo teknologi dari Devicon (MIT).
-Sumbernya di `public/assets/credits.txt`.
+Logo teknologi di rak ema dari Devicon (MIT), sumbernya di `public/assets/credits.txt`.
+Torii, rubah, dan rak ema digambar sendiri.

@@ -92,15 +92,9 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .no-intro .hero-copy > * { animation: none; }
 @keyframes appear { from { opacity: 0; } }
 
-.hero-stage { position: relative; justify-self: end; width: 100%; max-width: 500px; aspect-ratio: 1; touch-action: pan-y; }
-.moon { position: absolute; top: 5%; right: 6%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fbf1da 0%, #efd39f 52%, #d49a6d 100%); box-shadow: 0 0 60px 10px rgba(239, 211, 159, 0.2), 0 0 160px 60px rgba(239, 211, 159, 0.09); }
-.torii, .torii-flat { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.9s ease; }
-.torii { opacity: 0; }
-.has-3d .torii[tabindex="0"] { cursor: grab; }
-.has-3d .torii[tabindex="0"]:active { cursor: grabbing; }
-.torii-flat { inset: 14% 10% 2%; width: 80%; height: 84%; }
-.has-3d .torii { opacity: 1; }
-.has-3d .torii-flat { opacity: 0; }
+.hero-stage { position: relative; justify-self: end; width: 100%; max-width: 500px; aspect-ratio: 1; }
+/* kaki torii ada di tepi bawah gambarnya; petals.js menaruh bukit tepat di situ */
+.torii { position: absolute; left: 8%; bottom: 11%; width: 84%; height: auto; aspect-ratio: 404 / 376; overflow: visible; }
 .kana { position: absolute; right: -6px; bottom: 6%; writing-mode: vertical-rl; font: 600 15px/1 var(--display); letter-spacing: 0.45em; color: var(--kin); opacity: 0.85; pointer-events: none; }
 
 /* section umum */

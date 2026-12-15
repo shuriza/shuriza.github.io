@@ -1,13 +1,3 @@
-Torii Gate, Feudal Japan Castle Town by 3D Assets
-License: CC0 1.0 Universal
-Source: https://3dassets.dev/assets/feudal-japan-castle-town-torii-gate-2b436156
-The opening and colors are adapted at runtime to fit the portfolio hero.
-
-Lacquered Cherry Wood by Jenelle van Heerden and Rico Cilliers, Poly Haven
-License: CC0 1.0 Universal
-Source: https://polyhaven.com/a/lacquered_cherry_wood
-The roughness map was resized and converted to WebP.
-
 Technology logos on the ema plaques (img/stack.svg) from Devicon
 License: MIT, Copyright (c) 2015 konpa
 Source: https://devicon.dev, full license in tools/art/icons/LICENSE

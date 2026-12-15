@@ -8,7 +8,6 @@ const RIDGES = [
   // lapisan terdepan sewarna latar halaman supaya sambungannya halus
   { base: 0.975, amplitude: 0.02, phase: 0.8, depth: 1, color: '#0e1430' },
 ];
-const FLAT_GROUND = 0.89; // letak kaki torii versi SVG di dalam kotaknya
 
 const random = (low, high) => low + Math.random() * (high - low);
 
@@ -152,14 +151,15 @@ export function mountPetals(canvas, { paused = false } = {}) {
     context.globalAlpha = 1;
   }
 
-  // Bukit mengikuti posisi torii. torii.js mengirim letak kaki tiangnya lewat data-ground.
+  // Kaki torii ada di tepi bawah gambarnya. Punggung bukit dinaikkan 3px supaya kakinya tertanam, tidak melayang.
   function placeHill() {
-    if (!stage) return;
+    const torii = stage?.querySelector('.torii');
+    if (!torii) return;
     const hostBox = host.getBoundingClientRect();
     const box = stage.getBoundingClientRect();
     hill = {
       x: box.left - hostBox.left + box.width / 2,
-      y: box.top - hostBox.top + box.height * Number(stage.dataset.ground || FLAT_GROUND),
+      y: torii.getBoundingClientRect().bottom - hostBox.top - 3,
       half: box.width * 0.4,
     };
   }
@@ -305,10 +305,7 @@ export function mountPetals(canvas, { paused = false } = {}) {
   }).observe(canvas);
   const observer = new ResizeObserver(refresh);
   observer.observe(canvas);
-  if (stage) {
-    observer.observe(stage);
-    stage.addEventListener('ground', refresh);
-  }
+  if (stage) observer.observe(stage);
   document.fonts?.addEventListener('loadingdone', refresh); // font bisa menggeser posisi torii
   document.addEventListener('visibilitychange', sync);
   // gambar pertama datang dari ResizeObserver, yang berjalan sesudah browser menghitung layout

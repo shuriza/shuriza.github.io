@@ -6,7 +6,6 @@ const BASE = import.meta.env.BASE_URL;
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 // Animasi berhenti kalau sistem meminta (prefers-reduced-motion) atau pengunjung menekan tombol jeda.
-// Bentuknya meniru MediaQueryList (matches + event change), jadi torii 3D bisa memakainya langsung.
 const motion = new EventTarget();
 let userPaused = false;
 try { userPaused = localStorage.getItem('motion') === 'off'; } catch { /* penyimpanan diblokir */ }
@@ -37,7 +36,6 @@ function render() {
   document.title = meta.title;
   document.querySelector('meta[name="description"]').content = meta.description;
   document.querySelector('.skip').textContent = meta.skip;
-  labelTorii();
   setMenu(false);
   applyFilter(activeFilter);
   watchReveals();
@@ -220,13 +218,9 @@ const offscreen = new IntersectionObserver((entries) => {
 });
 for (const section of document.querySelectorAll('#beranda, #kontak')) offscreen.observe(section);
 
-/* latar hero: kelopak + torii 3D */
+/* latar hero dan jeda animasi */
 
 let petals = null;
-
-function labelTorii() {
-  document.querySelector('.torii')?.setAttribute('aria-label', ui[lang].hero.torii);
-}
 
 function setMotion(paused) {
   userPaused = paused;
@@ -258,48 +252,19 @@ function afterLoad(task) {
   else addEventListener('load', run, { once: true });
 }
 
-function loadTorii() {
-  if (navigator.connection?.saveData) return;
-  import('./torii.js')
-    .then(({ mountTorii }) => mountTorii(document.querySelector('.hero-stage'), { base: BASE, reducedMotion: motion }))
-    .catch(() => { /* torii versi SVG tetap tampil */ });
-}
-
-// Di layar sentuh, model 3D baru dimuat setelah halaman disentuh atau digulir (paling lambat 6 detik),
-// supaya HP kelas bawah tidak tersendat saat halaman baru dibuka.
-function scheduleTorii() {
-  if (!matchMedia('(pointer: coarse)').matches) {
-    afterLoad(loadTorii);
-    return;
-  }
-  const events = ['pointerdown', 'scroll', 'keydown'];
-  let timer = 0;
-  const start = () => {
-    clearTimeout(timer);
-    for (const name of events) removeEventListener(name, start);
-    afterLoad(loadTorii);
-  };
-  for (const name of events) addEventListener(name, start, { passive: true });
-  timer = setTimeout(start, 6000);
-}
-
 /* mulai */
 
 if (lang !== DEFAULT_LANG) render();
-else {
-  applyMotion();
-  labelTorii();
-}
+else applyMotion();
 root.classList.remove('translating');
 document.querySelector('[data-year]').textContent = String(new Date().getFullYear());
 addEventListener('popstate', syncWithUrl);
 syncWithUrl();
 
 // Kanvas latar dibuat sekarang (GPU ikut siap), gambarnya menyusul setelah layout.
-// Kelopak dan torii 3D menunggu halaman selesai dimuat.
+// Kelopak baru mulai bergerak setelah halaman selesai dimuat.
 petals = mountPetals(document.querySelector('.sky'), { paused: true });
 afterLoad(() => petals?.setPaused(motion.matches));
-scheduleTorii();
 
 // Yang membaca ukuran elemen ditunda sampai frame pertama tergambar, supaya browser
 // tidak dipaksa menghitung layout seluruh halaman di tengah eksekusi script.

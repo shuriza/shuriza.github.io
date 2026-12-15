@@ -111,8 +111,6 @@ export default defineConfig({
   plugins: [prerender()],
   preview: { headers: previewHeaders },
   build: {
-    // Three.js memang besar (~155 KB gzip), tapi dimuat belakangan saat browser idle.
-    chunkSizeWarningLimit: 700,
     rolldownOptions: {
       input: { main: 'index.html', cv: 'cv.html', project: 'project.html', projects: 'projects.html', notfound: '404.html' },
     },

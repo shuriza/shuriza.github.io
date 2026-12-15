@@ -10,7 +10,7 @@ Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 
 - Motifnya kuil Inari di malam hari: torii merah di depan bulan, papan ema, kanji yang ditulis goresan demi goresan, lampion, dan kitsunebi (api rubah). Motif ini muncul di hero, angka langkah kerja, rak stack, kartu kontak, dan halaman 404.
 - Setiap layar punya satu titik fokus. Di hero titik fokusnya torii di depan bulan, di bagian lain judul serif yang muncul dengan sapuan kuas.
-- Rubah penjaga dan rak ema adalah gambar orisinal (`npm run art`). Model torii dan tekstur kayunya CC0, kreditnya ada di footer.
+- Torii, rubah penjaga, dan rak ema adalah gambar orisinal. Torii di hero sama dengan banner README profil GitHub (gaya Itsukushima, papan nama bermotif sakura), dan bulannya digambar di SVG yang sama supaya selalu tepat di belakang papan nama. Rubah dan rak ema dibuat `npm run art`.
 
 ## Warna
 
@@ -43,7 +43,7 @@ Gradien hanya dipakai untuk cahaya: langit, bulan, dan sorotan di atas kartu kon
 
 ## Gerak
 
-- Latar hero (kelopak, bintang, kitsunebi, torii yang bergoyang) membangun suasana malam. Semuanya punya tombol jeda dan mengikuti `prefers-reduced-motion`.
+- Latar hero (kelopak, bintang, kitsunebi) membangun suasana malam. Torii dan bulannya diam. Semuanya punya tombol jeda dan mengikuti `prefers-reduced-motion`.
 - Saat sebuah bagian muncul: judul disapu kuas, kanji ditulis goresan demi goresan, garis linimasa tergambar. Blok lain cukup memudar tanpa bergeser naik.
 - Animasi yang berjalan terus maju 8 kali per detik dan dijeda saat bagiannya tidak terlihat.
 - Tidak ada denyut tanpa henti, efek memantul, atau kartu yang terangkat saat disorot.
@@ -65,4 +65,4 @@ Gradien hanya dipakai untuk cahaya: langit, bulan, dan sorotan di atas kartu kon
 ## Sentuh dan keyboard
 
 - Setiap kontrol minimal 44 × 44 px di layar sentuh.
-- Semua kontrol bisa dipakai lewat keyboard dengan cincin fokus emas. Torii 3D bisa diputar dengan tombol panah.
+- Semua kontrol bisa dipakai lewat keyboard dengan cincin fokus emas.
