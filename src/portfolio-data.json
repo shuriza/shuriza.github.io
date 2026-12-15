@@ -19,9 +19,9 @@
       "year": "2025",
       "period": "Juni – Agustus 2025",
       "bullets": [
-        "Bertim empat orang bikin sistem rekap absensi pegawai pakai Laravel 12 dan MySQL.",
-        "Bagian saya paling banyak di impor dan validasi Excel, pencatatan izin, dasbor per departemen, serta laporan bulanan dan tahunan (Excel dan PDF).",
-        "Di akhir magang, sistemnya didemokan ke pegawai dan calon penggunanya."
+        "Bikin sistem rekap absensi pegawai bareng tim empat orang, pakai Laravel 12 dan MySQL.",
+        "Pegang impor dan validasi Excel, pencatatan izin, dasbor per departemen, serta laporan bulanan dan tahunan (Excel dan PDF).",
+        "Demoin sistemnya ke pegawai dan calon pengguna di akhir magang."
       ],
       "cvBullets": [
         "Membangun sistem rekap absensi pegawai bersama tim empat orang menggunakan Laravel 12 dan MySQL.",
@@ -55,14 +55,14 @@
       "title": "Rekap Absensi DPMPTSP",
       "summary": "Data absen pegawai diimpor dari Excel, lalu rekap bulanan dan tahunannya jadi sendiri.",
       "problem": "Ngecek kehadiran, nyatat izin, dan bikin laporan satu-satu itu makan waktu, apalagi kalau sumber datanya file Excel.",
-      "role": "Tim kami empat orang. Bagian saya paling banyak di impor dan validasi Excel, dasbor per departemen, serta laporan bulanan dan tahunan.",
+      "role": "Tim empat orang. Pegang bagian impor dan validasi Excel, dasbor per departemen, serta laporan bulanan dan tahunan.",
       "features": [
         "Impor Excel dengan pratinjau dan validasi",
         "Pencatatan izin beserta lampiran",
         "Dasbor kehadiran per departemen",
         "Rekap bulanan dan tahunan, bisa diekspor ke Excel atau PDF"
       ],
-      "note": "Proyek magang di DPMPTSP Kota Kediri. Screenshot diambil dari aplikasi yang dijalankan lokal dengan data dummy, bukan data pegawai asli.",
+      "note": "Proyek magang di DPMPTSP Kota Kediri. Screenshot-nya dari aplikasi yang jalan di komputer sendiri pakai data dummy, bukan data pegawai asli.",
       "tech": ["Laravel 12", "PHP", "MySQL", "Alpine.js", "Laravel Excel", "DomPDF"],
       "category": "laravel",
       "status": "source",
@@ -82,7 +82,7 @@
       "title": "Shuriza Store",
       "summary": "Toko produk digital. Beli tanpa bikin akun, bayar lewat beberapa pilihan gateway, pesanannya diurus bot.",
       "problem": "Stok datang dari beberapa supplier. Ngecek stok dan ngirim pesanan satu-satu jelas nggak masuk akal.",
-      "role": "Saya yang merancang dan membangunnya.",
+      "role": "Rancang dan bangun sendiri.",
       "features": [
         "Checkout tanpa login",
         "Beberapa pilihan payment gateway",
@@ -106,14 +106,14 @@
       "title": "Luncur",
       "summary": "Unggah file HTML atau ZIP, langsung jadi website. Nggak perlu ngurus VPS.",
       "problem": "Buat situs statis sederhana, setup VPS, Nginx, dan deploy manual itu kerjaan tambahan yang sebenarnya nggak perlu.",
-      "role": "Saya developer utama aplikasinya.",
+      "role": "Developer utama aplikasinya.",
       "features": [
         "Unggah HTML atau ZIP, lihat pratinjaunya sebelum dipublikasikan",
         "Draf dipisah dari versi yang sudah terbit",
         "Setiap revisi disimpan, bisa dibandingkan dan dikembalikan",
         "API untuk pipeline CI dan panel operator"
       ],
-      "note": "Kodenya privat dan belum ada demo publik. Screenshot diambil dari lingkungan lokal.",
+      "note": "Kodenya privat dan belum ada demo publik. Screenshot-nya diambil di komputer sendiri.",
       "tech": ["Laravel 13", "PHP 8.3", "React 19", "Inertia", "TypeScript", "Vite"],
       "category": "laravel",
       "status": "private",
@@ -132,7 +132,7 @@
       "title": "Gudang Scan",
       "summary": "Stok gudang dicatat dari HP Android lewat scan barcode, dan tetap jalan tanpa internet.",
       "problem": "Catat barang masuk, keluar, dan stock opname itu harus cepat, ada sinyal atau nggak.",
-      "role": "Saya yang mengerjakan aplikasinya.",
+      "role": "Bangun aplikasinya sendiri.",
       "features": [
         "Scan pakai kamera, scanner Bluetooth, atau ketik manual",
         "Dokumen barang masuk dan keluar untuk banyak item sekaligus",
@@ -159,7 +159,7 @@
       "title": "Focus Tracker",
       "summary": "Ekstensi Chrome yang nyatat berapa lama kamu nongkrong di tiap situs, lalu memblokirnya kalau jatah harian habis.",
       "problem": "Pengin tahu waktu habis ke mana, tanpa harus mengirim isi halaman yang dibuka ke server.",
-      "role": "Saya yang merancang dan membangunnya.",
+      "role": "Rancang dan bangun sendiri.",
       "features": [
         "Durasi per domain per hari",
         "Kuota harian per situs, diblokir kalau habis",
@@ -184,7 +184,7 @@
       "title": "Todo AI",
       "summary": "Tugas dari Google Classroom masuk otomatis, dipilah pakai Matriks Eisenhower, dan diingatkan lewat Telegram.",
       "problem": "Tugas kuliah gampang tercecer kalau sebagian di Classroom, sebagian di catatan, sisanya cuma di kepala.",
-      "role": "Saya yang merancang dan membangunnya.",
+      "role": "Rancang dan bangun sendiri.",
       "features": [
         "Sinkron tugas dan mata kuliah dari Google Classroom",
         "Asisten Gemini untuk bantu merencanakan hari",
@@ -230,7 +230,7 @@
       "id": "akui-hris",
       "title": "Akui HRIS",
       "summary": "Sistem HR internal perusahaan, dari rekrutmen sampai payroll.",
-      "problem": "Proses HR yang tadinya tersebar disatukan ke satu alur, lengkap dengan hak akses dan jejak audit.",
+      "problem": "Proses HR yang tadinya tersebar dikumpulin jadi satu alur, lengkap sama hak akses dan jejak audit.",
       "role": "Salah satu kontributor pengembangan.",
       "features": [
         "Pelacakan pelamar dan jadwal wawancara",
@@ -275,14 +275,14 @@
       "title": "Front-end Lab",
       "summary": "Kumpulan eksperimen canvas: partikel, galaksi, aurora, sampai taman pasir. Semuanya vanilla JavaScript.",
       "problem": "Tempat nyobain ide gerak dan interaksi yang nggak muat di proyek serius.",
-      "role": "Saya yang bikin semuanya.",
+      "role": "Bikin semua eksperimennya sendiri.",
       "features": [
         "25 eksperimen interaktif",
         "Dashboard dengan pencarian, filter, dan live demo",
         "Canvas 2D dan vanilla JavaScript, tanpa framework",
         "File ZIP untuk tiap proyek"
       ],
-      "note": "Kelopak yang jatuh di halaman ini juga berasal dari salah satu eksperimen di sini.",
+      "note": "Kelopak yang jatuh di halaman ini juga asalnya dari salah satu eksperimen di sini.",
       "tech": ["HTML", "CSS", "JavaScript", "Canvas"],
       "category": "web",
       "status": "live",
@@ -343,7 +343,7 @@
       "title": "Carte: Affiliate Content Studio",
       "summary": "Workflow n8n yang mengubah brief produk jadi naskah, suara, video, dan cover, dengan persetujuan lewat Telegram.",
       "problem": "Konten promosi harus sesuai fakta produk, dan langkah yang keluar biaya nggak boleh jalan sebelum disetujui.",
-      "role": "Merancang dan menguji workflow-nya.",
+      "role": "Rancang dan uji workflow-nya.",
       "features": [
         "Workflow n8n berisi 53 node",
         "Persetujuan lewat Telegram privat",
@@ -386,8 +386,8 @@
       "id": "lms-cerdas",
       "title": "LMS Cerdas",
       "summary": "LMS Laravel yang menarik materi dan tugas dari LMS kampus, plus pengingat mulai H-7.",
-      "problem": "Materi, tugas, dan tenggat kecer di mana-mana. Aplikasi ini mengumpulkannya di satu tempat yang bisa dicari, lalu mengingatkan sebelum tenggatnya lewat.",
-      "role": "Merancang dan membangun aplikasinya.",
+      "problem": "Materi, tugas, dan tenggat kecer di mana-mana. Di sini semuanya dikumpulin di satu tempat yang bisa dicari, terus diingetin sebelum tenggatnya lewat.",
+      "role": "Rancang dan bangun sendiri.",
       "features": [
         "Sinkron otomatis dari LMS kampus",
         "Versi file dan checksum",
@@ -426,14 +426,14 @@
       "title": "Dashboard Data JKN",
       "summary": "Tugas kuliah: bersihkan dataset JKN, hitung statistiknya, lalu tampilkan grafik interaktif.",
       "problem": "Dataset mentah susah dibaca sebelum dibersihkan dan diringkas.",
-      "role": "Developer sekaligus yang mengolah datanya.",
+      "role": "Bikin aplikasinya sekaligus ngolah datanya.",
       "features": [
         "Menangani data kosong dan duplikat",
         "Deteksi outlier pakai IQR",
         "Statistik deskriptif",
         "Grafik interaktif Plotly"
       ],
-      "note": "Dataset-nya tidak dipublikasikan.",
+      "note": "Dataset-nya nggak dipublikasikan.",
       "tech": ["Python", "Flask", "Pandas", "NumPy", "Plotly"],
       "category": "web",
       "status": "private",
@@ -450,7 +450,7 @@
       "problem": "Cari surat lama di tumpukan arsip itu lama.",
       "role": "Developer aplikasi web.",
       "features": ["Unggah dan validasi PDF", "Pencarian surat", "Pratinjau dan unduh", "Kelola kategori surat"],
-      "note": "Repository privat, dan tidak ada data surat asli yang ditampilkan.",
+      "note": "Repository-nya privat, dan nggak ada data surat asli yang ditampilkan.",
       "tech": ["Laravel 12", "PHP 8.3", "MySQL", "Tailwind CSS"],
       "category": "laravel",
       "status": "private",
@@ -467,7 +467,7 @@
       "problem": "Menyusun alur jual produk digital dari katalog sampai unduhan.",
       "role": "Developer aplikasi web.",
       "features": ["Peran admin dan pelanggan", "Checkout Midtrans", "Login Google", "Invoice email dan unduh produk"],
-      "note": "Prototipe lama, konfigurasinya tidak dipublikasikan.",
+      "note": "Prototipe lama, konfigurasinya nggak dipublikasikan.",
       "tech": ["Laravel 10", "MySQL", "Bootstrap", "Midtrans"],
       "category": "laravel",
       "status": "private",
@@ -484,7 +484,7 @@
       "problem": "Belajar bikin katalog media yang navigasinya enak di layar kecil maupun besar.",
       "role": "Developer frontend.",
       "features": ["Katalog dan halaman detail", "Pencarian dan filter genre", "Jadwal rilis per hari", "Bookmark dan riwayat di local storage"],
-      "note": "Proyek latihan. Konten animenya bukan milik saya.",
+      "note": "Proyek latihan. Konten animenya bukan buatan sendiri.",
       "tech": ["Next.js", "React", "Tailwind CSS", "Cheerio"],
       "category": "web",
       "status": "source",

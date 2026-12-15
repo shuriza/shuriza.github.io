@@ -8,8 +8,8 @@
       "period": "June – August 2025",
       "bullets": [
         "Built an employee attendance recap system with three other interns, using Laravel 12 and MySQL.",
-        "Most of my part was Excel import and validation, leave records, per-department dashboards, and monthly and yearly reports (Excel and PDF).",
-        "At the end of the internship the system was demoed to staff and the people who would use it."
+        "Handled Excel import and validation, leave records, per-department dashboards, and monthly and yearly reports (Excel and PDF).",
+        "Demoed the system to staff and future users at the end of the internship."
       ],
       "cvBullets": [
         "Built an employee attendance recap system in a team of four, using Laravel 12 and MySQL.",
